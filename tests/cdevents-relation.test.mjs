@@ -2,17 +2,19 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
-import { evaluateRelation, relationFixture } from '../examples/cdevents-relation-assurance.mjs';
+import { cdvizNameOnlyFixture, evaluateRelation, relationFixture } from '../examples/cdevents-relation-assurance.mjs';
 
-test('relation CLI: matching, stale, missing, unresolved', () => {
+test('relation CLI: matching, stale, missing, unresolved, and name-only', () => {
   assert.equal(relationFixture(17).qaEvidence.results[0].observed, 2);
   const cli = fileURLToPath(new URL('../examples/cdevents-relation-assurance.mjs', import.meta.url));
   const out = JSON.parse(execFileSync(process.execPath, [cli], { encoding:'utf8' }));
-  assert.deepEqual(Object.values(out).map(x => x.decision), ['ELIGIBLE','HOLD','HOLD','HOLD']);
+  assert.deepEqual(Object.values(out).map(x => x.decision), ['ELIGIBLE','HOLD','HOLD','HOLD','HOLD','HOLD']);
   assert.equal(out.matching.packagedEventId, 'package-18');
   assert.equal(out.stale.reason, 'STALE_OR_WRONG_ARTIFACT');
   assert.equal(out.missing.reason, 'MISSING_RELATION');
   assert.equal(out.unresolved.reason, 'UNRESOLVED_RELATION');
+  assert.equal(out.cdvizNameOnly.reason, 'MISSING_RELATION');
+  assert.equal(out.unpinned.reason, 'UNPINNED_ARTIFACT');
   assert(Object.values(out).every(x => x.deployAuthorised === false));
 });
 
@@ -37,4 +39,21 @@ for (const [name, modify, reason] of [
   assert.equal(result.decision, 'HOLD');
   assert.equal(result.reason, reason);
   assert.equal(result.deployAuthorised, false);
+});
+
+test('CDviz-style name-only evidence is not exact release evidence', () => {
+  const input = cdvizNameOnlyFixture();
+  assert.equal(input.finished.subject.content.outcome, 'success');
+  assert.equal(input.finished.customData.links[0].target.subject.id, 'pkg:oci/cdviz-collector');
+  assert.deepEqual(evaluateRelation(input), {
+    decision: 'HOLD', reason: 'MISSING_RELATION', deployAuthorised: false,
+  });
+});
+
+test('a resolvable artifact event with a package name but no digest still holds', () => {
+  const input = relationFixture();
+  input.packagedEvents[1].subject.id = 'pkg:oci/quote';
+  assert.deepEqual(evaluateRelation(input), {
+    decision: 'HOLD', reason: 'UNPINNED_ARTIFACT', deployAuthorised: false,
+  });
 });

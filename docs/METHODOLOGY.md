@@ -30,4 +30,10 @@ A requirement change can revise an expected outcome, but only through an approve
 
 Replay the current and proposed suite against the same pinned correct and faulty product variants. Preserve critical coverage, catch the escaped fault, and keep a separately owned holdout. A case revealed during repair becomes a normal regression and needs a replacement holdout. A reviewer owns critical expected results, thresholds and gate changes. The pilot deliberately stops at *ready for review*. A promoted evaluator version can invalidate affected release evidence. The QA feedback cycle stays inside the QA strand.
 
+### Proving that the QA strand got better
+
+Each release turn can open a QA Change Unit from a new requirement, an escaped defect, a false hold or missing evidence. Record the trigger, active QA revision, proposed change and the behaviour it must improve. Compare both revisions on identical pinned inputs with independently maintained expected outcomes. Verification checks that the required policy and coverage remain intact; validation asks whether the new QA catches a meaningful blind spot without blocking correct behaviour.
+
+Run the candidate in **shadow mode** first: it reports differences but cannot change release decisions. The policy owner sets thresholds and owns the holdout; the QA agent may propose changes but cannot alter its own promotion criteria or waive mandatory checks. If the candidate shows no gain, keep the active version. If the active version already blocks a newly documented case, retain it as regression coverage rather than claiming that QA improved. See the [implementation and acceptance rules](IMPLEMENTATION-PLAN.md#pilot-a-changing-qa-suite).
+
 See [the runnable example](../framework/README.md) and [prior work](RELATED-WORK.md).

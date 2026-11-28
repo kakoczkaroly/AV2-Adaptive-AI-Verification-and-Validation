@@ -82,6 +82,18 @@ export function relationFixture(testedBuild = 18) {
   };
 }
 
+// Minimal local reconstruction of the public producer configuration, not a captured event.
+export function cdvizNameOnlyFixture() {
+  const input = relationFixture();
+  delete input.finished.context.links;
+  input.finished.customData = { links: [{ linkKind: 'testedAgainst', target: {
+    subject: { type: 'artifact', id: 'pkg:oci/cdviz-collector' },
+  } }] };
+  // Do not let synthetic QA evidence imply a digest the producer did not supply.
+  delete input.qaEvidence;
+  return input;
+}
+
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
   const matching = relationFixture();
   const stale = relationFixture(17);
@@ -89,6 +101,10 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
   delete missing.finished.context.links;
   const unresolved = structuredClone(matching);
   unresolved.finished.context.links[0].target.contextId = 'unseen-package';
-  console.log(JSON.stringify(Object.fromEntries(Object.entries({ matching, stale, missing, unresolved })
+  const cdvizNameOnly = cdvizNameOnlyFixture();
+  const unpinned = relationFixture();
+  unpinned.packagedEvents[1].subject.id = 'pkg:oci/quote';
+  console.log(JSON.stringify(Object.fromEntries(Object.entries({ matching, stale, missing, unresolved,
+    cdvizNameOnly, unpinned })
     .map(([label, input]) => [label, evaluateRelation(input)])), null, 2));
 }
