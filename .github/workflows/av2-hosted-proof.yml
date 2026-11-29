@@ -19,6 +19,10 @@ jobs:
           set -euo pipefail
           test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
           python3 av2-live/ci/hosted_proof.py "$RUNNER_TEMP/av2-hosted"
+      - name: Verify runtime including persistent worker
+        shell: bash
+        working-directory: av2-live
+        run: python3 -m unittest discover -s tests -v
       - name: Retain proof
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02

@@ -8,3 +8,8 @@ The operator created a disposable Git checkout containing a small checkout appli
 4. **Fixed commit.** A newly built artifact passed the existing test plus both regressions. The matching receipt verified. Appending one newline to the artifact made the same receipt stale and verification returned HOLD. The monitor command ran against the restored local bytes.
 
 The AI author of the two plans was the assistant running this implementation, not a deployed unattended service. The host label is declarative. Ollama and hosted CI were not used in this proof. Automated tests use deterministic plan fixtures to exercise behavior separately; fixture results are not AI claims.
+
+
+## Hosted GitHub Actions proof (0.2)
+
+[Verified push-triggered Actions run](https://github.com/kakoczkaroly/AV2-Adaptive-AI-Verification-and-Validation/actions/runs/46268646488). On a hosted Linux runner, the script built the synthetic checkout, tested and fingerprinted its produced JSON, rejected the previous green evidence for a different Git commit and output, and captured a real exit 2 for the bad candidate. A second process refused to run until human resume. The overall proof was green because it explicitly expected and verified this HOLD. The run uploaded the PASS receipt, HOLD receipt and summary as `av2-hosted-proof`. No model ran in that hosted job; no deploy or merge requirement was enabled.

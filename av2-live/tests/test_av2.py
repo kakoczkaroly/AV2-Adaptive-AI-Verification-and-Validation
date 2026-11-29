@@ -9,6 +9,7 @@ import sys
 import tempfile
 import time
 import unittest
+from unittest.mock import patch
 
 PACKAGE=Path(__file__).resolve().parents[1]
 CLI=PACKAGE/"av2.py"
@@ -93,6 +94,112 @@ class AV2(unittest.TestCase):
                 proc.terminate(); proc.wait(timeout=5)
     def test_wrong_ci_checkout_holds(self):
         self.assertIn("WRONG_COMMIT",self.run_av("--phase","ci","--expected-commit","no-such-commit","check",code=2))
+
+    def wait_for(self, fn):
+        for _ in range(100):
+            value=fn()
+            if value:
+                return value
+            time.sleep(.1)
+        self.fail("worker did not reach expected state in 10 seconds")
+
+    def test_worker_restarts_without_duplicate_and_keeps_hold(self):
+        # Injected model adapter: tests the real watcher/CLI, not model quality.
+        stub=self.home/"stub.py"
+        stub.write_text("""
+import pathlib,sys
+sys.path.insert(0,sys.argv.pop(1))
+import av2
+def adapter(req,model):
+    return {"version":req["version"],"requestId":req["requestId"],"summary":"Fixture review",
+            "sources":["docs/checkout.md"],"questions":[],
+            "proposals":[{"id":"new-regression","path":["order","totalHuf"],"equals":8970,
+            "reason":"Fixture candidate","source":"docs/checkout.md"}]}
+av2.model_review=adapter
+sys.exit(av2.main())
+""")
+        def spawn():
+            args=self.args("watch","--seconds","2","--ollama","test-stub")
+            return subprocess.Popen([sys.executable,str(stub),str(PACKAGE),*args[2:]],
+                                    stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL)
+        def status(health):
+            p=self.state/"worker-status.json"
+            if p.exists():
+                value=json.loads(p.read_text())
+                if value["health"]==health:return value
+        def records():
+            return sorted((self.state/"runs").glob("*.json"))
+        with spawn() as p:
+            try:
+                self.wait_for(lambda:len(records())==1 and (self.state/"watch-checkpoint.json").exists())
+                self.assertIn("already active",self.run_av("watch","--seconds","2",code=2))
+            finally:
+                p.kill();p.wait(timeout=4)
+        with spawn() as p:
+            try:
+                self.wait_for(lambda: (d:=status("READY")) and d["pid"]==p.pid)
+                time.sleep(2.2)
+                self.assertEqual(len(records()),1)
+                self.artifact.write_text('{"order":{"totalHuf":1}}')
+                self.wait_for(lambda: len(records())==2 and status("WAITING_FOR_HUMAN"))
+            finally:
+                p.kill();p.wait(timeout=4)
+        with spawn() as p:
+            try:
+                self.wait_for(lambda:(d:=status("WAITING_FOR_HUMAN")) and d["pid"]==p.pid)
+                self.assertTrue((self.state/"hold.json").exists())
+                self.assertEqual(len(records()),2)
+                self.artifact.write_text('{"order":{"totalHuf":8970}}')
+                self.run_av("resume","--reason","operator confirmed corrected candidate")
+                self.wait_for(lambda:len(records())==3 and status("READY"))
+            finally:
+                p.kill();p.wait(timeout=4)
+
+    def test_worker_retries_when_ai_unavailable(self):
+        stub=self.home/"retry.py"
+        stub.write_text("""
+import pathlib,sys
+sys.path.insert(0,sys.argv.pop(1))
+flag=pathlib.Path(sys.argv.pop(1))
+import av2
+def adapter(req,model):
+    if not flag.exists(): raise OSError("model offline")
+    return {"version":req["version"],"requestId":req["requestId"],"summary":"Fixture response",
+            "sources":[],"questions":[],"proposals":[]}
+av2.model_review=adapter
+sys.exit(av2.main())
+""")
+        flag=self.home/"model-online"
+        args=self.args("watch","--seconds","2","--ollama","test-stub")
+        def status(health):
+            p=self.state/"worker-status.json"
+            return p.exists() and json.loads(p.read_text())["health"]==health
+        with subprocess.Popen([sys.executable,str(stub),str(PACKAGE),str(flag),*args[2:]],stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL) as p:
+            try:
+                self.wait_for(lambda:status("DEGRADED"))
+                self.assertEqual(len(list((self.state/"runs").glob("*.json"))),0)
+                flag.touch()
+                self.wait_for(lambda:status("READY"))
+                self.assertEqual(len(list((self.state/"runs").glob("*.json"))),1)
+            finally:
+                p.kill();p.wait(timeout=4)
+
+    def test_llama_bridge_uses_local_server_and_binds_response(self):
+        sys.path.insert(0,str(PACKAGE))
+        try:
+            import av2
+        finally:
+            sys.path.pop(0)
+        req=self.discover()
+        plan={"summary":"Expected result is version-bound","sources":["docs/checkout.md"],"questions":[],
+              "proposals":[{"id":"checkout-total","path":["order","totalHuf"],"equals":8970,
+                           "source":"docs/checkout.md","reason":"Documented total"}]}
+        with patch.object(av2,"local_model_post",return_value={
+            "choices":[{"message":{"content":json.dumps(plan)}}]}) as server:
+            reviewed=av2.review(req,av2.llama_review(req,"fixture-alias"))
+        self.assertEqual(reviewed["requestId"],req["requestId"])
+        self.assertEqual(reviewed["proposals"],plan["proposals"])
+        self.assertEqual(server.call_args.args[0],"http://127.0.0.1:8080/v1/chat/completions")
 
 if __name__ == "__main__":
     unittest.main()

@@ -1,4 +1,4 @@
-# AV² Live QA · preview 0.1
+# AV² Live QA · preview 0.2
 
 **A runnable, AI-assisted QA loop for a Git checkout, not a prompt-only demo.** The AI analyses requirements, CI configuration and changed files; the runtime owns test execution, evidence and HOLD. Start at Round 1. Round number is independent of commit and CI run IDs. No installation of a production gate or deployment action is included.
 
@@ -6,7 +6,7 @@
 
 1. Download and unzip the package. Use Python **3.11+** and **Git**. On Windows, run the commands in a terminal with `py -3` in place of `python3`.
 2. Open the extracted `av2-live` folder alongside an authorised local Git checkout in a coding agent that can read files and run terminal commands. Ask: **“Read SKILL.md. Start AV² independent QA on this checkout. Discover first; ask me only for missing requirements or access. Do not change the pipeline or deploy.”** If your agent supports installed skills, load the entire folder (not just SKILL.md). No agent-specific extension is required.
-3. The host uses discovery and a structured request/response. For unattended local analysis, run the worker with an **explicitly approved, installed local Ollama model** instead. Without a model or connected host, discovery still lists files and missing information; it cannot do AI review. A host may send evidence to its provider under its own permissions; do not choose a cloud host for material you cannot share.
+3. The host uses discovery and a structured request/response. For unattended local analysis, run the worker with an **explicitly approved, installed local model** (Ollama or llama.cpp) instead. Without a model or connected host, discovery still lists files and missing information; it cannot do AI review. A host may send evidence to its provider under its own permissions; do not choose a cloud host for material you cannot share.
 
 ## Configure once
 
@@ -47,12 +47,12 @@ The AI reads the request and writes this JSON shape to a file outside the checko
 }
 ```
 
-Run `submit /path/to/response.json --host "my AI coding tool"`. The label identifies the submitting host by declaration, not authentication. The runtime rejects expired/context-changed plans and unknown citations. It uses approval-scoped commands for the phase, not commands emitted by the model. To invoke an installed local Ollama model directly, use `ai --ollama YOUR_LOCAL_MODEL`. See [Ollama's local JSON output contract](https://docs.ollama.com/capabilities/structured-outputs). Connect only to your intended local service; this preview does not provide provider accounts, keys or hosted inference.
+Run `submit /path/to/response.json --host "my AI coding tool"`. The label identifies the submitting host by declaration, not authentication. The runtime rejects expired/context-changed plans and unknown citations. It uses approval-scoped commands for the phase, not commands emitted by the model. To invoke an installed local Ollama model directly, use `ai --ollama YOUR_LOCAL_MODEL`. See [Ollama's local JSON output contract](https://docs.ollama.com/capabilities/structured-outputs). For a [local llama.cpp server](https://github.com/ggml-org/llama.cpp/blob/master/tools/server/README.md) bound to `127.0.0.1:8080`, use `ai --llama MODEL_ALIAS` or `watch --llama MODEL_ALIAS`. Use your own verified binaries/model; none are bundled. Connect only to the intended local service, not a cloud proxy. This preview provides no provider accounts, keys or hosted inference.
 
 ### Work in parallel with development
 
 - **Proposal:** use `--phase proposal discover`, then `--phase proposal submit …` to review business expectations before implementation; the configured proposal checks should not need a built artifact.
-- **Development:** `watch --ollama YOUR_LOCAL_MODEL` reacts to changes in the scoped local working tree, built file, policy or active suite while running. Leave it running independently of your coding session. Without `--ollama`, `watch` writes new requests and depends on a host that actually polls and submits. A closed chat is not a background worker. The operator/build process still produces the artifact; AV² does not run arbitrary build commands.
+- **Development:** `watch --ollama YOUR_LOCAL_MODEL` reacts to changes in the scoped local working tree, built file, policy or active suite while running. Leave it running independently of your coding session. Without `--ollama`, `watch` writes new requests and depends on a host that actually polls and submits. A closed chat is not a background worker. See [Background operation](#background-operation) for startup, restart and health. The operator/build process still produces the artifact; AV² does not run arbitrary build commands.
 - **QA evolution:** candidate assertions are executed in shadow against the built file. A failed candidate pauses for review, separately from failures in approved regressions; passing candidates do not silently enter the active suite. Review the requirement and the expected failure/pass on equivalent known-bad and known-good builds, then use `promote ROUND CHECK_ID --reason "…"`. Existing checks cannot be replaced by model proposals. Export the approved suite with `export-suite /path/to/suite.json` to version it independently for CI. Re-run after promotion; prior evidence does not automatically cover the new suite.
 - **CI:** run `--phase ci --expected-commit SHA --output /outside/checkout/receipt.json check` after building. Exit **2** means HOLD (never treat a missing receipt, skipped test, tool error or nonzero exit as pass). `--suite PATH` loads the reviewed baseline on an isolated runner. Optionally provide `--development-receipt PATH` to require a trusted, matching PASS from a model-backed development round before CI tests start. The receipt must be supplied by the independent owner, not read blindly from a PR.
 - **HOLD:** a failed test, missing preliminary input or invalid evidence cannot become green on the same run. The active worker waits; inspect the receipt and then explicitly `resume --reason "…"` to allow new runs. Resuming does not turn the original receipt green. Fresh CI jobs need a protected, external manual approval/retry process; a local pause file does not travel automatically to another runner.
@@ -60,9 +60,24 @@ Run `submit /path/to/response.json --host "my AI coding tool"`. The label identi
 
 ### CI/CD portability and evidence
 
-The runtime is invoked the same way from any pipeline that can run Python on Git and supply the correct artifact and independent policy. [GitHub Actions](ci/github-actions.yml) and [Azure Pipelines](ci/azure-pipelines.yml) are inert templates; provision the isolated worker, trusted inputs and the build step first. For secure rollout see [GitHub's secure-use guidance](https://docs.github.com/en/actions/reference/security/secure-use) and [Azure pipeline conditions](https://learn.microsoft.com/en-us/azure/devops/pipelines/process/conditions). Do not use privileged execution on unreviewed branches. No hosted run or existing pipeline is modified by downloading this ZIP.
+The runtime is invoked the same way from any pipeline that can run Python on Git and supply the correct artifact and independent policy. [GitHub Actions](ci/github-actions.yml) and [Azure Pipelines](ci/azure-pipelines.yml) are inert templates; provision the isolated worker, trusted inputs and the build step first. For secure rollout see [GitHub's secure-use guidance](https://docs.github.com/en/actions/reference/security/secure-use) and [Azure pipeline conditions](https://learn.microsoft.com/en-us/azure/devops/pipelines/process/conditions). Do not use privileged execution on unreviewed branches. Downloading the ZIP does not enable a workflow. The AV² pilot branch additionally runs an isolated [hosted proof](ci/hosted_proof.py) after a push; the proof deliberately uses a synthetic app and a reviewed suite without AI, credentials or deploy.
 
 The receipt records actual Git SHA, working-tree digest, SHA-256 of the file supplied to tests, test results, phase, review, policy and suite SHA. GitHub/Azure run IDs and source SHA, when present, are metadata; for PR integration keep the source head and actual checked-out merge SHA separate. Use `--phase ci verify PATH_TO_RECEIPT` on the exact candidate in a trusted job: it refuses stale commits, artifact bytes or policy/suite. **This checks identity, not authenticity.** Transport receipts via an authenticated, independent CI channel. A generic command may ignore the file path AV² supplies; put at least one mandatory artifact-level assertion in the suite and ensure other test runners actually consume the specified bytes. No provenance attestation, signed receipt, remote CI adapter, production monitor or semantic vector search is bundled. Dashboard/API is local/read-only (`GET /runs.json`); never proxy it to a network or publish private receipts. Review contents before attaching receipts to a public CI run.
+
+### Background operation
+
+Use a continuously powered machine that you administer. Start the model separately, then use the same repo, policy and state arguments from the quick start:
+
+```sh
+python3 av2.py --repo /absolute/checkout --state /absolute/state --policy /absolute/policy.json watch --ollama YOUR_LOCAL_MODEL
+python3 av2.py --repo /absolute/checkout --state /absolute/state status
+```
+
+Keep the state directory private, persistent and separate from the checkout. One watcher owns it at a time. A completed unchanged snapshot is not rerun merely because the worker restarts. Failed models are retried with backoff; no PASS is created while inference is unavailable. A prior HOLD survives restart and requires a separate human `resume`. The dashboard and `GET /status.json` distinguish waiting for a host, waiting for a human, degraded inference, and a stale offline heartbeat. A checkout is polled, so several edits between samples can collapse into one snapshot; it is not a durable queue of every local edit.
+
+- **Windows:** review `ops/windows-worker.ps1`. Run it with explicit `-Repo`, `-State`, `-Policy` and `-Model` paths/values after testing in a terminal. It registers only a current-user at-logon task. It does not keep a machine awake or run before login. Remove it with `-Remove` (and the same `-TaskName` if specified). See [Task Scheduler settings](https://learn.microsoft.com/en-us/powershell/module/scheduledtasks/new-scheduledtasksettingsset).
+- **Linux:** review `ops/av2-worker.service`, replace the paths/model, install it in the dedicated user's systemd configuration and enable it with `systemctl --user enable --now av2-worker.service`. Login-independent startup must be deliberately configured by the machine owner. No OS service is installed by opening the ZIP.
+- **Hosted pipeline:** only the dispatched/pushed CI job runs in the hosted runner. The local watcher and hosted runner are not a shared service; for a controlled pilot pass a reviewed suite and development receipt through a trusted channel. Central shared state, autonomous hosted inference, issue/telemetry subscriptions and production release enforcement are not included.
 
 ## Verification
 
