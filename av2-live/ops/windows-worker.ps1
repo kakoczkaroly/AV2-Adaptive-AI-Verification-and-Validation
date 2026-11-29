@@ -6,6 +6,7 @@ param(
   [Parameter(Mandatory=$true,ParameterSetName="Install")][string]$State,
   [Parameter(Mandatory=$true,ParameterSetName="Install")][string]$Policy,
   [Parameter(Mandatory=$true,ParameterSetName="Install")][ValidatePattern('^[a-zA-Z0-9:_.-]+$')][string]$Model,
+  [Parameter(ParameterSetName="Install")][ValidateSet("Ollama","Llama")][string]$Backend = "Ollama",
   [Parameter(Mandatory=$true,ParameterSetName="Remove")][switch]$Remove,
   [ValidatePattern('^[a-zA-Z0-9_-]+$')][string]$TaskName = "AV2-Live-QA"
 )
@@ -28,7 +29,8 @@ foreach($value in @($runtime,$repoFull,$stateFull,$policyFull)) {
 }
 & $python -c "import sys; raise SystemExit(0 if sys.version_info >= (3, 11) else 1)"
 if($LASTEXITCODE -ne 0){throw "Python 3.11+ is required."}
-$argsText = '"{0}" --repo "{1}" --state "{2}" --policy "{3}" watch --ollama "{4}"' -f $runtime,$repoFull,$stateFull,$policyFull,$Model
+$backendFlag = if ($Backend -eq 'Llama') { '--llama' } else { '--ollama' }
+$argsText = '"{0}" --repo "{1}" --state "{2}" --policy "{3}" watch {4} "{5}"' -f $runtime,$repoFull,$stateFull,$policyFull,$backendFlag,$Model
 $action = New-ScheduledTaskAction -Execute $python -Argument $argsText -WorkingDirectory (Split-Path $runtime)
 $identity = [Security.Principal.WindowsIdentity]::GetCurrent().Name
 $principal = New-ScheduledTaskPrincipal -UserId $identity -LogonType Interactive -RunLevel Limited

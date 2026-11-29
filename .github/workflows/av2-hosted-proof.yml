@@ -23,6 +23,10 @@ jobs:
         shell: bash
         working-directory: av2-live
         run: python3 -m unittest discover -s tests -v
+      - name: Verify systemd restart and cleanup on Linux
+        shell: bash
+        working-directory: av2-live
+        run: bash ci/systemd_proof.sh "$RUNNER_TEMP/av2-systemd-proof" "$GITHUB_RUN_ID"
       - name: Retain proof
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
@@ -54,7 +58,7 @@ jobs:
           python example/setup.py $proof
           if ($LASTEXITCODE -ne 0) { throw 'Failed to create isolated checkout' }
           try {
-            .\ops\windows-worker.ps1 -Repo (Join-Path $proof checkout) -State (Join-Path $proof state) -Policy (Join-Path $proof policy.json) -Model no-model-for-scheduler-test -TaskName $task
+            .\ops\windows-worker.ps1 -Repo (Join-Path $proof checkout) -State (Join-Path $proof state) -Policy (Join-Path $proof policy.json) -Model no-model-for-scheduler-test -Backend Llama -TaskName $task
             $status = Join-Path $proof state\worker-status.json
             foreach ($i in 1..30) {
               if (Test-Path $status) { break }
@@ -62,7 +66,7 @@ jobs:
             }
             if (!(Test-Path $status)) { throw 'Scheduled worker did not start' }
             $record = Get-Content $status -Raw | ConvertFrom-Json
-            if ($record.health -notin @('ANALYSING','DEGRADED')) { throw "Unexpected worker state $($record.health)" }
+            if ($record.mode -ne 'llama.cpp' -or $record.health -notin @('ANALYSING','DEGRADED')) { throw "Unexpected worker state $($record.health)" }
             if (Test-Path (Join-Path $proof state\runs)) { throw 'Worker recorded unexpected evidence without a model' }
           } finally {
             if (Get-ScheduledTask -TaskName $task -ErrorAction SilentlyContinue) {

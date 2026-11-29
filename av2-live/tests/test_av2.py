@@ -191,15 +191,32 @@ sys.exit(av2.main())
         finally:
             sys.path.pop(0)
         req=self.discover()
-        plan={"summary":"Expected result is version-bound","sources":["docs/checkout.md"],"questions":[],
-              "proposals":[{"id":"checkout-total","path":["order","totalHuf"],"equals":8970,
-                           "source":"docs/checkout.md","reason":"Documented total"}]}
-        with patch.object(av2,"local_model_post",return_value={
-            "choices":[{"message":{"content":json.dumps(plan)}}]}) as server:
+        raw={"decision":"assert","key":"order.totalHuf","expected":8970,
+             "evidence_file":"docs/checkout.md","reason":"Documented total"}
+        def fake(body):
+            return {"choices":[{"message":{"content":json.dumps(body)}}]}
+        with patch.object(av2,"local_model_post",return_value=fake(raw)) as server:
             reviewed=av2.review(req,av2.llama_review(req,"fixture-alias"))
+            self.assertEqual(server.call_args.args[0],"http://127.0.0.1:8080/v1/chat/completions")
+            self.assertIn("order.totalHuf",server.call_args.args[1]["messages"][1]["content"])
         self.assertEqual(reviewed["requestId"],req["requestId"])
-        self.assertEqual(reviewed["proposals"],plan["proposals"])
-        self.assertEqual(server.call_args.args[0],"http://127.0.0.1:8080/v1/chat/completions")
+        self.assertEqual(reviewed["proposals"][0]["path"],["order","totalHuf"])
+        self.assertEqual(reviewed["proposals"][0]["equals"],8970)
+        excerpt=next(e for e in req["excerpts"] if e["path"]=="docs/checkout.md")
+        excerpt["text"]="order.totalHuf must equal the integer 8970."
+        self.assertEqual(av2.reconcile_integer_requirement(req,"order.totalHuf","integer 8970","docs/checkout.md"),8970)
+        self.assertEqual(av2.reconcile_integer_requirement(req,"order.totalHuf","integer 8170","docs/checkout.md"),"integer 8170")
+        excerpt["text"]+=" order.totalHuf must equal the integer 8000."
+        self.assertEqual(av2.reconcile_integer_requirement(req,"order.totalHuf","integer 8970","docs/checkout.md"),"integer 8970")
+        with patch.object(av2,"local_model_post",return_value=fake({**raw,"expected":{}})):
+            with self.assertRaisesRegex(ValueError,"scalar"):
+                av2.llama_review(req,"fixture-alias")
+        with patch.object(av2,"local_model_post",return_value=fake({**raw,"key":"../outside"})):
+            with self.assertRaisesRegex(ValueError,"JSON output key"):
+                av2.llama_review(req,"fixture-alias")
+        with patch.object(av2,"local_model_post",return_value=fake({**raw,"evidence_file":"unseen.md"})):
+            with self.assertRaisesRegex(ValueError,"approved source"):
+                av2.llama_review(req,"fixture-alias")
 
 if __name__ == "__main__":
     unittest.main()
