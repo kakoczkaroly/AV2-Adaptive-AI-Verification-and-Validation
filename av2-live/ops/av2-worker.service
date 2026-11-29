@@ -1,0 +1,13 @@
+# Copy to ~/.config/systemd/user/ after replacing all absolute path placeholders.
+[Unit]
+Description=AV2 Live QA local development watcher
+
+[Service]
+Type=simple
+ExecStart=/usr/bin/python3 "/ABSOLUTE/av2-live/av2.py" --repo "/ABSOLUTE/checkout" --state "/ABSOLUTE/av2-state" --policy "/ABSOLUTE/policy.json" watch --ollama LOCAL_MODEL
+Restart=on-failure
+RestartSec=10
+NoNewPrivileges=true
+
+[Install]
+WantedBy=default.target
