@@ -1,0 +1,31 @@
+name: AV2 hosted proof
+on:
+  push:
+    branches:
+      - pilot/av2-live-qa
+permissions:
+  contents: read
+jobs:
+  pilot:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Check automatic Git event and record evidence
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          python3 av2-live/ci/hosted_proof.py "$RUNNER_TEMP/av2-hosted"
+      - name: Retain proof
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: av2-hosted-proof
+          path: |
+            ${{ runner.temp }}/av2-hosted/summary.json
+            ${{ runner.temp }}/av2-hosted/pass.json
+            ${{ runner.temp }}/av2-hosted/hold.json
+          if-no-files-found: error
