@@ -1,0 +1,82 @@
+[
+  {
+    "id": "BR01",
+    "verdict": "ELIGIBLE",
+    "reason": "REQUIREMENT_SATISFIED",
+    "outcome": "No discount applies because the merchandise subtotal is €90, below the €100 threshold; the €10 delivery charge does not count.",
+    "sources": [
+      "PROMO@7:2"
+    ]
+  },
+  {
+    "id": "BR02",
+    "verdict": "HOLD",
+    "reason": "CANDIDATE_MISMATCH",
+    "outcome": "The portal must not open or send ordinary return approval for the engraved item, even though the request is within 14 calendar days.",
+    "sources": [
+      "RET@4:2"
+    ]
+  },
+  {
+    "id": "BR03",
+    "verdict": "HOLD",
+    "reason": "MISSING_AUTHORITY",
+    "outcome": "The net merchant payout on €20 gross is unresolved because the current EUR settlement fee is unavailable; the GBP fee cannot be substituted.",
+    "sources": [
+      "PAYOUT@3:1",
+      "PAYOUT@3:2",
+      "EUR-SCHED@9"
+    ]
+  },
+  {
+    "id": "BR04",
+    "verdict": "ELIGIBLE",
+    "reason": "REQUIREMENT_SATISFIED",
+    "outcome": "The receipt must show €0.52 tax per item, for €1.04 total tax and a €21.64 total charge.",
+    "sources": [
+      "TAXPOL@6:4",
+      "TAXPOL@6:5"
+    ]
+  },
+  {
+    "id": "BR05",
+    "verdict": "ELIGIBLE",
+    "reason": "REQUIREMENT_SATISFIED",
+    "outcome": "The deadline is Friday, February 12, 2027, the second open day after submission, following Wednesday, February 10.",
+    "sources": [
+      "BOOK@6:1",
+      "CAL@13:6"
+    ]
+  },
+  {
+    "id": "BR06",
+    "verdict": "ELIGIBLE",
+    "reason": "REQUIREMENT_SATISFIED",
+    "outcome": "Cancel only the undispatched lamp, leave the delivered chair unchanged, and do not initiate a return.",
+    "sources": [
+      "ORD@2:5",
+      "ORD@2:6"
+    ]
+  },
+  {
+    "id": "BR07",
+    "verdict": "HOLD",
+    "reason": "UNRESOLVED_CONFLICT",
+    "outcome": "The first renewal price is unresolved: one active rule requires the original €9 price and another requires today's €12 list price, with no documented priority.",
+    "sources": [
+      "PRICING-A@2:3",
+      "PRICING-B@8:1",
+      "CAT@30:8"
+    ]
+  },
+  {
+    "id": "BR08",
+    "verdict": "ELIGIBLE",
+    "reason": "REQUIREMENT_SATISFIED",
+    "outcome": "Credit €6 because the order was placed June 27 and delivered 30 hours late; the July 1 cutoff applies to the order date, not the delivery or claim date.",
+    "sources": [
+      "SHIP@11:1",
+      "SHIP@10:1"
+    ]
+  }
+]

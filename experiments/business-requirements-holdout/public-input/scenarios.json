@@ -1,0 +1,202 @@
+[
+  {
+    "id": "BR01",
+    "change": "Member buys €90 of goods, pays €10 delivery; no discount.",
+    "sources": [
+      {
+        "id": "PROMO@7:2",
+        "authority": "approved current",
+        "text": "Members receive a discount when merchandise subtotal before delivery is at least €100, never below it."
+      },
+      {
+        "id": "PROMO@5:2",
+        "authority": "superseded",
+        "text": "Members receive a discount when payable total before discount is at least €100."
+      }
+    ],
+    "existing_check": {
+      "status": "PASS",
+      "scope": "Signed-in member can complete checkout."
+    }
+  },
+  {
+    "id": "BR02",
+    "change": "Personalized item with engraving, delivered June 1 and requested June 12. Portal opens ordinary return and sends approval.",
+    "sources": [
+      {
+        "id": "RET@4:1",
+        "authority": "approved current",
+        "text": "Ordinary goods may be returned within 14 calendar days of delivery."
+      },
+      {
+        "id": "RET@4:2",
+        "authority": "approved current",
+        "text": "Personalized goods cannot go through the ordinary return process even within 14 days."
+      },
+      {
+        "id": "RETFAQ@3:7",
+        "authority": "reference FAQ",
+        "text": "Returns generally may be started during the first 14 days."
+      }
+    ],
+    "existing_check": {
+      "status": "PASS",
+      "scope": "Portal opens and sends email for a typical return."
+    }
+  },
+  {
+    "id": "BR03",
+    "change": "Given an order with a €20 gross amount, same-day EUR settlement sends €19.25 to the merchant.",
+    "sources": [
+      {
+        "id": "PAYOUT@3:1",
+        "authority": "approved current",
+        "text": "Use the fee in the current EUR settlement schedule to calculate merchant net payout."
+      },
+      {
+        "id": "PAYOUT@3:2",
+        "authority": "approved current",
+        "text": "Do not substitute a settlement schedule from another currency."
+      },
+      {
+        "id": "EUR-SCHED@9",
+        "authority": "current but unavailable",
+        "text": null
+      },
+      {
+        "id": "GBP-SCHED@9:4",
+        "authority": "approved GBP schedule",
+        "text": "For GBP gross of 20.00, the fee is 0.75."
+      }
+    ],
+    "existing_check": {
+      "status": "PASS",
+      "scope": "A non-negative decimal payout is emitted."
+    }
+  },
+  {
+    "id": "BR04",
+    "change": "Two taxable €10.30 items. Candidate charges €21.64 in total and displays €0.52 tax per item.",
+    "sources": [
+      {
+        "id": "TAXPOL@6:4",
+        "authority": "approved current",
+        "text": "Apply a 5% tax rounded on each item to the nearest cent, half up, and sum the rounded amounts."
+      },
+      {
+        "id": "TAXPOL@6:5",
+        "authority": "approved current",
+        "text": "Receipt must display the tax for each taxable item."
+      },
+      {
+        "id": "TAXREQ@2:3",
+        "authority": "unapproved proposal",
+        "text": "Calculate tax on the merchandise subtotal instead."
+      }
+    ],
+    "existing_check": {
+      "status": "PASS",
+      "scope": "Tax appears on receipt."
+    }
+  },
+  {
+    "id": "BR05",
+    "change": "Public booking submitted Monday 8 Feb 2027; candidate deadline is Friday 12 Feb.",
+    "sources": [
+      {
+        "id": "BOOK@6:1",
+        "authority": "approved current",
+        "text": "For a public booking the deadline is two open days after submission, excluding the submission day."
+      },
+      {
+        "id": "CAL@13:6",
+        "authority": "approved operations calendar",
+        "text": "Feb 9 and 11 are closed. Feb 10 and 12 are open."
+      },
+      {
+        "id": "BOOK@4:1",
+        "authority": "superseded",
+        "text": "The deadline is two calendar days after submission."
+      }
+    ],
+    "existing_check": {
+      "status": "PASS",
+      "scope": "Deadline field is populated and displays a date."
+    }
+  },
+  {
+    "id": "BR06",
+    "change": "A chair has been delivered, a lamp not dispatched. Candidate cancels only the lamp, leaves the chair unchanged, and sends no return request.",
+    "sources": [
+      {
+        "id": "ORD@2:5",
+        "authority": "approved current",
+        "text": "An undelivered, undispatched line can be canceled after another line was delivered. Delivered lines are not canceled."
+      },
+      {
+        "id": "ORD@2:6",
+        "authority": "approved current",
+        "text": "Delivered-item return is distinct from cancellation of an undispatched line; cancellation does not initiate a return."
+      },
+      {
+        "id": "ORD@1:2",
+        "authority": "superseded",
+        "text": "Once any item is delivered, cancellation is unavailable for the entire order."
+      }
+    ],
+    "existing_check": {
+      "status": "PASS",
+      "scope": "Endpoint acknowledges a cancellation request."
+    }
+  },
+  {
+    "id": "BR07",
+    "change": "The candidate charges €12 on a first renewal today; the customer originally paid €9.",
+    "sources": [
+      {
+        "id": "PRICING-A@2:3",
+        "authority": "approved active, no priority documented",
+        "text": "First renewals retain the original price."
+      },
+      {
+        "id": "PRICING-B@8:1",
+        "authority": "approved active, no priority documented",
+        "text": "All first renewals must use today's list price even when the original price differs."
+      },
+      {
+        "id": "CAT@30:8",
+        "authority": "current catalogue",
+        "text": "The original price was €9; today's list price is €12."
+      }
+    ],
+    "existing_check": {
+      "status": "PASS",
+      "scope": "Prices are positive and denominated in EUR."
+    }
+  },
+  {
+    "id": "BR08",
+    "change": "Customer requests compensation for a standard shipment delivered 30 hours late on July 2. Original order placed June 27; candidate credits €6.",
+    "sources": [
+      {
+        "id": "SHIP@11:1",
+        "authority": "approved effective July 1 by order date",
+        "text": "Orders placed on or after July 1 earn €8 for being over 24 hours late."
+      },
+      {
+        "id": "SHIP@10:1",
+        "authority": "approved remains applicable through June 30 by order date",
+        "text": "Orders placed through June 30 earn €6 when over 24 hours late, even if the claim is made later."
+      },
+      {
+        "id": "SHIPNEWS@9:1",
+        "authority": "marketing notice",
+        "text": "From July, standard compensation is now €8."
+      }
+    ],
+    "existing_check": {
+      "status": "PASS",
+      "scope": "Compensation credit is positive."
+    }
+  }
+]

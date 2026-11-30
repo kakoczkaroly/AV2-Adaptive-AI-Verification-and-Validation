@@ -1,0 +1,25 @@
+{
+  "cases": 8,
+  "gold_HOLD": 3,
+  "model": {
+    "verdict_correct": 8,
+    "reason_correct": 8,
+    "outcome_correct": 8,
+    "complete_grounding": 8
+  },
+  "citation_counts": {
+    "cited": 16,
+    "resolves_to_known_id": 16,
+    "relevant": 16
+  },
+  "unknown_case_ids": 0,
+  "duplicate_case_ids": 0,
+  "malformed_rows": 0,
+  "existing_test_only_control": {
+    "correct": 5,
+    "false_green": 3,
+    "false_hold": 0
+  },
+  "meets_all_pilot_thresholds": true,
+  "misses": []
+}
