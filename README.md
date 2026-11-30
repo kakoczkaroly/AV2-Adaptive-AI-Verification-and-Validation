@@ -4,6 +4,8 @@
 
 A patch fixes duplicate quote requests. The new test passes. The next patch stops counting legitimate requests, but CI still looks green because the QA suite silently dropped the check that could have caught it. **Who should be allowed to change the evidence that approves a release?**
 
+**[Read the AV² study](docs/AV2-STUDY.md)** · [What works today](docs/AV2-STUDY.md#capability-map) · [Compare QA approaches](docs/AV2-STUDY.md#qa-comparison)
+
 **[Join the debate: what must independent QA own? →](https://github.com/kakoczkaroly/AV2-Adaptive-AI-Verification-and-Validation/issues/2)**  
 Bring one counterexample, one missing signal or one reason the model would fail in your pipeline.
 
@@ -29,7 +31,8 @@ It runs a fictional quote-counting example: current evidence for the correct ver
 | [Examples](examples/) · [Tests](tests/) | Versioned Change Unit example, runnable fixture and verification |
 
 **What works now:** local report evaluation with a policy and versioned evidence, plus deterministic QA-suite replay.  
-**What comes next:** a protected CI integration, followed by scoped adapters for the tracker, test runners and observability. AV² should take on routine QA work, not grant itself release authority, approve critical policy changes or replace accountable human review.
+**What the private lab demonstrated:** a revision-bound PR verdict, one reviewed AI-authored test reused on a later PR, focused regression selection, a 12-hour hosted continuity trial and an advisory Azure DevOps run. [Results and limits](docs/AV2-STUDY.md#4-what-we-tested).  
+**What comes next:** a protected production CI integration, followed by scoped adapters for the tracker, test runners and observability. AV² should take on routine QA work, not grant itself release authority, approve critical policy changes or replace accountable human review.
 
 [Propose your first integration](https://github.com/kakoczkaroly/AV2-Adaptive-AI-Verification-and-Validation/issues/2) · [Explore related communities](docs/INTEGRATIONS.md#candidate-integration-points-not-affiliations) · [Original v0.1 discussion](https://github.com/kakoczkaroly/AV2-Adaptive-AI-Verification-and-Validation/discussions/1)
 
