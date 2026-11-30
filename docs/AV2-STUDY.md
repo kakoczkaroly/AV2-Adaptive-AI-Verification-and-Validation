@@ -2,7 +2,7 @@
 
 ## A double-helix model for independent assurance in continuous software delivery
 
-**Károly Kakocz** · **Working paper and open RFC** · Public working paper v0.2 · 30 November 2026
+**Károly Kakocz** · **Working paper and open RFC** · Public working paper v0.2.1 · 30 November 2026
 
 **Question for reviewers:** If the same team or agent can change the product and the tests that approve it, what would make you trust a green build?
 
@@ -109,11 +109,11 @@ The table reports separate experiments, not one uninterrupted end-to-end product
 
 **Separate Azure DevOps sandbox check.** A manually started hosted run read a real private PR and its linked Boards work items and executed version-pinned CLI checks. The first model response named the right failing contract but paraphrased the source, so the literal citation check rejected it. After switching to revision-bound sentence references and replaying the same PR, the selected check caught the exact seeded regression: an unrecognized status returned success instead of being rejected. The full reference set found the same defect. However, the model selected a real but irrelevant sentence as support and omitted the new feature acceptance tests; only the complete reference set executed those tests. A reference ID proves that a source exists, not that it supports the claim. This case motivates a separate semantic grounding check and explicit new-feature coverage. The replay was not an independent second sample, an automatic PR trigger or a release policy.
 
-### Follow-up A: signed release evidence in GitHub Actions
+### Follow-up A: signed release evidence in GitHub Actions and Azure Pipelines
 
 The [signed release evidence pilot](SIGNED-RELEASE-GATE.md) adds an independently configured public key, a signed receipt, a freshness window, and a byte-for-byte digest of the deployment candidate. A matching label is no longer sufficient. In [GitHub Actions run 46446742115](https://github.com/kakoczkaroly/AV2-Adaptive-AI-Verification-and-Validation/actions/runs/46446742115), all **17 fixture checks** passed on Node.js 22. The clean fixture returned ELIGIBLE for independent owner approval. The verifier held failed or missing checks, an older revision, mismatched bytes, stale policy, expired evidence and evidence from another signing key. Passing the verifier did not authorize deployment.
 
-These tests used generated keys and synthetic artifacts. They did not exercise a production signing service, an installed required gate, a real approval step or a live deployment. The Azure template uses the same cases and is not yet hosted validation. The installer and controlled release pilot remain open in [#13](https://github.com/kakoczkaroly/AV2-Adaptive-AI-Verification-and-Validation/issues/13).
+These tests used generated keys and synthetic artifacts. They did not exercise a production signing service, an installed required gate, a real approval step or a live deployment. A separate, manually started Azure Pipelines sandbox job fetched the four verifier and test source files from the same pinned public implementation revision (`5952c1eb240f50bca0a345680f38e827fff2ccf8`) and ran `node --test tests/release-gate.test.mjs` on Node.js 22.23.5: **17 passed, 0 failed**. The job used synthetic fixtures, no deployment or signing credentials, and an isolated branch. The detailed Azure log is private; the pinned test source is public. This is a second hosted execution of the verifier, not native Azure approval or policy enforcement. The installer and controlled release pilot remain open in [#13](https://github.com/kakoczkaroly/AV2-Adaptive-AI-Verification-and-Validation/issues/13).
 
 ### Follow-up B: blind interpretation of business requirements
 
