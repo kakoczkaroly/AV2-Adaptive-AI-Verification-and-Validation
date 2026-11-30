@@ -1,0 +1,25 @@
+{
+  "schema": "av2.portable-report/v1",
+  "candidate": {
+    "id": "fictional-candidate-17",
+    "artifactSha256": "8888888888888888888888888888888888888888888888888888888888888888"
+  },
+  "runId": "synthetic-run-17",
+  "suiteRevision": "gift-checks@3",
+  "requirementRevisions": [
+    {
+      "id": "jira-cloud:sample-tenant:issue:10473",
+      "revisionSha256": "f2f203da466b5545ec71e65747d3ec9a5fe4e65c0c90f939787f5785ada5b1ef"
+    }
+  ],
+  "results": [
+    {
+      "checkId": "gift-receipt-no-price",
+      "status": "PASS"
+    },
+    {
+      "checkId": "normal-receipt-keeps-price",
+      "status": "PASS"
+    }
+  ]
+}

@@ -2,7 +2,7 @@
 
 ## A double-helix model for independent assurance in continuous software delivery
 
-**Károly Kakocz** · **Working paper and open RFC** · Public working paper v0.2.3 · 30 November 2026
+**Károly Kakocz** · **Working paper and open RFC** · Public working paper v0.2.4 · 30 November 2026
 
 **Question for reviewers:** If the same team or agent can change the product and the tests that approve it, what would make you trust a green build?
 
@@ -145,6 +145,10 @@ A single diagnostic covered 24 new synthetic changes across subscriptions, libra
 - **Audit trail:** 20/24 put every decisive source in the governing field; 16/24 matched the exact source-role rubric. In all four missing-authority cases, the model correctly cited the registry confirming that the mandatory document was unavailable, but placed it under supporting evidence. Four other results exceeded the predeclared list of acceptable exclusions by citing a rule for a different scenario. These were strict traceability misses, not false release decisions.
 
 The reference is synthetic and organizer-authored; no independent human grading, production rollout or measured improvement over the previous six-case study is claimed. The change to investigate is a separate **required blocker evidence** field, distinct from governing rules and optional background. Validate it on unseen cases and keep the original score frozen rather than reclassifying the current outputs.
+
+### Framework portability: offline requirement and result exchange
+
+The [portable exchange example](../examples/portable-exchange/README.md) gives any CI system a versioned JSON input and output boundary. It can normalize a local Jira Cloud issue capture, check a reported result against a separately supplied build, suite and requirement binding, and preview an Xray Cloud payload without writing to a tenant. All 14 local tests passed, including wrong-build and missing-check cases. A bound reported pass is an observation, not verified provenance or release authorization. No live Jira/Xray integration, native Azure merge protection or new endurance result is claimed by this addition.
 
 ## 5. Reproduce the public result
 
