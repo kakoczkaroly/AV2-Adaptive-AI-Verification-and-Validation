@@ -1,5 +1,9 @@
 # AV² · Adaptive AI Verification & Validation
 
+![AV² v1.0.0 Pilot: A green build is not a QA verdict.](demos/av2-pilot-launch.svg)
+
+**[Try the v1.0.0 Pilot](docs/PILOT-QUICKSTART.md)** · [Where AV² fits](docs/PILOT-RELATED-APPROACHES.md) · [Release notes](docs/PILOT-RELEASE.md)
+
 ## What would make you trust a green build?
 
 A patch fixes duplicate quote requests. The new test passes. The next patch stops counting legitimate requests, but CI still looks green because the QA suite silently dropped the check that could have caught it. **Who should be allowed to change the evidence that approves a release?**
@@ -31,9 +35,10 @@ It runs a fictional quote-counting example: current evidence for the correct ver
 | [Examples](examples/) · [Tests](tests/) | Versioned Change Unit example, runnable fixture and verification |
 
 **What works now:** local report evaluation with a policy and versioned evidence, plus deterministic QA-suite replay.  
-**What the private lab demonstrated:** a revision-bound PR verdict, one reviewed AI-authored test reused on a later PR, focused regression selection, a 12-hour hosted continuity trial and an advisory Azure DevOps run. [Results and limits](docs/AV2-STUDY.md#4-what-we-tested).  
+**What the private lab demonstrated:** a revision-bound PR verdict, one reviewed AI-authored test reused on a later PR, focused regression selection, a 12-hour hosted continuity trial and an advisory Azure DevOps feature PR. [Results and limits](docs/AV2-STUDY.md#4-what-we-tested).  
 **What comes next:** a protected production CI integration, followed by scoped adapters for the tracker, test runners and observability. AV² should take on routine QA work, not grant itself release authority, approve critical policy changes or replace accountable human review.
 
 [Propose your first integration](https://github.com/kakoczkaroly/AV2-Adaptive-AI-Verification-and-Validation/issues/2) · [Explore related communities](docs/INTEGRATIONS.md#candidate-integration-points-not-affiliations) · [Original v0.1 discussion](https://github.com/kakoczkaroly/AV2-Adaptive-AI-Verification-and-Validation/discussions/1)
 
-*Early prototype and open RFC by Károly Kakocz. No production connectors, live AI evaluation or deployment permissions are shipped.*
+*Version 1.0.0 Pilot of the methodology and reference implementation by Károly Kakocz. No production connectors, managed AI service or deployment authority is shipped.*
+
