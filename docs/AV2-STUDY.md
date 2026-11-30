@@ -2,7 +2,7 @@
 
 ## A double-helix model for independent assurance in continuous software delivery
 
-**Károly Kakocz** · **Working paper and open RFC** · Public working paper v0.2.1 · 30 November 2026
+**Károly Kakocz** · **Working paper and open RFC** · Public working paper v0.2.2 · 30 November 2026
 
 **Question for reviewers:** If the same team or agent can change the product and the tests that approve it, what would make you trust a green build?
 
@@ -119,7 +119,22 @@ These tests used generated keys and synthetic artifacts. They did not exercise a
 
 In a preregistered eight-case synthetic diagnostic, one fresh `gpt-6.2-sol` agent received the scenarios and source excerpts but not the answer key. It matched **8/8** expected dispositions, reasons and outcomes; **16/16** cited clauses were relevant under the scoring rubric. It correctly held the three problematic cases: a candidate violated the applicable rule, an authoritative fee schedule was missing, and two active rules contradicted each other. A deliberately narrow existing-check-status control, which saw a green check in every case, missed all three. Its 5/8 score is not a comparison against conventional requirements-aware QA.
 
-An AI agent separate from the solver prepared the cases and gold labels. The rubric was fixed before the run; mapping the solver’s free-text outcomes into that rubric was done afterward. There was no independent human grading. The experiment supplied source excerpts with authority labels instead of testing whether the agent could find the right documents. One run on eight synthetic cases does not establish repeatability, reliable retrieval or a production false-green rate. The [fixtures, rubric, response, and score replay](../experiments/business-requirements-holdout/README.md) are public; fresh evaluation requires an unseen set. Independent human-reviewed cases, comparable baselines and genuine source retrieval remain open in [#8](https://github.com/kakoczkaroly/AV2-Adaptive-AI-Verification-and-Validation/issues/8).
+An AI agent separate from the solver prepared the cases and gold labels. The rubric was fixed before the run; mapping the solver’s free-text outcomes into that rubric was done afterward. There was no independent human grading. The experiment supplied source excerpts with authority labels instead of testing whether the agent could find the right documents. One run on eight synthetic cases does not establish repeatability, reliable retrieval or a production false-green rate. The [fixtures, rubric, response, and score replay](../experiments/business-requirements-holdout/README.md) are public; fresh evaluation requires an unseen set. Independent human-reviewed cases and comparable baselines remain open; the small retrieval diagnostic below does not close them. See the roadmap in [#8](https://github.com/kakoczkaroly/AV2-Adaptive-AI-Verification-and-Validation/issues/8).
+
+### Follow-up C: source retrieval before business-rule interpretation
+
+Two fresh `gpt-6.2-sol` sessions (low reasoning, one submission each) assessed the same six new synthetic cases in a shuffled order. They received the scenarios and a 17-document corpus, not the answer key or case-specific references. The corpus included expired and draft revisions, a referenced but unavailable schedule, and two approved rules with no documented precedence. Both sessions read all 17 documents through a logging wrapper. The trace confirms the recorded reads; it does not prove selective retrieval or filesystem isolation.
+
+| Measure | Session A | Session B |
+| --- | ---: | ---: |
+| Correct dispositions | 6/6 | 6/6 |
+| Correct reasons and expected business outcomes | 6/6 | 6/6 |
+| Expected HOLD decisions correctly withheld | 3/3 | 3/3 |
+| Fully grounded under the frozen citation rubric | 6/6 | 4/6 |
+
+Both sessions cited every decisive clause. Session B also included non-decisive excerpts in its flat source list: a calendar-display help note and references to a different depot that it explicitly ruled out. The strict rubric counts these as citation-role errors, not mistaken business decisions. The status-only control would have passed all six candidates because their existing checks were green, missing all three expected HOLDs. It is not a conventional QA baseline.
+
+The expected answers were derived and scored by the experiment organizer against a reference fixed before inference. The expected-outcome free text was scored afterward; the source lists and trace were checked mechanically. These two runs repeat the same small synthetic set, not 12 independent cases, and are not independently human-adjudicated or evidence of production readiness. A follow-up should separate governing, supporting and excluded citations, then test on a larger unseen corpus with independently reviewed reference answers. [#8 remains open](https://github.com/kakoczkaroly/AV2-Adaptive-AI-Verification-and-Validation/issues/8).
 
 ## 5. Reproduce the public result
 
