@@ -1,0 +1,5 @@
+{
+  "schema": "av2.xray-output-map/v1",
+  "testExecutionKey": "SHOP-160",
+  "testKeys": {"gift-receipt-no-price":"SHOP-71", "normal-receipt-keeps-price":"SHOP-72"}
+}

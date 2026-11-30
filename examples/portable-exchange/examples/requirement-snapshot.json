@@ -1,0 +1,32 @@
+{
+  "schema": "av2.requirement-snapshot/v1",
+  "id": "jira-cloud:sample-tenant:issue:10473",
+  "source": {
+    "system": "jira-cloud",
+    "scopeId": "sample-tenant",
+    "issueId": "10473",
+    "capturedKey": "SHOP-42",
+    "reportedUpdated": "2026-11-30T12:15:00.000+0000",
+    "revisionKind": "selected-content-sha256"
+  },
+  "content": {
+    "title": "Gift receipt omits the item price",
+    "format": "atlassian-document-format/v1",
+    "body": {
+      "version": 1,
+      "type": "doc",
+      "content": [
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "type": "text",
+              "text": "Gift receipts show the product name and hide unit prices."
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "revisionSha256": "f2f203da466b5545ec71e65747d3ec9a5fe4e65c0c90f939787f5785ada5b1ef"
+}
