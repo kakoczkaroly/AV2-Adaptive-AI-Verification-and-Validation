@@ -2,7 +2,7 @@
 
 ## A double-helix model for independent assurance in continuous software delivery
 
-**Károly Kakocz** · **Working paper and open RFC** · Public working paper v0.2.2 · 30 November 2026
+**Károly Kakocz** · **Working paper and open RFC** · Public working paper v0.2.3 · 30 November 2026
 
 **Question for reviewers:** If the same team or agent can change the product and the tests that approve it, what would make you trust a green build?
 
@@ -135,6 +135,16 @@ Two fresh `gpt-6.2-sol` sessions (low reasoning, one submission each) assessed t
 Both sessions cited every decisive clause. Session B also included non-decisive excerpts in its flat source list: a calendar-display help note and references to a different depot that it explicitly ruled out. The strict rubric counts these as citation-role errors, not mistaken business decisions. The status-only control would have passed all six candidates because their existing checks were green, missing all three expected HOLDs. It is not a conventional QA baseline.
 
 The expected answers were derived and scored by the experiment organizer against a reference fixed before inference. The expected-outcome free text was scored afterward; the source lists and trace were checked mechanically. These two runs repeat the same small synthetic set, not 12 independent cases, and are not independently human-adjudicated or evidence of production readiness. A follow-up should separate governing, supporting and excluded citations, then test on a larger unseen corpus with independently reviewed reference answers. [#8 remains open](https://github.com/kakoczkaroly/AV2-Adaptive-AI-Verification-and-Validation/issues/8).
+
+### Follow-up D: bounded retrieval across four workflows
+
+A single diagnostic covered 24 new synthetic changes across subscriptions, libraries, procurement and events. Two fresh `gpt-6.2-sol` sessions (low reasoning) each processed 12 different cases in parallel. Each was given a title/tag search interface over the same 96-document catalogue and could open at most 24 distinct document bodies through that interface. The open budget was tested before scoring; it is a harness constraint, not filesystem isolation. This is coverage across cases, not a repeatability test.
+
+- **Decision:** 24/24 agreed with the frozen organizer reference, including all 12 intended HOLDs: five wrong outcomes, four missing authorities and three rule conflicts. All 24 reason codes matched.
+- **Document opens:** traces recorded 20 and 19 distinct full documents, respectively; 35 distinct across both sessions. Search results exposed metadata, not full document bodies. All reference documents were opened and cited.
+- **Audit trail:** 20/24 put every decisive source in the governing field; 16/24 matched the exact source-role rubric. In all four missing-authority cases, the model correctly cited the registry confirming that the mandatory document was unavailable, but placed it under supporting evidence. Four other results exceeded the predeclared list of acceptable exclusions by citing a rule for a different scenario. These were strict traceability misses, not false release decisions.
+
+The reference is synthetic and organizer-authored; no independent human grading, production rollout or measured improvement over the previous six-case study is claimed. The change to investigate is a separate **required blocker evidence** field, distinct from governing rules and optional background. Validate it on unseen cases and keep the original score frozen rather than reclassifying the current outputs.
 
 ## 5. Reproduce the public result
 
