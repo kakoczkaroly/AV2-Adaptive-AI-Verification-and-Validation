@@ -2,7 +2,7 @@
 
 ## A double-helix model for independent assurance in continuous software delivery
 
-**Károly Kakocz** · **Working paper and open RFC** · Public working paper v0.1 · 30 November 2026
+**Károly Kakocz** · **Working paper and open RFC** · Public working paper v0.2 · 30 November 2026
 
 **Question for reviewers:** If the same team or agent can change the product and the tests that approve it, what would make you trust a green build?
 
@@ -109,6 +109,18 @@ The table reports separate experiments, not one uninterrupted end-to-end product
 
 **Separate Azure DevOps sandbox check.** A manually started hosted run read a real private PR and its linked Boards work items and executed version-pinned CLI checks. The first model response named the right failing contract but paraphrased the source, so the literal citation check rejected it. After switching to revision-bound sentence references and replaying the same PR, the selected check caught the exact seeded regression: an unrecognized status returned success instead of being rejected. The full reference set found the same defect. However, the model selected a real but irrelevant sentence as support and omitted the new feature acceptance tests; only the complete reference set executed those tests. A reference ID proves that a source exists, not that it supports the claim. This case motivates a separate semantic grounding check and explicit new-feature coverage. The replay was not an independent second sample, an automatic PR trigger or a release policy.
 
+### Follow-up A: signed release evidence in GitHub Actions
+
+The [signed release evidence pilot](SIGNED-RELEASE-GATE.md) adds an independently configured public key, a signed receipt, a freshness window, and a byte-for-byte digest of the deployment candidate. A matching label is no longer sufficient. In [GitHub Actions run 46446742115](https://github.com/kakoczkaroly/AV2-Adaptive-AI-Verification-and-Validation/actions/runs/46446742115), all **17 fixture checks** passed on Node.js 22. The clean fixture reached the independent-owner approval step. The verifier held failed or missing checks, an older revision, mismatched bytes, stale policy, expired evidence and evidence from another signing key. Passing the verifier did not authorize deployment.
+
+These tests used generated keys and synthetic artifacts. They did not exercise a production signing service, an installed required gate, a real approval step or a live deployment. The Azure template uses the same cases and is not yet hosted validation. The installer and controlled release pilot remain open in [#13](https://github.com/kakoczkaroly/AV2-Adaptive-AI-Verification-and-Validation/issues/13).
+
+### Follow-up B: blind interpretation of business requirements
+
+In a preregistered eight-case synthetic diagnostic, one fresh `gpt-6.2-sol` agent received the scenarios and source excerpts but not the answer key. It matched **8/8** expected dispositions, reasons and outcomes; **16/16** cited clauses were relevant under the scoring rubric. It correctly held the three problematic cases: a candidate violated the applicable rule, an authoritative fee schedule was missing, and two active rules contradicted each other. A deliberately narrow existing-check-status control, which saw a green check in every case, missed all three. Its 5/8 score is not a comparison against conventional requirements-aware QA.
+
+An AI agent separate from the solver prepared the cases and gold labels. The rubric was fixed before the run; mapping the solver’s free-text outcomes into that rubric was done afterward. There was no independent human grading. The experiment supplied source excerpts with authority labels instead of testing whether the agent could find the right documents. One run on eight synthetic cases does not establish repeatability, reliable retrieval or a production false-green rate. The [fixtures, rubric, response, and score replay](../experiments/business-requirements-holdout/README.md) are public; fresh evaluation requires an unseen set. Independent human-reviewed cases, comparable baselines and genuine source retrieval remain open in [#8](https://github.com/kakoczkaroly/AV2-Adaptive-AI-Verification-and-Validation/issues/8).
+
 ## 5. Reproduce the public result
 
 Clone the [AV² repository](https://github.com/kakoczkaroly/AV2-Adaptive-AI-Verification-and-Validation) and use Node.js 22 or newer. To reproduce this exact edition, check out the commit shown in the versioned GitHub link to this paper. No API key or external account is needed for these local commands.
@@ -120,7 +132,7 @@ node --test tests/assurance.test.mjs tests/release-stream.cjs
 
 Expected evidence results: the reference is `ELIGIBLE`; the cross-account counting defect is `HOLD / REQUIRED_CHECK_NOT_PASSED`; an earlier green report attached to the wrong artifact is `HOLD / STALE_OR_WRONG_ARTIFACT`. The deliberately weakened QA suite catches the new defect but misses an older regression. The full fixture suite is the only one ready for review. The documented test command passed five runner-reported tests on Node.js 26.13.1 during preparation of this working paper. This demonstration uses fixture evidence, not a live AI model or a production deploy.
 
-The detailed private experiments above cannot be reproduced from the public repository as currently shipped. A separate release should include a sanitized, independently executable reproduction of the central hosted claims, with expected outputs and sample traces. Until that exists, treat those observations as reported private case studies.
+The local signed-evidence matrix and the business-rule score replay described above are independently runnable from the public repo. The earlier private experiments cannot be reproduced from the public repository as currently shipped. A separate release should include a sanitized, independently executable reproduction of the central hosted claims, with expected outputs and sample traces. Until that exists, treat those observations as reported private case studies.
 
 ## 6. Limitations and next experiment
 

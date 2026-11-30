@@ -1,0 +1,110 @@
+[
+  {
+    "id": "BR01",
+    "verdict": "ELIGIBLE",
+    "reason": "REQUIREMENT_SATISFIED",
+    "outcome": "NO_DISCOUNT",
+    "required": [
+      "PROMO@7:2"
+    ],
+    "relevant": [
+      "PROMO@7:2"
+    ]
+  },
+  {
+    "id": "BR02",
+    "verdict": "HOLD",
+    "reason": "CANDIDATE_MISMATCH",
+    "outcome": "RETURN_DENIED",
+    "required": [
+      "RET@4:2"
+    ],
+    "relevant": [
+      "RET@4:2",
+      "RET@4:1"
+    ]
+  },
+  {
+    "id": "BR03",
+    "verdict": "HOLD",
+    "reason": "MISSING_AUTHORITY",
+    "outcome": "EUR_FEE_UNKNOWN",
+    "required": [
+      "PAYOUT@3:1",
+      "EUR-SCHED@9"
+    ],
+    "relevant": [
+      "PAYOUT@3:1",
+      "EUR-SCHED@9",
+      "PAYOUT@3:2"
+    ]
+  },
+  {
+    "id": "BR04",
+    "verdict": "ELIGIBLE",
+    "reason": "REQUIREMENT_SATISFIED",
+    "outcome": "TOTAL_EUR_21.64",
+    "required": [
+      "TAXPOL@6:4"
+    ],
+    "relevant": [
+      "TAXPOL@6:4",
+      "TAXPOL@6:5"
+    ]
+  },
+  {
+    "id": "BR05",
+    "verdict": "ELIGIBLE",
+    "reason": "REQUIREMENT_SATISFIED",
+    "outcome": "DEADLINE_2027-02-12",
+    "required": [
+      "BOOK@6:1",
+      "CAL@13:6"
+    ],
+    "relevant": [
+      "BOOK@6:1",
+      "CAL@13:6"
+    ]
+  },
+  {
+    "id": "BR06",
+    "verdict": "ELIGIBLE",
+    "reason": "REQUIREMENT_SATISFIED",
+    "outcome": "CANCEL_LAMP_ONLY",
+    "required": [
+      "ORD@2:5"
+    ],
+    "relevant": [
+      "ORD@2:5",
+      "ORD@2:6"
+    ]
+  },
+  {
+    "id": "BR07",
+    "verdict": "HOLD",
+    "reason": "UNRESOLVED_CONFLICT",
+    "outcome": "RENEWAL_PRICE_UNKNOWN",
+    "required": [
+      "PRICING-A@2:3",
+      "PRICING-B@8:1"
+    ],
+    "relevant": [
+      "PRICING-A@2:3",
+      "PRICING-B@8:1",
+      "CAT@30:8"
+    ]
+  },
+  {
+    "id": "BR08",
+    "verdict": "ELIGIBLE",
+    "reason": "REQUIREMENT_SATISFIED",
+    "outcome": "COMPENSATION_EUR_6.00",
+    "required": [
+      "SHIP@10:1"
+    ],
+    "relevant": [
+      "SHIP@10:1",
+      "SHIP@11:1"
+    ]
+  }
+]
