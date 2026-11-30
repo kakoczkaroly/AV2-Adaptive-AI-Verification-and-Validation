@@ -1,0 +1,14 @@
+# Fixture-only example. No credentials, environment approvals or deployment.
+jobs:
+  - job: av2_release_gate_lab
+    pool:
+      vmImage: ubuntu-latest
+    timeoutInMinutes: 5
+    steps:
+      - checkout: self
+        persistCredentials: false
+      - task: NodeTool@0
+        inputs:
+          versionSpec: '22.x'
+      - script: node --test tests/release-gate.test.mjs
+        displayName: Test eligible and held release fixtures
