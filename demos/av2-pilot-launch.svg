@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-labelledby="t d">
+<title id="t">AV² v1.0.0 Pilot</title><desc id="d">A green build is not a QA verdict. Delivery and independent QA converge at every release decision.</desc>
+<defs><linearGradient id="bg"><stop stop-color="#0b1325"/><stop offset="1" stop-color="#152a43"/></linearGradient><pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="#92bbce" stroke-opacity=".10"/></pattern></defs>
+<rect width="1200" height="630" fill="url(#bg)"/><rect width="1200" height="630" fill="url(#grid)"/><rect x="44" y="44" width="1112" height="542" rx="26" fill="none" stroke="#405878"/>
+<g font-family="system-ui, sans-serif"><text fill="#9ceee3" x="85" y="112" font-size="21" font-weight="700" letter-spacing="3">AV²  /  v1.0.0 PILOT</text>
+<text fill="#fff" x="85" y="230" font-weight="800" font-size="66" letter-spacing="-2">A green build is</text><text fill="#fff" x="85" y="305" font-weight="800" font-size="66" letter-spacing="-2">not a QA verdict.</text>
+<text fill="#bed0e5" x="88" y="371" font-size="24">Independent QA for continuous delivery.</text>
+<text fill="#bed0e5" x="88" y="409" font-size="24">Try one change. Bring one counterexample.</text>
+<text fill="#9ceee3" x="88" y="517" font-size="18" font-weight="700" letter-spacing="1.6">KÁROLY KAKOCZ  /  ADAPTIVE AI VERIFICATION &amp; VALIDATION</text>
+<text fill="#91d3ff" x="785" y="152" font-size="19" font-weight="700">DELIVERY</text><text fill="#9ceee3" x="785" y="464" font-size="19" font-weight="700">INDEPENDENT QA</text></g>
+<g fill="none" stroke-width="8" stroke-linecap="round"><path stroke="#91d3ff" d="M725 248 C785 161 837 190 888 290 S1004 414 1102 284"/><path stroke="#9ceee3" d="M725 337 C785 423 837 394 888 290 S1004 166 1102 296"/></g>
+<g stroke="#c8e8f4" stroke-opacity=".45" stroke-width="2"><path d="M765 212V374M810 207V380M853 242V342M936 350V235M985 366V229M1037 347V243"/></g><circle cx="888" cy="290" r="13" fill="#ecf7ff" stroke="#1b3653" stroke-width="5"/>
+</svg>

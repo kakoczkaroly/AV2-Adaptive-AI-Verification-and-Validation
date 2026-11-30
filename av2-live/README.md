@@ -49,6 +49,38 @@ The AI reads the request and writes this JSON shape to a file outside the checko
 
 Run `submit /path/to/response.json --host "my AI coding tool"`. The label identifies the submitting host by declaration, not authentication. The runtime rejects expired/context-changed plans and unknown citations. It uses approval-scoped commands for the phase, not commands emitted by the model. To invoke an installed local Ollama model directly, use `ai --ollama YOUR_LOCAL_MODEL`. See [Ollama's local JSON output contract](https://docs.ollama.com/capabilities/structured-outputs). For a [local llama.cpp server](https://github.com/ggml-org/llama.cpp/blob/master/tools/server/README.md) bound to `127.0.0.1:8080`, use `ai --llama MODEL_ALIAS` or `watch --llama MODEL_ALIAS`. Use your own verified binaries/model; none are bundled. The recorded real-model proof used [Qwen2.5-3B-Instruct Q4_K_M](https://huggingface.co/Qwen/Qwen2.5-3B-Instruct-GGUF) via llama.cpp and is included in [PROOF.md](PROOF.md). Connect only to the intended local service, not a cloud proxy. This preview provides no provider accounts, keys or hosted inference.
 
+
+### Changed acceptance coverage (opt-in)
+
+Add a non-empty `coverage` list to the **trusted policy outside the checkout**. The PR adapter or a QA reviewer supplies the full changed-criterion inventory. Do not have the same model quietly decide which criteria it must account for. Example (replace the digest placeholders with the actual SHA-256 values):
+
+```json
+{
+  "coverage": [{
+    "id": "total-huf", "revision": "checkout:1",
+    "source": "docs/checkout.md", "sourceSha256": "<64 lowercase hex characters>",
+    "clause": "The generated JSON has an order.totalHuf integer.",
+    "reviewedChecks": {"existing-checkout": {"test_order.py": "<64 lowercase hex characters>"}}
+  }]
+}
+```
+
+The acceptance clause must be visible in an authorised excerpt with the same digest. The independent reviewer records the exact criterion-to-check relationship and pins the behavior-defining test inputs (include helper and fixture files where they affect the assertion, not the application code under test). An empty `reviewedChecks` object records an uncovered criterion. An approved command, by itself, is not a reviewed match for every criterion.
+
+In addition to the normal plan, AI hosts submit `coverage` rows in this form:
+
+```json
+{"coverage":[{"id":"total-huf","revision":"checkout:1","check":"existing-checkout",
+ "source":"docs/checkout.md","clause":"The generated JSON has an order.totalHuf integer.",
+ "reason":"The check reads the built artifact and asserts the exact expected total.","gapTest":null}]}
+```
+
+If no check is appropriate, submit `"check":null` with `"gapTest":{"steps":["Build the candidate","Read order.totalHuf"],"expected":"The field is the integer 8970"}`. This is a draft manual test, not an approved command. The existing assertion-proposal flow is still available. Local model providers request coverage separately and make at most one retry when the answer omits a criterion or cites an unsupported mapping. Hosted AI bridges author the same response shape using `discover` and `submit` in the same phase.
+
+The receipt and local viewer show the selected check, its observed result, separately executed reviewed controls, source revision and the reason for any gap. A passing control does **not** fill a missing AI selection. A citation mismatch, changed reviewed test input, missing model decision or failed selected check prevents coverage. A bare `check` without a plan cannot pass with coverage enabled; use `--phase ci discover` then `--phase ci submit`, or `--phase ci ai` with a configured model. This neither asserts full product coverage nor authorises deploys. It checks all criteria declared in the trusted scope; generating that scope from a live tracker is a separate integration.
+
+Reproduce the positive and negative paths locally with `python3 -m unittest discover -s tests -v` from `av2-live`. The coverage cases run real fixture tests against a built local artifact and use injected plans for consistent verification. They do not measure a model's test-selection accuracy.
+
 ### Work in parallel with development
 
 - **Proposal:** use `--phase proposal discover`, then `--phase proposal submit …` to review business expectations before implementation; the configured proposal checks should not need a built artifact.
