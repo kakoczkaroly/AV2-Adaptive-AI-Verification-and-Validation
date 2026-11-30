@@ -2,7 +2,7 @@
 
 ## A double-helix model for independent assurance in continuous software delivery
 
-**Károly Kakocz** · **Working paper and open RFC** · Public working paper v0.2.4 · 30 November 2026
+**Károly Kakocz** · **Working paper and open RFC** · Public working paper v0.2.5 · 30 November 2026
 
 **Question for reviewers:** If the same team or agent can change the product and the tests that approve it, what would make you trust a green build?
 
@@ -149,6 +149,12 @@ The reference is synthetic and organizer-authored; no independent human grading,
 ### Framework portability: offline requirement and result exchange
 
 The [portable exchange example](../examples/portable-exchange/README.md) gives any CI system a versioned JSON input and output boundary. It can normalize a local Jira Cloud issue capture, check a reported result against a separately supplied build, suite and requirement binding, and preview an Xray Cloud payload without writing to a tenant. All 14 local tests passed, including wrong-build and missing-check cases. A bound reported pass is an observation, not verified provenance or release authorization. No live Jira/Xray integration, native Azure merge protection or new endurance result is claimed by this addition.
+
+### Changed acceptance coverage: an independent completeness check
+
+In one advisory Azure replay of an intentionally regressed candidate, the model selected a regression test that failed but omitted the new acceptance test. The independent control executed the omitted test and it passed. The two facts cannot be collapsed into one green result: execution of the control did not demonstrate that the AI selected all relevant tests. The candidate remained on HOLD. This was the same seeded pull request, not an independent trial or a normal production release.
+
+The opt-in [AV² Live coverage contract](../av2-live/README.md#changed-acceptance-coverage-opt-in) addresses the failure mode with a trusted inventory of changed criteria, exact source revision and clause, and independently reviewed criterion-to-test bindings. It records AI selection separately from actual test outcomes. If no suitable test exists, the model can propose a manual test for review; a green reference test cannot substitute for a missing AI decision. Local runtime tests distinguish valid selection from omitted, stale, unreviewed and failing matches. They use fixture plans and do not establish that a live model will choose correctly. The revised runtime has not been validated in the Azure runner that exposed the gap.
 
 ## 5. Reproduce the public result
 

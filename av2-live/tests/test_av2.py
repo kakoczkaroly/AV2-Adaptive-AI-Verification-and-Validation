@@ -1,6 +1,7 @@
 """Runtime contracts. Model replies here are fixtures, not model evaluations."""
 from pathlib import Path
 import contextlib
+import hashlib
 import json
 import os
 import re
@@ -39,6 +40,112 @@ class AV2(unittest.TestCase):
             "sources":["docs/checkout.md"],"questions":[],"proposals":[{"id":id_,"path":path,"equals":expectation,
             "reason":"Covers documented behavior in the exact candidate.", "source":"docs/checkout.md"}]}))
         return str(out)
+    def coverage_config(self, *, mapped=True):
+        d=json.loads(self.policy.read_text())
+        def digest(name):
+            return hashlib.sha256((self.repo/name).read_bytes()).hexdigest()
+        row={"id":"total-huf","revision":"checkout:1","source":"docs/checkout.md",
+             "sourceSha256":digest("docs/checkout.md"),
+             "clause":"The generated JSON has an order.totalHuf integer.",
+             "reviewedChecks":{"existing-checkout":{"test_order.py":digest("test_order.py")}} if mapped else {}}
+        d["coverage"]=[row]
+        self.policy.write_text(json.dumps(d))
+        return {k:row[k] for k in ("id","revision","source","clause")}
+
+    def submit_coverage(self, pick, *, code=2):
+        self.run_av("--phase","ci","discover")
+        req=json.loads((self.state/"request.json").read_text())
+        f=Path(self.plan(req))
+        d=json.loads(f.read_text())
+        d["proposals"]=[]
+        d["coverage"]=[] if pick is None else [pick]
+        f.write_text(json.dumps(d))
+        output=self.home/"coverage-result.json"
+        self.run_av("--phase","ci","--output",str(output),"submit",str(f),"--host","fixture",code=code)
+        return output,json.loads(output.read_text())
+
+    def test_coverage_green_control_does_not_replace_ai_choice(self):
+        self.coverage_config()
+        _,r=self.submit_coverage(None)
+        [row]=r["acceptanceCoverage"]
+        self.assertEqual(row["reviewedCheckResults"],{"existing-checkout":"PASS"})
+        self.assertIsNone(row["selectedCheck"])
+        self.assertEqual(row["status"],"AI_OMITTED_CRITERION")
+        self.assertEqual(r["verdict"],"HOLD")
+
+    def test_coverage_stale_citation_cannot_pass(self):
+        row=self.coverage_config()
+        row.update(revision="checkout:0",check="existing-checkout",reason="Fixture",gapTest=None)
+        _,r=self.submit_coverage(row)
+        self.assertEqual(r["acceptanceCoverage"][0]["status"],"AI_SOURCE_MISMATCH")
+
+    def test_coverage_unreviewed_match_cannot_pass(self):
+        row=self.coverage_config(mapped=False)
+        row.update(check="existing-checkout",reason="Fixture",gapTest=None)
+        _,r=self.submit_coverage(row)
+        self.assertEqual(r["tests"][0]["status"],"PASS")
+        self.assertEqual(r["acceptanceCoverage"][0]["status"],"UNREVIEWED_OR_STALE_TEST_MAPPING")
+
+    def test_coverage_gap_records_manual_draft_but_does_not_promote(self):
+        row=self.coverage_config(mapped=False)
+        row.update(check=None,reason="No approved shipping coverage.",gapTest={
+            "steps":["Build the example checkout.", "Read order.totalHuf."],
+            "expected":"The result is the integer 8970."})
+        _,r=self.submit_coverage(row)
+        a=r["acceptanceCoverage"][0]
+        self.assertEqual(a["status"],"PROPOSED_GAP_TEST_NEEDS_REVIEW")
+        self.assertEqual(a["gapTest"],row["gapTest"])
+        self.assertFalse((self.state/"suite.json").exists())
+        self.assertFalse(r["deploymentAuthorized"])
+
+    def test_coverage_reviewed_mapping_and_actual_pass(self):
+        row=self.coverage_config()
+        row.update(check="existing-checkout",reason="The check asserts the artifact total.",gapTest=None)
+        output,r=self.submit_coverage(row,code=0)
+        self.assertEqual(r["acceptanceCoverage"][0]["status"],"COVERED")
+        self.assertFalse(r["deploymentAuthorized"])
+        self.run_av("--phase","ci","verify",str(output))
+        r.pop("acceptanceCoverage")
+        output.write_text(json.dumps(r))
+        self.run_av("--phase","ci","verify",str(output),code=2)
+
+    def test_coverage_pinned_test_change_invalidates_review(self):
+        row=self.coverage_config()
+        path=self.repo/"test_order.py"
+        path.write_text(path.read_text()+"\n# fixture edit\n")
+        for args in (("add","test_order.py"),("-c","user.name=Fixture","-c","user.email=fixture@example.invalid","commit","-qm","Change test")):
+            subprocess.run(["git",*args],cwd=self.repo,check=True,capture_output=True)
+        row.update(check="existing-checkout",reason="Old mapping",gapTest=None)
+        _,r=self.submit_coverage(row)
+        self.assertEqual(r["acceptanceCoverage"][0]["status"],"UNREVIEWED_OR_STALE_TEST_MAPPING")
+
+    def test_coverage_actual_failed_check_cannot_be_covered(self):
+        row=self.coverage_config()
+        self.artifact.write_text('{"order":{"totalHuf":0}}')
+        row.update(check="existing-checkout",reason="The check asserts the artifact total.",gapTest=None)
+        _,r=self.submit_coverage(row)
+        self.assertEqual(r["acceptanceCoverage"][0]["status"],"SELECTED_CHECK_NOT_PASSED")
+
+
+    def test_coverage_model_repairs_omission_in_one_retry(self):
+        sys.path.insert(0,str(PACKAGE))
+        try:
+            import av2
+        finally:
+            sys.path.pop(0)
+        row=self.coverage_config()
+        req=self.discover()
+        pick={**row,"check":"existing-checkout","reason":"Exact artifact total assertion","gapTest":None}
+        def response(rows):
+            return {"message":{"content":json.dumps({"requestId":req["requestId"],"coverage":rows})}}
+        def base(_req,_model):
+            return json.loads(Path(self.plan(req)).read_text())
+        with patch.object(av2,"local_model_post",side_effect=[response([]),response([pick])]) as post:
+            plan=av2.coverage_model_review(req,"fixture","ollama",base)
+        self.assertEqual(post.call_count,2)
+        self.assertIn("AI_OMITTED_CRITERION",post.call_args.args[1]["messages"][1]["content"])
+        self.assertEqual(av2.review(req,plan)["coverage"],[pick])
+
     def test_discover_and_stale_model(self):
         one=self.discover()
         self.assertIn(".github/workflows/checkout.yml",one["inventory"]["pipelines"])
