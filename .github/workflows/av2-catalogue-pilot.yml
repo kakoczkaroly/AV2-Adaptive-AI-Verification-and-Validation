@@ -1,0 +1,45 @@
+name: AV2 catalogue HTTP pilot
+on:
+  pull_request:
+    branches:
+      - av2-lab/catalogue-fix
+permissions:
+  contents: read
+  pull-requests: read
+jobs:
+  continuity:
+    if: github.event.pull_request.head.repo.full_name == github.repository && (github.head_ref == 'av2-lab/catalogue-clean' || github.head_ref == 'av2-lab/catalogue-regression')
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22'
+      - name: Verify the exact candidate using the base-owned runner
+        env:
+          GH_TOKEN: ${{ github.token }}
+          FIXED_COMMIT: ${{ github.event.pull_request.base.sha }}
+          LATER_HEAD: ${{ github.event.pull_request.head.sha }}
+          LATER_PR: ${{ github.event.pull_request.number }}
+          HEAD_REF: ${{ github.head_ref }}
+        run: |
+          set -euo pipefail
+          before=$(git rev-parse "$FIXED_COMMIT^")
+          fixed_pr=$(gh api -X GET "repos/$GITHUB_REPOSITORY/pulls" -f state=open -f "head=$GITHUB_REPOSITORY_OWNER:av2-lab/catalogue-fix" --jq ".[] | select(.head.sha == \"$FIXED_COMMIT\") | .number")
+          test "$fixed_pr" != "$LATER_PR"
+          trusted="$RUNNER_TEMP/av2-trusted"
+          mkdir -p "$trusted"
+          git archive "$FIXED_COMMIT" framework lab/catalogue | tar -xf - -C "$trusted"
+          case "$HEAD_REF" in
+            av2-lab/catalogue-clean) expected=clean ;;
+            av2-lab/catalogue-regression) expected=regression ;;
+            *) exit 1 ;;
+          esac
+          printf '## Catalogue HTTP continuity pilot (%s)\n\n' "$expected" >> "$GITHUB_STEP_SUMMARY"
+          echo ' ```json' >> "$GITHUB_STEP_SUMMARY"
+          env -u GH_TOKEN node "$trusted/lab/catalogue/continuity.mjs" "$before" "$FIXED_COMMIT" "$GITHUB_SHA" "$LATER_HEAD" "$fixed_pr" "$LATER_PR" "$GITHUB_RUN_ID:$GITHUB_RUN_ATTEMPT" "$expected" | tee -a "$GITHUB_STEP_SUMMARY"
+          echo ' ```' >> "$GITHUB_STEP_SUMMARY"
