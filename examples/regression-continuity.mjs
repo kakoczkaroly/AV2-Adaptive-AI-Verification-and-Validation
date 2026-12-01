@@ -15,7 +15,10 @@ const openDetail = (sku, offset) => ({ sku: catalogue[catalogue.indexOf(sku) + o
 
 // Pin the assertion AND the shared harness it executes. Evidence still comes from a trusted runner.
 const weak = (detail, _sku) => assert.ok(detail.sku);
-const strong = (detail, selected) => assert.equal(detail.sku, selected, failureCode);
+const strong = (detail, selected) => {
+  if (detail.sku !== selected) throw new AssertionError({ message: failureCode,
+    actual: detail.sku, expected: selected, operator: 'strictEqual' });
+};
 const subject = selected => [openDetail, selected].map(String).join('\n') + '\n' + JSON.stringify({ catalogue, failureCode });
 const strongSha = hash(subject(strong));
 const weakSha = hash(subject(weak));
@@ -45,7 +48,7 @@ export function fixture(laterHasRegression = true, sameArtifact = false) {
       let observedFailureCode;
       try { fn(actual, clicked); } catch (e) {
         status = e instanceof AssertionError ? 'FAIL' : 'ERROR';
-        if (test === testId && status === 'FAIL' && e.message === failureCode && e.operator === 'strictEqual' &&
+        if (test === testId && status === 'FAIL' && e.operator === 'strictEqual' &&
             e.expected === clicked && e.actual === actual.sku && e.actual !== e.expected) observedFailureCode = failureCode;
       }
       return { test, testSha256, status, ...(observedFailureCode ? { failureCode: observedFailureCode } : {}) };
