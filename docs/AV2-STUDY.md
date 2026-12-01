@@ -8,7 +8,7 @@
 
 ## AV² at a glance
 
-**Post-v1.0.0 reproducibility note.** The offline [regression continuity example](REGRESSION-CONTINUITY.md) runs a weak smoke check and an independently reviewable product-identity assertion across three fixture candidates. The smoke check passes all three; the same stronger test produces fail/pass/fail when the defect returns and fail/pass/pass on the clean replay. Fixture review identities are illustrative, not external sign-off. This extends the public reproduction, not the sample size or claims of the private pilots.
+**Post-v1.0.0 reproducibility note.** The offline [regression continuity example](REGRESSION-CONTINUITY.md) runs a weak smoke check and an independently reviewable product-identity assertion across three fixture candidates. The smoke check passes all three; the same stronger test produces fail/pass/fail when the defect returns and fail/pass/pass on the clean replay. Fixture review identities are illustrative, not external sign-off. A later [GitHub Actions HTTP pilot](REGRESSION-CONTINUITY.md#github-actions-pilot-real-http-isolated-branches) confirmed both outcomes with real PR revisions and actual HTTP responses on isolated branches. Approval was simulated, so this does not prove a production merge gate or autonomous QA.
 
 **The methodology starts QA when a change is proposed, not when the code is finished.** Delivery and independent QA run in parallel. They meet at a release decision for the exact candidate. Each turn feeds what it learned back into both the product and the QA suite.
 

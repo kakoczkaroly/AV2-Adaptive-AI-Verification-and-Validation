@@ -44,3 +44,14 @@ A reviewed test pins a `failureCode` in the protected policy. The trusted runner
 Skipped, missing, substituted or rewritten checks do not prove continuity. A CI error on a different check still prevents an evidence-complete later candidate. The report always sets `deploymentAuthorized: false`; the demo CLI emits advisory JSON and does not set a failing exit code for a valid HOLD.
 
 **Trust boundary:** IDs, digests, lineage and approval fields are consistency checks, not signatures. Resolve approval and identities outside the PR; do not allow PR authors to provide their own trusted inputs or infer approval from a username. The tool does not infer semantics, prove chronological lineage from Git history, or automatically generate or promote tests. There is no live production integration in this example.
+
+## GitHub Actions pilot: real HTTP, isolated branches
+
+[PR #25](https://github.com/kakoczkaroly/AV2-Adaptive-AI-Verification-and-Validation/pull/25) holds the fix. On each later PR, GitHub Actions verified the fix ancestry and started the catalogue service from the original, fixed and exact candidate revisions. Both runs used the same base-owned test code. Every smoke request returned HTTP 200; the identity check compared the requested SKU with the returned SKU.
+
+| Later PR | Identity check (before / fixed / later) | AV² decision | Evidence |
+| --- | --- | --- | --- |
+| [#27: documentation-only](https://github.com/kakoczkaroly/AV2-Adaptive-AI-Verification-and-Validation/pull/27) | FAIL / PASS / PASS | `CONTINUITY_VERIFIED`; the served artifact is byte-identical to the fixed one | [Actions summary](https://github.com/kakoczkaroly/AV2-Adaptive-AI-Verification-and-Validation/actions/runs/46692415595) |
+| [#26: deliberately reintroduced defect](https://github.com/kakoczkaroly/AV2-Adaptive-AI-Verification-and-Validation/pull/26) | FAIL / PASS / FAIL | `HOLD / REGRESSION_CAUGHT`; the service returned a microwave for a lawnmower request | [Actions summary](https://github.com/kakoczkaroly/AV2-Adaptive-AI-Verification-and-Validation/actions/runs/46692400238) |
+
+GitHub marks both jobs green because the pilot verifies whether the observed decisions match the expected outcomes. This is not a green release verdict for #26. The pilot ran actual service code and verified Git ancestry. It used a simulated approval record, no model calls, no deployment, and no required merge check.
