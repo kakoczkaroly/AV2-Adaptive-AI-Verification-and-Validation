@@ -32,3 +32,7 @@ Run `node examples/cdevents-assurance.mjs` for a test-run event with matching, s
 ## PR evidence summary (advisory)
 
 `node examples/pr-evidence.mjs` runs the fixture assertions. The independent [PR evidence interface](../docs/PR-EVIDENCE.md) consumes a protected scope and assertion map plus normalized CI results and emits JSON or Markdown. It does not select or run your CI tests, auto-approve merges, or replace this package’s artifact gate.
+
+## Regression continuity
+
+Use `assessRegressionContinuity(policy, input)` to check a reviewed assertion across distinct candidate runs. See the [regression continuity guide](../docs/REGRESSION-CONTINUITY.md). It is advisory and does not authenticate provenance.

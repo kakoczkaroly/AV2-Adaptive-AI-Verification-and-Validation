@@ -31,6 +31,10 @@ It runs a fictional quote-counting example: current evidence for the correct ver
 
 Run `node examples/pr-evidence.mjs` to see why a green parse test does not prove a formatting rule, why an irrelevant profile test may stay skipped, and why old green evidence holds. The [PR evidence guide](docs/PR-EVIDENCE.md) explains the JSON and Markdown interface for your existing CI. This advisory extension is newer than the v1.0.0 tag.
 
+### Post-v1.0.0 pilot: regression continuity
+
+Run `node examples/regression-continuity.mjs`: a weak test stays green even when a different product opens. A separately reviewed identity check fails before the fix, passes it, and catches the issue again on a later fixture PR. [Run both outcomes and adopt the check](docs/REGRESSION-CONTINUITY.md).
+
 | Where to start | What you'll find |
 | --- | --- |
 | [Framework](framework/README.md) | Local CLI, policy, report format and reproducible commands |
