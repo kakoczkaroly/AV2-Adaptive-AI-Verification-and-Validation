@@ -6,6 +6,8 @@
 
 **Question for reviewers:** If the same team or agent can change the product and the tests that approve it, what would make you trust a green build?
 
+**Post-pilot work in review:** the [protected evidence verifier](PROTECTED-EVIDENCE.md) checks independent CI and QA signatures, exact candidate and run identity, and the reviewed requirement-to-test policy. It is advisory and verified with local signing controls, not yet deployed to Azure. The next ordinary Azure PR trial will assess whether AI proposes an assertion that independent QA can qualify, approve and replay.
+
 ## AV² at a glance
 
 **The methodology starts QA when a change is proposed, not when the code is finished.** Delivery and independent QA run in parallel. They meet at a release decision for the exact candidate. Each turn feeds what it learned back into both the product and the QA suite.

@@ -17,6 +17,8 @@ AV² is an **assurance layer for the delivery tools you already use**, whether t
 
 ![AV² double helix with independent delivery and QA strands, one release per turn and overlapping production observation](demos/av2-double-helix.svg)
 
+**Protected evidence preview:** see [separate CI and QA signatures](docs/PROTECTED-EVIDENCE.md) and the next ordinary Azure PR acceptance protocol.
+
 ## Try the prototype in one command
 
 From a local copy, with Node.js 22+ and no dependencies:
