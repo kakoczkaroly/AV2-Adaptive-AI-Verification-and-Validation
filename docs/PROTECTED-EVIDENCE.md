@@ -25,6 +25,18 @@ An envelope contains `{keyId,payload,signature}`. `payload` is unpadded base64ur
 
 The verifier binds signatures to bytes, not to truth. A signer still needs to authenticate inputs, check provenance, and enforce author/reviewer separation. A normal runner executing PR code must never possess the signing key. Keep the signer, verifier, trusted input paths and CI credentials separate from candidate execution and from model-generated files. A forged or stale expected-candidate file defeats the check if the caller configures it as trusted. Re-resolve current PR identity and authoritative requirement revisions before publishing. Revoking or rotating an authorized key is the operator's responsibility.
 
+### Read-only Azure metadata adapter
+
+Run the collector in the protected job with a project-scoped read-only job identity. Pass a protected configuration containing an `organization` name, `project` and `repository` UUIDs, numeric `pr`, `build`, and `pipeline` IDs, and the exact evidence `job` identifier from the native timeline. Map the [Azure job token](https://learn.microsoft.com/en-us/azure/devops/pipelines/build/variables?view=azure-devops) to `SYSTEM_ACCESSTOKEN` in that step only; never give it to the PR or model.
+
+```sh
+node framework/azure-native-evidence-cli.mjs protected-config.json protected-artifact.json > native.json
+```
+
+The collector reads PR, [iterations](https://learn.microsoft.com/en-us/rest/api/azure/devops/git/pull-request-iterations/list?view=azure-devops-rest-7.1), source/target refs, build and [timeline](https://learn.microsoft.com/en-us/rest/api/azure/devops/build/timeline/get?view=azure-devops-rest-7.0) twice. It uses only GET on `dev.azure.com` and refuses redirects. The output is `BOUND` with an `expected` object for the verifier, or `HOLD` without one. A `BOUND` result is metadata binding, not a QA verdict. The adapter only supports an active, non-draft same-repository Azure Repos PR validation build.
+
+`protected-artifact.json` must be obtained independently by the job responsible for retrieving and hashing the exact artifact for that build and job attempt. It holds `{build, jobId, attempt, sha256}`. The adapter checks these identifiers, not the artifact bytes or the authority of the file itself. Keep that input outside candidate control. The CLI intentionally does not download artifacts, obtain test results, create or store signing keys, or perform review. Native metadata and read failures are covered with REST-shaped fixtures; deployment into an Azure project and real acceptance review are still separate steps.
+
 ## Azure next ordinary PR protocol
 
 1. A separate QA-controlled job with read-only access checks the [current PR](https://learn.microsoft.com/en-us/rest/api/azure/devops/git/pull-requests/get-pull-request?view=azure-devops-rest-7.1) and the [exact build](https://learn.microsoft.com/en-us/rest/api/azure/devops/build/builds/get?view=azure-devops-rest-7.2). Confirm linked Boards item revisions, source/target, PR iteration, build definition, tested commit, actual attempt and artifact identity. Do not equate the PR head with an Azure validation merge commit. If an authoritative field cannot be retrieved or paths are truncated, report HOLD. Independently collect test outcomes and digest the exact test bundle and application artifact.
