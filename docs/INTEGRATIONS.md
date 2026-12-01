@@ -28,6 +28,10 @@ Identity and independence belong in role and permission boundaries, not in an ag
 4. Evaluate how the QA checks evolve: replay the last approved suite and the proposed suite on the same good and faulty artifacts. Keep critical protection; use a QA-owned holdout. New requirements must trace to a newly approved contract. Separate valid changes in expected behaviour from a weaker check.
 5. Before turning shadow results into a required check, enforce trusted provenance and independent policy ownership. Start with one reversible flow and an existing release owner. Expand only based on missed faults, false holds and actionable feedback time.
 
+## Add a PR summary without changing what CI runs
+
+A protected adapter can produce the [PR evidence packet](PR-EVIDENCE.md) from your existing diff collector, requirements review and test runner. Publish the JSON and Markdown beside ordinary build results. A skipped job is not a passed business assertion; AV² does not change GitHub's required-check semantics. Install it first as a read-only advisory step, not a required check.
+
 ## Candidate integration points, not affiliations
 
 - [CDEvents specification](https://cdevents.dev/docs/) and [community](https://cdevents.dev/community/): a common vocabulary for source control, testing and deployment events. The AV² question is how to link independent evidence to a specific artifact and policy without losing provenance.

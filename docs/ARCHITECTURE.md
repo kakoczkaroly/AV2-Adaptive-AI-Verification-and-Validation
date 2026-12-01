@@ -31,6 +31,10 @@ Every event carries event ID, unit ID, artifact kind/ID/revision, parent evidenc
 - **Targeted feedback.** Findings identify the producer, artifact revision, violated obligation, counterexample and retest scope. Route specification errors back to planning, not to a supposedly smarter code generator. Context or evaluator changes are themselves versioned; the delivery worker cannot update them to green a candidate.
 - **Bounded continuity.** Deduplicate ingested events, record causation, rate-limit, cap retries and stop conflicts on shared mutable interfaces. Freeze the affected rollout, not discovery. For a low-risk pilot, the owner authorises real exposure at a named boundary; a valid, specifically bounded standing policy may automate qualifying actions. No automatic inheritance of new production authority.
 
+## Advisory PR evidence view
+
+The [PR summary](PR-EVIDENCE.md) is a concrete read-only view over the target evidence ledger. It reconciles change scope, independently reviewed criterion-to-assertion mappings and current CI execution. An out-of-scope criterion remains neutral; a green but irrelevant test is still inadequate evidence. Unknown scope or stale inputs require review. The view does not implement the admission service, infer the dependency graph or authorize a release.
+
 ## QA evolution and implementation status
 
 The QA strand consumes its own signals (missed faults, false holds, flaky checks and requirement changes). It proposes versioned suite changes and replays them on pinned product variants before review. Protect critical expectations, the current approved suite and the external holdout from the test writer. See [methodology](METHODOLOGY.md) and [integration design](INTEGRATIONS.md). This page describes the target architecture; the current [local prototype](../framework/README.md) implements receipt evaluation and QA replay, not agents, connectors or production deployment.

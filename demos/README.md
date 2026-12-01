@@ -4,3 +4,5 @@
 - [Inside one turn](av2-loop.html): watch proposal challenge, early feedback, confirmation and regression. Try the regression and stale-evidence scenarios.
 
 Open each GitHub file, select **Download raw file**, then open it locally. These are deterministic visual simulations, not live integrations. For a command-line run against product fixtures, use the [local prototype](../framework/README.md).
+
+- [PR evidence diagram](av2-pr-evidence.svg): see the distinction between **verified**, **not applicable** and **hold**. Reproduce the rows with the [PR evidence CLI](../docs/PR-EVIDENCE.md).

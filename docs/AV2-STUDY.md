@@ -162,6 +162,10 @@ A normal feature PR implemented opt-in JSON formatting from an existing versione
 
 The model's final selections satisfied two of the three predeclared clause groups. Its default-output selection used the existing status/parse checks but omitted the check that compares the default output with opt-in formatting. An independently supplied AI review, performed without seeing the model choices or outcomes, decomposed the same text into five checks and confirmed the dedicated case needed for that distinction. On that finer breakdown, the final selections supported four of five checks. All test executions were green; the uncovered default-output selection was still identified rather than being silently replaced by the reference run. No merge or deployment was authorised by AV². The result is one positive feature case with an independent AI assessment, not human sign-off or evidence of general accuracy.
 
+### Follow-up F: PR evidence summary
+
+The [advisory PR summary](PR-EVIDENCE.md), added after v1.0.0, implements the distinction exposed by follow-up E: a full run can pass while a narrower test recommendation lacks appropriate proof of an affected rule. Its public synthetic fixture executes both assertions: the green parser is not an adequate assertion for the compact-output criterion, while the independent formatting assertion also passes and is shown as a reviewed alternative. The report does not silently substitute that result. Correct scope, missing results, incorrect assertions and exact-candidate checks are verified in the public test suite. This is not a rerun of the private Azure case, comparative field evidence or an installed gate.
+
 ## 5. Reproduce the public result
 
 Clone the [AV² repository](https://github.com/kakoczkaroly/AV2-Adaptive-AI-Verification-and-Validation) and use Node.js 22 or newer. To reproduce this exact edition, check out the commit shown in the versioned GitHub link to this paper. No API key or external account is needed for these local commands.
