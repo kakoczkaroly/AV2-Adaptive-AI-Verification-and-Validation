@@ -1,6 +1,6 @@
 import { createServer } from 'node:http';
 const products = ['lawnmower', 'microwave'];
-const offset = 0;
+const offset = 1;
 const server = createServer((req, res) => {
   const match = /^\/products\/([a-z]+)$/.exec(req.url ?? '');
   const i = match ? products.indexOf(match[1]) : -1;
