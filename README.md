@@ -27,6 +27,10 @@ node examples/quote-assurance.mjs
 
 It runs a fictional quote-counting example: current evidence for the correct version is **eligible**; an injected functional defect and stale green evidence both **hold**. It also replays four QA suites on the same fixed product variants. Adding one good test while quietly removing a critical regression check fails the suite review.
 
+### Post-v1.0.0 pilot: PR evidence summary
+
+Run `node examples/pr-evidence.mjs` to see why a green parse test does not prove a formatting rule, why an irrelevant profile test may stay skipped, and why old green evidence holds. The [PR evidence guide](docs/PR-EVIDENCE.md) explains the JSON and Markdown interface for your existing CI. This advisory extension is newer than the v1.0.0 tag.
+
 | Where to start | What you'll find |
 | --- | --- |
 | [Framework](framework/README.md) | Local CLI, policy, report format and reproducible commands |

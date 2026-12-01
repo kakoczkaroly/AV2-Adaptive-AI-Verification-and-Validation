@@ -118,3 +118,7 @@ python3 -m unittest discover -s tests -v
 ```
 
 See [local proof](PROOF.md) for the live AI-host review and separately executed Git/build/test steps, the exact rejection, and what has not been verified.
+
+### Optional PR evidence summary
+
+The [PR evidence CLI](../docs/PR-EVIDENCE.md) is a separate, read-only view alongside AV² Live. Use a protected collector to normalize a live receipt and add the trusted PR change set, policy and actual test identities required by the packet. It does not directly consume arbitrary live receipts or replace the acceptance evaluator.

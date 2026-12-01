@@ -14,6 +14,8 @@ node examples/cdevents-relation-assurance.mjs
 
 Look for three different outcomes: exact candidate evidence eligible for review, evidence for the wrong candidate held, and a failure reproduced. The examples use fictional data. “Eligible” is not deployment approval.
 
+On a checkout containing the PR evidence extension (not the v1.0.0 archive), also try `node examples/pr-evidence.mjs`. The [PR evidence guide](PR-EVIDENCE.md) shows a green run with an incorrect test choice, a justified omission and an older build’s result. Try the advisory report without changing your CI selection.
+
 ## 2. Try a single real change without touching your gate
 
 1. **Freeze the scope.** Record the PR revision, governing requirements, changed acceptance criteria and relevant regressions. Use a disposable, approved runner.

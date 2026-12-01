@@ -9,3 +9,5 @@
 - [Related work](RELATED-WORK.md): precedents and what AV² proposes to combine.
 
 - [CDEvents experiment](CDEVENTS-EXPERIMENT.md): run an offline event-to-evidence example.
+
+- [PR evidence summary](PR-EVIDENCE.md): explain relevant passes, justified omissions, and missing, inappropriate or stale evidence in existing CI.

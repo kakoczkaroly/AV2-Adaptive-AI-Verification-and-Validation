@@ -28,3 +28,7 @@ A matching `source` string is not authentication. For this local prototype, run 
 ## CDEvents experiment
 
 Run `node examples/cdevents-assurance.mjs` for a test-run event with matching, stale and missing evidence. See the [interop notes](../docs/CDEVENTS-EXPERIMENT.md). This is a local experimental adapter, not a live connector.
+
+## PR evidence summary (advisory)
+
+`node examples/pr-evidence.mjs` runs the fixture assertions. The independent [PR evidence interface](../docs/PR-EVIDENCE.md) consumes a protected scope and assertion map plus normalized CI results and emits JSON or Markdown. It does not select or run your CI tests, auto-approve merges, or replace this package’s artifact gate.
