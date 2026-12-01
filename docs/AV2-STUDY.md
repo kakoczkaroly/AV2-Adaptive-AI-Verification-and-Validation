@@ -2,11 +2,11 @@
 
 ## A double-helix model for independent assurance in continuous software delivery
 
-**Károly Kakocz** · **Working paper and open RFC** · Public working paper v0.2.5 · 30 November 2026
+**Károly Kakocz** · **Working paper and open RFC** · Public working paper v0.2.6 · 1 December 2026
 
 **Question for reviewers:** If the same team or agent can change the product and the tests that approve it, what would make you trust a green build?
 
-**Post-pilot work in review:** the [protected evidence verifier](PROTECTED-EVIDENCE.md) checks independent CI and QA signatures, exact candidate and run identity, and the reviewed requirement-to-test policy. It is advisory and verified with local signing controls, not yet deployed to Azure. The next ordinary Azure PR trial will assess whether AI proposes an assertion that independent QA can qualify, approve and replay.
+**Post-pilot work in review:** the [protected evidence verifier](PROTECTED-EVIDENCE.md) checks separate CI and QA signatures using local signing controls. Its read-only Azure metadata adapter now runs as a manual advisory observer in a private pilot. In the first smoke run, the observer job succeeded and published a report, but the candidate remained on `HOLD`: the exact native validation job attempt could not be established. This was not a new AI trial, an end-to-end signing trial or an installed release gate.
 
 ## AV² at a glance
 
@@ -32,6 +32,7 @@
 | Focus regression runs | **Private lab:** a focused selection used 4 of 10 checks and caught all 8 deliberately introduced faults across the corresponding trials. A weaker selection missed a fault. |
 | Continue across runs | **Private hosted lab:** checkpoints and approved tests persisted across 7 events over just over 12 hours. Separate outage controls exercised retries and `HOLD`. No new model calls occurred during the soak. |
 | Read a second platform | **Private Azure DevOps lab:** a manually triggered run read a real PR and linked Boards revisions and caught the seeded regression. It still cited an irrelevant clause and omitted feature-acceptance checks. |
+| Observe native CI identity without blocking delivery | **Private Azure DevOps lab:** a manually installed observer reads the provider’s run metadata and publishes a distinct assurance verdict. A successful observer run reported `HOLD` on unproven job-attempt identity. No automatic PR trigger, required check or deployment. |
 | Validate intent and observe production | **Methodology:** check proposals for conflicts before coding; tie post-release observation to the deployed version and feed findings into the next turn. A continuous live loop with release enforcement is not yet demonstrated. |
 
 ### Abstract
