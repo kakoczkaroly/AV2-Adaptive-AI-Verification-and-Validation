@@ -21,8 +21,8 @@ jobs:
         shell: bash
         run: |
           echo '## Synthetic AV² fixtures, not a review of this PR' >> "$GITHUB_STEP_SUMMARY"
-          node examples/pr-evidence.mjs --policy > "$RUNNER_TEMP/av2-policy.json"
-          for case in wrong-test ready stale regression; do
+          for case in all-green wrong-test ready stale regression; do
+            node examples/pr-evidence.mjs --policy "$case" > "$RUNNER_TEMP/av2-policy.json"
             printf '\n### Fixture: %s\n\n' "$case" >> "$GITHUB_STEP_SUMMARY"
             node examples/pr-evidence.mjs --packet "$case" > "$RUNNER_TEMP/av2-packet.json"
             node framework/pr-evidence-cli.mjs "$RUNNER_TEMP/av2-policy.json" "$RUNNER_TEMP/av2-packet.json" --markdown >> "$GITHUB_STEP_SUMMARY"
