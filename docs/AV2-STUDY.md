@@ -166,6 +166,13 @@ The model's final selections satisfied two of the three predeclared clause group
 
 The [advisory PR summary](PR-EVIDENCE.md), added after v1.0.0, implements the distinction exposed by follow-up E: a full run can pass while a narrower test recommendation lacks appropriate proof of an affected rule. Its public synthetic fixture executes both assertions: the green parser is not an adequate assertion for the compact-output criterion, while the independent formatting assertion also passes and is shown as a reviewed alternative. The report does not silently substitute that result. Correct scope, missing results, incorrect assertions and exact-candidate checks are verified in the public test suite. This is not a rerun of the private Azure case, comparative field evidence or an installed gate.
 
+The public all-green reproduction reports native observations separately from known applicable business evidence: **eight passing observations, four of five known applicable criteria verified, one mapped criterion out of scope, and HOLD**. It uses synthetic inputs and nominations, not Azure data or a live model. Unknown impact is counted separately and cannot disappear from the verdict. Recommendation text identifies what to do next without changing branch protection or release authority.
+
+~~~sh
+node examples/pr-evidence.mjs --markdown all-green
+node --test tests/pr-evidence.test.mjs
+~~~
+
 ## 5. Reproduce the public result
 
 Clone the [AV² repository](https://github.com/kakoczkaroly/AV2-Adaptive-AI-Verification-and-Validation) and use Node.js 22 or newer. To reproduce this exact edition, check out the commit shown in the versioned GitHub link to this paper. No API key or external account is needed for these local commands.
