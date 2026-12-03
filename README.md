@@ -13,7 +13,7 @@
 | Improve the QA suite safely | Evaluate a proposed test against known faults and look for lost regression protection before adopting it. |
 | Put AI to work without handing it the keys | Use AI proposals and test authoring alongside independent review. The pilot makes advisory decisions; it cannot approve deployment. |
 
-**Try the public fixture:** `node examples/pr-evidence.mjs` (Node.js 22+). Use the [pilot quickstart](docs/PILOT-QUICKSTART.md) for a first run and the [study](docs/AV2-STUDY.md#4-what-we-tested) for what was demonstrated only in the private lab.
+**The graphic shows the expanded synthetic case in [PR #29](https://github.com/kakoczkaroly/AV2-Adaptive-AI-Verification-and-Validation/pull/29).** It is not a production result. **Try the smaller public example on main:** `node examples/pr-evidence.mjs` (Node.js 22+). Use the [pilot quickstart](docs/PILOT-QUICKSTART.md) for a first run and the [study](docs/AV2-STUDY.md#4-what-we-tested) for what was demonstrated only in the private lab.
 
 ## What would make you trust a green build?
 
