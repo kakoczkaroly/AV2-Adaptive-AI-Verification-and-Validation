@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="428" viewBox="0 0 1040 428" role="img" aria-labelledby="t d">
+<title id="t">A green build is not a QA verdict</title>
+<desc id="d">Synthetic AV2 example: all eight tests passed, but only four of five required business conditions were verified. AV2 reports HOLD.</desc>
+<rect width="1040" height="428" rx="26" fill="#121c2d"/>
+<g font-family="system-ui,Arial,sans-serif">
+<text x="54" y="58" fill="#92d7ef" font-size="21" font-weight="700" letter-spacing="2">AV² / PR EVIDENCE</text>
+<text x="52" y="121" fill="#f3f6fa" font-size="47" font-weight="750">A green build is not a QA verdict.</text>
+<g><rect x="54" y="163" width="276" height="165" rx="16" fill="#1e3346" stroke="#426981"/><text x="76" y="229" font-size="51" fill="#a8eccb" font-weight="750">8 / 8</text><text x="76" y="274" font-size="25" fill="#f3f6fa">Tests passed</text></g>
+<g><rect x="350" y="163" width="276" height="165" rx="16" fill="#1e3346" stroke="#426981"/><text x="372" y="229" font-size="51" fill="#92d7ef" font-weight="750">4 / 5</text><text x="372" y="274" font-size="25" fill="#f3f6fa">Conditions verified</text></g>
+<g><rect x="646" y="163" width="340" height="165" rx="16" fill="#3b2f27" stroke="#d8a25c"/><text x="668" y="229" font-size="51" fill="#ffd595" font-weight="750">HOLD</text><text x="668" y="274" font-size="25" fill="#f3f6fa">One rule unproven</text></g>
+<text x="54" y="380" fill="#c6d3e2" font-size="21">Illustrative fixture · Advisory decision · Existing CI stays in place</text>
+</g></svg>
