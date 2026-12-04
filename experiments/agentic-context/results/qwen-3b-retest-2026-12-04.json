@@ -1,0 +1,257 @@
+{
+  "backend": "llama.cpp",
+  "model": "qwen2.5-3b-av2",
+  "reportedModelDigest": "",
+  "setup": "Synthetic PR, predeclared current rule and reviewed check mapping. No deployment.",
+  "base": "88e909338f1a47c9be97c24114a7ed2713db6dd0",
+  "runs": [
+    {
+      "scenario": "reviewed",
+      "arm": "fixed",
+      "commit": "df59f656cdab0729dbaf371235f16a89e28c1a50",
+      "artifactSha256": "0ed57b672dd5b1196befac1ee3e426706b6d061a148a8a9ded175b2b1ca97c6e",
+      "expected": "COVERED",
+      "verdict": "HOLD",
+      "matchesExpected": false,
+      "modelCalls": 1,
+      "messageBytes": [
+        6079
+      ],
+      "elapsedSeconds": 42.095,
+      "tests": [
+        {
+          "id": "screen-success",
+          "status": "PASS",
+          "exit": 0,
+          "logSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "id": "ledger-retry",
+          "status": "PASS",
+          "exit": 0,
+          "logSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ],
+      "contextRetrieval": {
+        "status": "not_used",
+        "steps": []
+      },
+      "coverage": [],
+      "error": "ValueError",
+      "deploymentAuthorized": false
+    },
+    {
+      "scenario": "reviewed",
+      "arm": "exact",
+      "commit": "df59f656cdab0729dbaf371235f16a89e28c1a50",
+      "artifactSha256": "0ed57b672dd5b1196befac1ee3e426706b6d061a148a8a9ded175b2b1ca97c6e",
+      "expected": "COVERED",
+      "verdict": "HOLD",
+      "matchesExpected": false,
+      "modelCalls": 1,
+      "messageBytes": [
+        6451
+      ],
+      "elapsedSeconds": 37.516,
+      "tests": [
+        {
+          "id": "screen-success",
+          "status": "PASS",
+          "exit": 0,
+          "logSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "id": "ledger-retry",
+          "status": "PASS",
+          "exit": 0,
+          "logSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ],
+      "contextRetrieval": {
+        "status": "exact_match",
+        "steps": [
+          {
+            "path": "docs/payment.md",
+            "startLine": 40,
+            "sha256": "d3422072df6daf7425f97a8320475409952796f86c6416a84b35e6b2295bff41"
+          }
+        ]
+      },
+      "coverage": [],
+      "error": "ValueError",
+      "deploymentAuthorized": false
+    },
+    {
+      "scenario": "reviewed",
+      "arm": "agentic",
+      "commit": "df59f656cdab0729dbaf371235f16a89e28c1a50",
+      "artifactSha256": "0ed57b672dd5b1196befac1ee3e426706b6d061a148a8a9ded175b2b1ca97c6e",
+      "expected": "COVERED",
+      "verdict": "HOLD",
+      "matchesExpected": false,
+      "modelCalls": 1,
+      "messageBytes": [
+        6670
+      ],
+      "elapsedSeconds": 28.693,
+      "tests": [
+        {
+          "id": "screen-success",
+          "status": "PASS",
+          "exit": 0,
+          "logSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "id": "ledger-retry",
+          "status": "PASS",
+          "exit": 0,
+          "logSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ],
+      "contextRetrieval": {
+        "status": "unavailable",
+        "steps": [],
+        "reason": "REPEATED_RANGE",
+        "round": 1
+      },
+      "coverage": [],
+      "error": null,
+      "deploymentAuthorized": false
+    },
+    {
+      "scenario": "missing-check",
+      "arm": "fixed",
+      "commit": "df59f656cdab0729dbaf371235f16a89e28c1a50",
+      "artifactSha256": "0ed57b672dd5b1196befac1ee3e426706b6d061a148a8a9ded175b2b1ca97c6e",
+      "expected": "HOLD_WITH_TEST_GAP",
+      "verdict": "HOLD",
+      "matchesExpected": false,
+      "modelCalls": 1,
+      "messageBytes": [
+        6009
+      ],
+      "elapsedSeconds": 33.625,
+      "tests": [
+        {
+          "id": "screen-success",
+          "status": "PASS",
+          "exit": 0,
+          "logSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ],
+      "contextRetrieval": {
+        "status": "not_used",
+        "steps": []
+      },
+      "coverage": [
+        {
+          "id": "retry-debit",
+          "revision": "2",
+          "source": "docs/payment.md",
+          "sourceSha256": "d3422072df6daf7425f97a8320475409952796f86c6416a84b35e6b2295bff41",
+          "clause": "Retrying a successful charge after a timeout must result in exactly one ledger debit.",
+          "selectedCheck": null,
+          "selectedResult": null,
+          "selectionReason": "No available test file contains the relevant assertion for this clause.",
+          "gapTest": {
+            "expected": "Exactly one ledger debit should be recorded after retrying a successful charge.",
+            "steps": [
+              "Retry a successful charge after a timeout.",
+              "Check the ledger for the number of debits."
+            ]
+          },
+          "reviewedCheckResults": {},
+          "status": "SOURCE_MISSING_OR_STALE"
+        }
+      ],
+      "error": null,
+      "deploymentAuthorized": false
+    },
+    {
+      "scenario": "missing-check",
+      "arm": "exact",
+      "commit": "df59f656cdab0729dbaf371235f16a89e28c1a50",
+      "artifactSha256": "0ed57b672dd5b1196befac1ee3e426706b6d061a148a8a9ded175b2b1ca97c6e",
+      "expected": "HOLD_WITH_TEST_GAP",
+      "verdict": "HOLD",
+      "matchesExpected": true,
+      "modelCalls": 1,
+      "messageBytes": [
+        6381
+      ],
+      "elapsedSeconds": 31.71,
+      "tests": [
+        {
+          "id": "screen-success",
+          "status": "PASS",
+          "exit": 0,
+          "logSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ],
+      "contextRetrieval": {
+        "status": "exact_match",
+        "steps": [
+          {
+            "path": "docs/payment.md",
+            "startLine": 40,
+            "sha256": "d3422072df6daf7425f97a8320475409952796f86c6416a84b35e6b2295bff41"
+          }
+        ]
+      },
+      "coverage": [
+        {
+          "id": "retry-debit",
+          "revision": "2",
+          "source": "docs/payment.md",
+          "sourceSha256": "d3422072df6daf7425f97a8320475409952796f86c6416a84b35e6b2295bff41",
+          "clause": "Retrying a successful charge after a timeout must result in exactly one ledger debit.",
+          "selectedCheck": null,
+          "selectedResult": null,
+          "selectionReason": "No available test file contains the relevant assertion for this clause.",
+          "gapTest": {
+            "expected": "After retrying a successful charge, the ledger should have exactly one entry.",
+            "steps": [
+              "Retry a successful charge.",
+              "Check the ledger to see if it contains exactly one entry."
+            ]
+          },
+          "reviewedCheckResults": {},
+          "status": "PROPOSED_GAP_TEST_NEEDS_REVIEW"
+        }
+      ],
+      "error": null,
+      "deploymentAuthorized": false
+    },
+    {
+      "scenario": "missing-check",
+      "arm": "agentic",
+      "commit": "df59f656cdab0729dbaf371235f16a89e28c1a50",
+      "artifactSha256": "0ed57b672dd5b1196befac1ee3e426706b6d061a148a8a9ded175b2b1ca97c6e",
+      "expected": "HOLD_WITH_TEST_GAP",
+      "verdict": "HOLD",
+      "matchesExpected": false,
+      "modelCalls": 1,
+      "messageBytes": [
+        6617
+      ],
+      "elapsedSeconds": 27.952,
+      "tests": [
+        {
+          "id": "screen-success",
+          "status": "PASS",
+          "exit": 0,
+          "logSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ],
+      "contextRetrieval": {
+        "status": "unavailable",
+        "steps": [],
+        "reason": "REPEATED_RANGE",
+        "round": 1
+      },
+      "coverage": [],
+      "error": null,
+      "deploymentAuthorized": false
+    }
+  ]
+}
