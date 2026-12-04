@@ -17,6 +17,8 @@ AV² is an **assurance layer for the delivery tools you already use**, whether t
 
 ![AV² double helix with independent delivery and QA strands, one release per turn and overlapping production observation](demos/av2-double-helix.svg)
 
+**Protected evidence preview:** an [Azure DevOps advisory observer](docs/PROTECTED-EVIDENCE.md#observed-azure-smoke-run) ran manually in a private pilot and published `HOLD` when it could not establish the exact validation job attempt. The observer completed successfully; that did not make the candidate eligible. It reports only, does not run on every PR, and cannot approve a merge or deployment.
+
 ## Try the prototype in one command
 
 From a local copy, with Node.js 22+ and no dependencies:
