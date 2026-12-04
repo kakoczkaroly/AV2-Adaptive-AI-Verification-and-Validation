@@ -1,0 +1,24 @@
+name: AV² protected evidence tests
+on:
+  pull_request:
+    paths:
+      - framework/protected-evidence*.mjs
+      - framework/azure-native-evidence*.mjs
+      - framework/pr-evidence.mjs
+      - tests/azure-native-evidence.test.mjs
+      - tests/protected-evidence.test.mjs
+      - .github/workflows/protected-evidence.yml
+permissions:
+  contents: read
+jobs:
+  signed-fixtures:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22'
+      - run: node --test tests/protected-evidence.test.mjs tests/pr-evidence.test.mjs tests/azure-native-evidence.test.mjs

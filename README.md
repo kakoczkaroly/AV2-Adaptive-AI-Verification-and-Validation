@@ -13,7 +13,7 @@
 | Improve the QA suite safely | Evaluate a proposed test against known faults and look for lost regression protection before adopting it. |
 | Put AI to work without handing it the keys | Use AI proposals and test authoring alongside independent review. The pilot makes advisory decisions; it cannot approve deployment. |
 
-**The graphic shows the expanded synthetic case in [PR #29](https://github.com/kakoczkaroly/AV2-Adaptive-AI-Verification-and-Validation/pull/29).** It is not a production result. **Try the smaller public example on main:** `node examples/pr-evidence.mjs` (Node.js 22+). Use the [pilot quickstart](docs/PILOT-QUICKSTART.md) for a first run and the [study](docs/AV2-STUDY.md#4-what-we-tested) for what was demonstrated only in the private lab.
+**The graphic is a runnable synthetic example, not a production result.** Try it with Node.js 22+: `node examples/pr-evidence.mjs --markdown all-green`. Use the [pilot quickstart](docs/PILOT-QUICKSTART.md) for a first run and the [study](docs/AV2-STUDY.md#4-what-we-tested) for the private lab evidence and its limits.
 
 ## What would make you trust a green build?
 
@@ -27,6 +27,8 @@ Bring one counterexample, one missing signal or one reason the model would fail 
 AV² is an **assurance layer for the delivery tools you already use**, whether the code is human-written, AI-generated or both. The same signal starts two strands: delivery proposes and implements a change; independent QA challenges it, checks its behaviour, and gathers evidence for the exact candidate. QA evolves too: a revised suite must catch new faults **without losing protection against old ones**.
 
 ![AV² double helix with independent delivery and QA strands, one release per turn and overlapping production observation](demos/av2-double-helix.svg)
+
+**Protected evidence preview:** an [Azure DevOps advisory observer](docs/PROTECTED-EVIDENCE.md#observed-azure-smoke-run) ran manually in a private pilot and published `HOLD` when it could not establish the exact validation job attempt. The observer completed successfully; that did not make the candidate eligible. It reports only, does not run on every PR, and cannot approve a merge or deployment.
 
 ## Where it fits beside other tools
 
@@ -51,6 +53,10 @@ It runs a fictional quote-counting example: current evidence for the correct ver
 ### Post-v1.0.0 pilot: PR evidence summary
 
 Run `node examples/pr-evidence.mjs` to see why a green parse test does not prove a formatting rule, why an irrelevant profile test may stay skipped, and why old green evidence holds. The [PR evidence guide](docs/PR-EVIDENCE.md) explains the JSON and Markdown interface for your existing CI. This advisory extension is newer than the v1.0.0 tag.
+
+### Post-v1.0.0 pilot: regression continuity
+
+Run `node examples/regression-continuity.mjs`: a weak test stays green even when a different product opens. A separately reviewed identity check fails before the fix, passes it, and catches the issue again on a later fixture PR. [Run both outcomes and adopt the check](docs/REGRESSION-CONTINUITY.md).
 
 | Where to start | What you'll find |
 | --- | --- |

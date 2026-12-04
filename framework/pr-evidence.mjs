@@ -35,10 +35,17 @@ function sameCandidate(a, b) {
 const states = new Set(['PASS', 'FAIL', 'SKIPPED', 'ERROR']);
 const validResult = row => record(row) && id(row.test) && sha(row.testSha256) && states.has(row.status);
 
+function bindingProblem(candidate, digest, supplied) {
+  if (!record(supplied)) return null;
+  if (!sameCandidate(candidate, supplied.candidate)) return 'WRONG_CANDIDATE';
+  if (supplied.policySha256 !== digest) return 'WRONG_POLICY';
+  return null;
+}
+
 function binding(candidate, digest, supplied) {
   if (supplied == null) return 'MISSING';
   if (!record(supplied)) return 'INVALID';
-  if (!sameCandidate(candidate, supplied.candidate) || supplied.policySha256 !== digest) return 'STALE';
+  if (bindingProblem(candidate, digest, supplied)) return 'STALE';
   return 'CURRENT';
 }
 
@@ -46,6 +53,23 @@ function resultStatus(row, reviewed) {
   if (!row) return 'NOT_RUN';
   if (row.testSha256 !== reviewed.testSha256) return 'ASSERTION_VERSION_MISMATCH';
   return row.status;
+}
+
+function nextAction(cause, alternative) {
+  if (alternative && ['MISSING_TEST_SELECTION', 'UNREVIEWED_SELECTION'].includes(cause))
+    return 'Review the current passing alternative and correct the selection; do not silently substitute it.';
+  if (cause === 'CHANGE_SCOPE_UNKNOWN') return 'Confirm the complete change set and update the reviewed scope map.';
+  if (cause === 'NO_REVIEWED_TEST') return 'Add and independently review an assertion for this requirement revision.';
+  if (cause === 'MISSING_TEST_SELECTION') return 'Select and explain a reviewed assertion for this criterion.';
+  if (cause === 'UNREVIEWED_SELECTION') return 'Select an assertion reviewed for this criterion, or independently review a new one.';
+  if (cause === 'WRONG_CANDIDATE') return 'Collect the plan and execution evidence for this exact PR head, tested commit, and artifact.';
+  if (cause === 'WRONG_POLICY') return 'Regenerate the evidence against the current reviewed policy and requirement revisions.';
+  if (['TEST_NOT_RUN', 'TEST_SKIPPED'].includes(cause)) return 'Run the reviewed assertion on this candidate and attach the result.';
+  if (cause === 'TEST_ASSERTION_VERSION_MISMATCH') return 'Run the reviewed assertion revision or review the updated assertion first.';
+  if (cause === 'TEST_FAIL' || cause === 'TEST_ERROR') return 'Resolve the failing check or execution error and rerun the reviewed assertion.';
+  if (cause.startsWith('PLAN_')) return 'Supply a valid selection plan for this candidate and policy.';
+  if (cause.startsWith('RUN_')) return 'Collect a valid report from the configured CI source and suite for this candidate.';
+  return null;
 }
 
 // Inputs come from separately trusted CI and QA; this is not an authenticator or a merge gate.
@@ -81,12 +105,15 @@ export function assessPrEvidence(packet, policy) {
     const result = results.get(chosen?.test);
     const reviewedPasses = c.reviewed.filter(t => resultStatus(results.get(t.test), t) === 'PASS')
       .map(({ test, assertion }) => ({ test, assertion }));
+    const impact = !scopeReady || (!matches.length && unmappedPaths.length) ? 'UNKNOWN'
+      : matches.length ? 'APPLICABLE' : 'OUT_OF_SCOPE';
     let status;
     let reason;
     if (!scopeReady) [status, reason] = ['HOLD', 'CHANGE_SCOPE_UNKNOWN'];
     else if (!matches.length && !unmappedPaths.length) [status, reason] = ['NOT_APPLICABLE', 'VERIFIED_OUT_OF_SCOPE'];
     else if (!matches.length) [status, reason] = ['HOLD', 'CHANGE_SCOPE_UNKNOWN'];
     else if (planBinding !== 'CURRENT') [status, reason] = ['HOLD', 'PLAN_' + planBinding];
+    else if (c.reviewed.length === 0) [status, reason] = ['HOLD', 'NO_REVIEWED_TEST'];
     else if (!chosen?.test) [status, reason] = ['HOLD', 'MISSING_TEST_SELECTION'];
     else if (!reviewed) [status, reason] = ['HOLD', 'UNREVIEWED_SELECTION'];
     else if (runBinding !== 'CURRENT') [status, reason] = ['HOLD', 'RUN_' + runBinding];
@@ -94,11 +121,16 @@ export function assessPrEvidence(packet, policy) {
       const observed = resultStatus(result, reviewed);
       [status, reason] = observed === 'PASS' ? ['VERIFIED', 'REVIEWED_ASSERTION_PASSED'] : ['HOLD', 'TEST_' + observed];
     }
+    const bindingIssue = reason === 'PLAN_STALE' ? bindingProblem(candidate, digest, plan)
+      : reason === 'RUN_STALE' ? bindingProblem(candidate, digest, run) : null;
     return {
       criterion: c.id, revision: c.revision, clause: c.clause, requirement: c.source, requirementSha256: c.sourceSha256,
-      status, reason, matchedPaths: matches, scopeReason: c.scopeReason, reviewedTests: c.reviewed.map(t => t.test),
+      impact, status, reason, bindingIssue,
+      nextAction: status === 'HOLD' ? nextAction(bindingIssue ?? reason, reviewedPasses.length > 0) : null,
+      matchedPaths: matches, scopeReason: c.scopeReason, reviewedTests: c.reviewed.map(t => t.test),
       selectedTest: chosen?.test ?? null, selectionReason: chosen?.reason ?? null,
-      assertion: reviewed?.assertion ?? null, execution: result?.status ?? null,
+      assertion: reviewed?.assertion ?? null, reviewedTestSha256: reviewed?.testSha256 ?? null,
+      observedTestSha256: result?.testSha256 ?? null, execution: result?.status ?? null,
       reviewedPasses
     };
   });
@@ -123,9 +155,19 @@ export function assessPrEvidence(packet, policy) {
   if (unmappedPaths.length) reasons.push('UNMAPPED_CHANGED_PATHS');
   if (rows.some(row => row.status === 'HOLD')) reasons.push('CRITERIA_ON_HOLD');
   if (tests.some(row => row.status === 'FAIL' || row.status === 'ERROR')) reasons.push('CI_FAILURE_OBSERVED');
+  const coverage = { verified: 0, applicable: 0, outOfScope: 0, unknown: 0 };
+  for (const row of rows) {
+    if (row.impact === 'APPLICABLE') {
+      coverage.applicable++;
+      if (row.status === 'VERIFIED') coverage.verified++;
+    } else if (row.impact === 'OUT_OF_SCOPE') coverage.outOfScope++;
+    else coverage.unknown++;
+  }
+  const observationCounts = runBinding === 'CURRENT' ? { PASS: 0, FAIL: 0, SKIPPED: 0, ERROR: 0 } : null;
+  if (observationCounts) for (const result of results.values()) observationCounts[result.status]++;
   return {
     ...base, candidate, policySha256: digest, source: policy.source, suite: policy.suite,
-    runId: runBinding === 'CURRENT' ? run.id : null, planBinding, runBinding, reasons, unmappedPaths, rows, tests,
+    runId: runBinding === 'CURRENT' ? run.id : null, planBinding, runBinding, reasons, unmappedPaths, rows, tests, coverage, observationCounts,
     decision: reasons.length ? 'HOLD' : rows.some(row => row.status === 'VERIFIED') ? 'EVIDENCE_COMPLETE' : 'NO_APPLICABLE_CRITERIA'
   };
 }
@@ -140,18 +182,27 @@ export function prEvidenceMarkdown(report) {
     ...(c ? ['PR: ' + md(c.pr) + ' · Head: ' + md(c.head) + ' · Tested: ' + md(c.tested),
       'Artifact SHA-256: ' + md(c.artifact) + ' · Run: ' + md(report.runId),
       'Plan identity: ' + md(report.planBinding) + ' · Run identity: ' + md(report.runBinding), ''] : []),
+    ...(report.coverage ? [
+      'Business evidence: **' + report.coverage.verified + '/' + report.coverage.applicable + '** known applicable verified · ' +
+        report.coverage.outOfScope + ' out of scope · ' + report.coverage.unknown + ' unknown impact.',
+      ...(report.observationCounts ? ['Current CI observations: ' + report.observationCounts.PASS + ' passed · ' +
+        report.observationCounts.FAIL + ' failed · ' + report.observationCounts.SKIPPED + ' skipped · ' +
+        report.observationCounts.ERROR + ' errors. Counts are not proof of business coverage.']
+        : ['No usable current CI observation counts.']), ''
+    ] : []),
     ...(report.reasons.length ? ['Reasons: ' + md(report.reasons.join(', ')), ''] : []),
     ...(report.unmappedPaths.length ? ['Unmapped changed paths: ' + md(report.unmappedPaths.join(', ')), ''] : []),
-    '| Criterion | Scope | Selected test / assertion | Execution | Decision |',
-    '| --- | --- | --- | --- | --- |',
+    '| Criterion | Scope | Selected test / assertion | Execution | Decision | Next action |',
+    '| --- | --- | --- | --- | --- | --- |',
     ...report.rows.map(r => '| ' + [
       r.criterion + '@' + r.revision + ': ' + r.clause + ' (' + r.requirement + ')',
-      (r.matchedPaths.length ? r.matchedPaths.join(', ') : 'No matched paths') + '; ' + r.scopeReason,
+      r.impact + ': ' + (r.matchedPaths.length ? r.matchedPaths.join(', ') : 'No matched paths') + '; ' + r.scopeReason,
       [r.selectedTest, r.assertion, r.selectionReason].filter(Boolean).join(' · ') || null,
       r.execution,
-      r.status + ': ' + r.reason + (r.reviewedPasses.some(x => x.test !== r.selectedTest)
+      r.status + ': ' + r.reason + (r.bindingIssue ? ' (' + r.bindingIssue + ')' : '') + (r.reviewedPasses.some(x => x.test !== r.selectedTest)
         ? '; current reviewed alternative: ' + r.reviewedPasses.filter(x => x.test !== r.selectedTest)
-            .map(x => x.test + ' (' + x.assertion + ')').join(', ') : '')
+            .map(x => x.test + ' (' + x.assertion + ')').join(', ') : ''),
+      r.nextAction
     ].map(md).join(' | ') + ' |'),
     '', '| Test | Execution | Scope / selection | Selected for | Reviewed for |', '| --- | --- | --- | --- | --- |',
     ...(report.tests ?? []).map(t => '| ' + [t.test, t.status, t.disposition, t.selectedFor.join(', ') || null,

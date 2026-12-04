@@ -2,11 +2,15 @@
 
 ## A double-helix model for independent assurance in continuous software delivery
 
-**Károly Kakocz** · **Working paper and open RFC** · Public working paper v0.2.5 · 30 November 2026
+**Károly Kakocz** · **Working paper and open RFC** · Public working paper v0.2.6 · 1 December 2026
 
 **Question for reviewers:** If the same team or agent can change the product and the tests that approve it, what would make you trust a green build?
 
+**Post-pilot work in review:** the [protected evidence verifier](PROTECTED-EVIDENCE.md) checks separate CI and QA signatures using local signing controls. Its read-only Azure metadata adapter now runs as a manual advisory observer in a private pilot. In the first smoke run, the observer job succeeded and published a report, but the candidate remained on `HOLD`: the exact native validation job attempt could not be established. This was not a new AI trial, an end-to-end signing trial or an installed release gate.
+
 ## AV² at a glance
+
+**Post-v1.0.0 reproducibility note.** The offline [regression continuity example](REGRESSION-CONTINUITY.md) runs a weak smoke check and an independently reviewable product-identity assertion across three fixture candidates. The smoke check passes all three; the same stronger test produces fail/pass/fail when the defect returns and fail/pass/pass on the clean replay. Fixture review identities are illustrative, not external sign-off. A later [GitHub Actions HTTP pilot](REGRESSION-CONTINUITY.md#github-actions-pilot-real-http-isolated-branches) confirmed both outcomes with real PR revisions and actual HTTP responses on isolated branches. Approval was simulated, so this does not prove a production merge gate or autonomous QA.
 
 **The methodology starts QA when a change is proposed, not when the code is finished.** Delivery and independent QA run in parallel. They meet at a release decision for the exact candidate. Each turn feeds what it learned back into both the product and the QA suite.
 
@@ -30,6 +34,7 @@
 | Focus regression runs | **Private lab:** a focused selection used 4 of 10 checks and caught all 8 deliberately introduced faults across the corresponding trials. A weaker selection missed a fault. |
 | Continue across runs | **Private hosted lab:** checkpoints and approved tests persisted across 7 events over just over 12 hours. Separate outage controls exercised retries and `HOLD`. No new model calls occurred during the soak. |
 | Read a second platform | **Private Azure DevOps lab:** a manually triggered run read a real PR and linked Boards revisions and caught the seeded regression. It still cited an irrelevant clause and omitted feature-acceptance checks. |
+| Observe native CI identity without blocking delivery | **Private Azure DevOps lab:** a manually installed observer reads the provider’s run metadata and publishes a distinct assurance verdict. A successful observer run reported `HOLD` on unproven job-attempt identity. No automatic PR trigger, required check or deployment. |
 | Validate intent and observe production | **Methodology:** check proposals for conflicts before coding; tie post-release observation to the deployed version and feed findings into the next turn. A continuous live loop with release enforcement is not yet demonstrated. |
 
 ### Abstract
@@ -165,6 +170,13 @@ The model's final selections satisfied two of the three predeclared clause group
 ### Follow-up F: PR evidence summary
 
 The [advisory PR summary](PR-EVIDENCE.md), added after v1.0.0, implements the distinction exposed by follow-up E: a full run can pass while a narrower test recommendation lacks appropriate proof of an affected rule. Its public synthetic fixture executes both assertions: the green parser is not an adequate assertion for the compact-output criterion, while the independent formatting assertion also passes and is shown as a reviewed alternative. The report does not silently substitute that result. Correct scope, missing results, incorrect assertions and exact-candidate checks are verified in the public test suite. This is not a rerun of the private Azure case, comparative field evidence or an installed gate.
+
+The public all-green reproduction reports native observations separately from known applicable business evidence: **eight passing observations, four of five known applicable criteria verified, one mapped criterion out of scope, and HOLD**. It uses synthetic inputs and nominations, not Azure data or a live model. Unknown impact is counted separately and cannot disappear from the verdict. Recommendation text identifies what to do next without changing branch protection or release authority.
+
+~~~sh
+node examples/pr-evidence.mjs --markdown all-green
+node --test tests/pr-evidence.test.mjs
+~~~
 
 ## 5. Reproduce the public result
 

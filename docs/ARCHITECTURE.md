@@ -38,3 +38,7 @@ The [PR summary](PR-EVIDENCE.md) is a concrete read-only view over the target ev
 ## QA evolution and implementation status
 
 The QA strand consumes its own signals (missed faults, false holds, flaky checks and requirement changes). It proposes versioned suite changes and replays them on pinned product variants before review. Protect critical expectations, the current approved suite and the external holdout from the test writer. See [methodology](METHODOLOGY.md) and [integration design](INTEGRATIONS.md). This page describes the target architecture; the current [local prototype](../framework/README.md) implements receipt evaluation and QA replay, not agents, connectors or production deployment.
+
+## Regression continuity
+
+The [regression-continuity adapter](REGRESSION-CONTINUITY.md) correlates independently supplied candidate identities, a policy-bound approval and three isolated PR evidence receipts. It is an offline consistency check. It does not replace authenticated CI receipts or the release decision.

@@ -15,23 +15,27 @@ AV² consumes the output of the CI and QA tools you already use. Its advisory re
 
 An actual CI failure is preserved even if it is outside the nominated tests. A completely empty, trusted change set yields **NO_APPLICABLE_CRITERIA**, not a green verdict. **EVIDENCE_COMPLETE** means only that the supplied, reviewed criteria and matching observations passed this advisory check; it is not overall code approval.
 
+The header reports two different denominators: **current test observations** (reported passes/failures/skips/errors), and **verified / known applicable business criteria**. Independently mapped out-of-scope and unknown-impact criteria are shown separately. Unknown impact still causes HOLD, even if all known applicable criteria are verified. No valid current run means counts are unavailable, not zero. Each HOLD includes a suggested next action; JSON includes the reviewed and observed selected assertion digests where available. A passing alternative is an invitation to correct the nomination, not automatic approval.
+
 ## Reproduce the report
 
 Node.js 22+, no packages, no account, no network:
 
 ```sh
 node examples/pr-evidence.mjs
-node examples/pr-evidence.mjs --markdown wrong-test
+node examples/pr-evidence.mjs --markdown all-green
 node --test tests/pr-evidence.test.mjs
 ```
 
 The example executes small assertions against fictional, hashed fixture bundles. Expected outcomes are **HOLD** (wrong-test), **EVIDENCE_COMPLETE** (ready), **HOLD** (stale) and **HOLD** (regression). In wrong-test both parser and formatting checks physically pass; only the parser was selected. In regression the parser stays green but the formatting assertion fails. The profile test is explicitly skipped in all four cases. The new report is informed by the [private Azure pilot's published aggregate](AV2-STUDY.md#follow-up-e-independent-review-of-a-positive-azure-feature-change), not a rerun or publication of that private material.
 
+In the separately runnable `all-green` fixture, eight assertions actually execute and pass; the reviewed test for compact bytes passes too. But the deliberately unsuitable nomination checks only that the body parses, so just **4 of 5 known applicable business criteria are verified** and the decision is **HOLD**. An unrelated profile criterion is out of scope. The numbers echo the pilot aggregate for illustration; the bundle and nominations are synthetic, with no Azure connection, AI inference or reviewer in the fixture.
+
 ## Attach to an existing CI run
 
 ```sh
-node examples/pr-evidence.mjs --policy > policy.json
-node examples/pr-evidence.mjs --packet wrong-test > evidence.json
+node examples/pr-evidence.mjs --policy all-green > policy.json
+node examples/pr-evidence.mjs --packet all-green > evidence.json
 node framework/pr-evidence-cli.mjs policy.json evidence.json
 node framework/pr-evidence-cli.mjs policy.json evidence.json --markdown > summary.md
 ```
@@ -54,3 +58,7 @@ The CLI exits 0 for a valid advisory report, including HOLD; 1 for invalid invoc
 ## Test the value on your own PR
 
 Compare native CI and your strongest existing reviewer workflow with the advisory summary. Use matching real evidence, an irrelevant omission, an incorrect assertion, and stale evidence. Record time to reach the right decision, unsupported green decisions, and unnecessary holds. Start with one change per consenting team and use only anonymised evidence. This evaluates decision quality, not CI time savings. See [related tools](PILOT-RELATED-APPROACHES.md).
+
+## Regression continuity
+
+The single-PR report checks one candidate. For independent fail-before/pass-after qualification and unchanged replay on a later PR, see [Regression continuity](REGRESSION-CONTINUITY.md).

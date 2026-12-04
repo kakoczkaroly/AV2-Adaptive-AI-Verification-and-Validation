@@ -39,3 +39,7 @@ Each release turn can open a QA Change Unit from a new requirement, an escaped d
 Run the candidate in **shadow mode** first: it reports differences but cannot change release decisions. The policy owner sets thresholds and owns the holdout; the QA agent may propose changes but cannot alter its own promotion criteria or waive mandatory checks. If the candidate shows no gain, keep the active version. If the active version already blocks a newly documented case, retain it as regression coverage rather than claiming that QA improved. See the [implementation and acceptance rules](IMPLEMENTATION-PLAN.md#pilot-a-changing-qa-suite).
 
 See [the runnable example](../framework/README.md) and [prior work](RELATED-WORK.md).
+
+## Regression continuity
+
+To demonstrate that the QA strand improved, separate qualification from reuse: the same approved assertion must fail on the known faulty candidate, pass on the corrected candidate and execute on a distinct later PR. If it catches the returning fault, the later PR remains on HOLD. A test that was skipped or rewritten does not establish continuity. [Runnable example](REGRESSION-CONTINUITY.md).
