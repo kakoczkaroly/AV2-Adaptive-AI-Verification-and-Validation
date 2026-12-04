@@ -38,3 +38,7 @@ The [PR summary](PR-EVIDENCE.md) is a concrete read-only view over the target ev
 ## QA evolution and implementation status
 
 The QA strand consumes its own signals (missed faults, false holds, flaky checks and requirement changes). It proposes versioned suite changes and replays them on pinned product variants before review. Protect critical expectations, the current approved suite and the external holdout from the test writer. See [methodology](METHODOLOGY.md) and [integration design](INTEGRATIONS.md). This page describes the target architecture; the current [local prototype](../framework/README.md) implements receipt evaluation and QA replay, not agents, connectors or production deployment.
+
+## Context retrieval pilot
+
+Optional local agentic retrieval proposes additional revision-pinned ranges from an allowlist. It has no test approval or release authority. The [comparison protocol](../experiments/agentic-context/README.md#promotion-criteria) compares it with fixed and deterministic retrieval before any default change. The independent evidence evaluator is unchanged.

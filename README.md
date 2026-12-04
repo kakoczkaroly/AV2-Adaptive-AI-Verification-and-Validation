@@ -48,3 +48,4 @@ Run `node examples/pr-evidence.mjs` to see why a green parse test does not prove
 
 *Version 1.0.0 Pilot of the methodology and reference implementation by Károly Kakocz. No production connectors, managed AI service or deployment authority is shipped.*
 
+**Rollout status:** Agentic retrieval is opt-in in this draft; the default is unchanged. [Comparison and promotion criteria](experiments/agentic-context/README.md#promotion-criteria).

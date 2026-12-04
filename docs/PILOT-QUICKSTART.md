@@ -33,3 +33,6 @@ In [the open pilot RFC](https://github.com/kakoczkaroly/AV2-Adaptive-AI-Verifica
 
 Not a production-ready gate or managed 24/7 service. Jira/Xray examples are offline. The Azure result came from a scoped adapter in a private pilot, not automatic installation into arbitrary pipelines. The workflow compares evidence; it does not guarantee business understanding, testing completeness, security or regulatory compliance.
 
+## Optional context retrieval comparison
+
+Use the [local comparison guide](../experiments/agentic-context/README.md) to try agentic retrieval alongside the current default. Start in shadow mode; keep it opt-in until the [promotion criteria](../experiments/agentic-context/README.md#promotion-criteria) are met.
