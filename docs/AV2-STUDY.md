@@ -214,3 +214,5 @@ These are comparisons of purpose and documented capabilities, not head-to-head b
 ## Extension under evaluation: agentic context retrieval
 
 A separate [local experiment](../experiments/agentic-context/README.md) compares fixed excerpts, deterministic matching, and model-directed reads on the same payment-retry change. The fixture and test doubles are implementation evidence, not proof of non-inferiority or production readiness. This extension supplies evidence for a known, pinned rule; it has not demonstrated independent discovery of unknown requirements. No result from this extension is included in the reported private or Azure pilot outcomes.
+
+The [first local Qwen 3B run](../experiments/agentic-context/FIRST-LIVE-RESULT.md) did not pass that promotion gate. Deterministic lookup produced the expected result in one of two constructed cases; agentic retrieval produced neither expected result. The sample is too small to generalize to other cases or models.

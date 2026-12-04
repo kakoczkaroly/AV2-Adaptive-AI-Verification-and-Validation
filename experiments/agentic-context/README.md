@@ -47,3 +47,7 @@ Do not change the default from the test double or from a technical CI pass. Free
 Promote only if the agentic arm is at least as accurate as the stronger of fixed and exact retrieval on matched cases, has no additional false green or incorrect HOLD, and does not regress any required guardrail. Track calls and end-to-end latency and compare them with the rollout's agreed budget. A malformed response, wrong revision, irrelevant green test, missing proof or missing model cannot authorize a release. This is a bounded validation, not a statistical guarantee across tools or models.
 
 If the gate passes, first enable the mode in one approved advisory workflow and keep the existing policy as rollback. Only promote the tested scope; release enforcement and deployment authority remain separate decisions. Keep historical lab evidence unchanged. Until a real result is recorded, status is **not evaluated**, not pass or fail.
+
+## Current outcome
+
+The [first Qwen 3B run](FIRST-LIVE-RESULT.md) did not pass the promotion gate. Keep the current default.
