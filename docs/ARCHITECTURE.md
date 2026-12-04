@@ -42,3 +42,8 @@ The QA strand consumes its own signals (missed faults, false holds, flaky checks
 ## Regression continuity
 
 The [regression-continuity adapter](REGRESSION-CONTINUITY.md) correlates independently supplied candidate identities, a policy-bound approval and three isolated PR evidence receipts. It is an offline consistency check. It does not replace authenticated CI receipts or the release decision.
+
+
+### Versioned trace for advisory PR evidence
+
+The [PR evidence chain](PR-EVIDENCE.md#versioned-evidence-chains) is a deterministic projection of the QA-owned policy and candidate-bound CI packet. It follows requirement revision → reviewed assertion → current run → tested commit and artifact digest. An unmatched link stays visible as a gap; a green raw result does not fill it. This is a lightweight KAG-inspired relationship view, separate from optional AI-assisted retrieval. It does not authenticate the evidence producer or grant merge authority.

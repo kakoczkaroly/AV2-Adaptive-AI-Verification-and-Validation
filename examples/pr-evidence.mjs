@@ -113,11 +113,17 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
     console.log(JSON.stringify(policyFor(args[1]), null, 2));
   }
   else if (args[0] === '--packet' && args.length <= 2) console.log(JSON.stringify(fixturePacket(args[1]), null, 2));
+  else if (args[0] === '--chain' && args.length <= 2) {
+    const scenario = args[1] ?? 'all-green';
+    const report = assessPrEvidence(fixturePacket(scenario), policyFor(scenario));
+    console.log(JSON.stringify({scenario, decision: report.decision, candidate: report.candidate,
+      policySha256: report.policySha256, chains: report.rows.map(r => r.evidenceChain)}, null, 2));
+  }
   else if (!args.length || args[0] === '--markdown') {
     for (const scenario of args[1] ? [args[1]] : ['wrong-test', 'ready', 'stale', 'regression', 'all-green']) {
       const report = assessPrEvidence(fixturePacket(scenario), policyFor(scenario));
       console.log(args[0] === '--markdown' ? prEvidenceMarkdown(report) :
         JSON.stringify({ scenario, decision: report.decision, observations: report.observationCounts, coverage: report.coverage, criteria: report.rows.map(r => [r.criterion, r.status, r.reason]) }));
     }
-  } else throw new Error('Usage: node examples/pr-evidence.mjs [--policy [scenario] | --packet [scenario] | --markdown [scenario]]');
+  } else throw new Error('Usage: node examples/pr-evidence.mjs [--policy [scenario] | --packet [scenario] | --markdown [scenario] | --chain [scenario]]');
 }

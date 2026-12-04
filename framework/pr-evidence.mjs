@@ -123,8 +123,28 @@ export function assessPrEvidence(packet, policy) {
     }
     const bindingIssue = reason === 'PLAN_STALE' ? bindingProblem(candidate, digest, plan)
       : reason === 'RUN_STALE' ? bindingProblem(candidate, digest, run) : null;
+    // Project links only from the same review and binding checks used by the verdict.
+    // The target build is always report.candidate; testedBuild is present only for an observed selected test.
+    const evidenceChain = {
+      version: 1,
+      requirement: { criterion: c.id, revision: c.revision, source: c.source, sha256: c.sourceSha256 },
+      assertion: chosen?.test ? {
+        test: chosen.test,
+        review: reviewed ? 'REVIEWED_FOR_REQUIREMENT' : 'NOT_REVIEWED_FOR_REQUIREMENT',
+        description: reviewed?.assertion ?? null,
+        reviewedSha256: reviewed?.testSha256 ?? null
+      } : null,
+      run: result ? {
+        id: run.id, source: run.source, suite: run.suite,
+        outcome: result.status, observedAssertionSha256: result.testSha256,
+        assertionMatchesReview: reviewed ? result.testSha256 === reviewed.testSha256 : null
+      } : null,
+      testedBuild: result ? { testedCommit: run.candidate.tested, artifactSha256: run.candidate.artifact } : null,
+      assurance: { status, reason, bindingIssue }
+    };
     return {
       criterion: c.id, revision: c.revision, clause: c.clause, requirement: c.source, requirementSha256: c.sourceSha256,
+      evidenceChain,
       impact, status, reason, bindingIssue,
       nextAction: status === 'HOLD' ? nextAction(bindingIssue ?? reason, reviewedPasses.length > 0) : null,
       matchedPaths: matches, scopeReason: c.scopeReason, reviewedTests: c.reviewed.map(t => t.test),
@@ -204,7 +224,23 @@ export function prEvidenceMarkdown(report) {
             .map(x => x.test + ' (' + x.assertion + ')').join(', ') : ''),
       r.nextAction
     ].map(md).join(' | ') + ' |'),
-    '', '| Test | Execution | Scope / selection | Selected for | Reviewed for |', '| --- | --- | --- | --- | --- |',
+    '',
+    ...(report.rows.some(r => r.evidenceChain) ? [
+      '#### Versioned evidence chains',
+      '',
+      'Hash prefixes are for display only. Full identities are in JSON. A run observation is not a verified requirement.',
+      '',
+      '| Requirement source hash | Selected assertion / reviewed hash | CI run / observed hash | Tested commit / artifact | Assurance |',
+      '| --- | --- | --- | --- | --- |',
+      ...report.rows.filter(r => r.evidenceChain).map(({evidenceChain: e}) => '| ' + [
+        e.requirement.criterion + '@' + e.requirement.revision + ' · ' + e.requirement.sha256.slice(0, 12),
+        e.assertion && [e.assertion.test, e.assertion.review, e.assertion.reviewedSha256?.slice(0, 12)].filter(Boolean).join(' · '),
+        e.run && [e.run.id, e.run.outcome, e.run.observedAssertionSha256.slice(0, 12)].join(' · '),
+        e.testedBuild && [e.testedBuild.testedCommit.slice(0, 12), e.testedBuild.artifactSha256.slice(0, 12)].join(' · '),
+        [e.assurance.status, e.assurance.bindingIssue ?? e.assurance.reason].join(' · '),
+      ].map(md).join(' | ') + ' |'), ''
+    ] : []),
+    '| Test | Execution | Scope / selection | Selected for | Reviewed for |', '| --- | --- | --- | --- | --- |',
     ...(report.tests ?? []).map(t => '| ' + [t.test, t.status, t.disposition, t.selectedFor.join(', ') || null,
       t.reviewedFor.join(', ') || null].map(md).join(' | ') + ' |'), ''
   ].join('\n');
