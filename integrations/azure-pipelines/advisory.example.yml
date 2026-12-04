@@ -1,0 +1,25 @@
+# Example for a protected observer branch. No push or PR trigger; not a required check.
+trigger: none
+pr: none
+pool:
+  vmImage: ubuntu-latest
+steps:
+- checkout: self
+  persistCredentials: false
+- task: NodeTool@0
+  inputs:
+    versionSpec: '22.x'
+- bash: |
+    set -euo pipefail
+    mkdir -p "$OUT"
+    node integrations/provider-adapters/read.mjs azure "$CONFIG" "$PROTECTED_PROOF" "$(Build.SourcesDirectory)" > "$OUT/observation.json"
+  displayName: Read Azure metadata and emit an advisory observation
+  env:
+    AV2_AZURE_BEARER: $(System.AccessToken)
+    CONFIG: $(AV2_CONFIG_PATH)
+    PROTECTED_PROOF: $(AV2_PROTECTED_PROOF_PATH)
+    OUT: $(Build.ArtifactStagingDirectory)/av2
+- task: PublishPipelineArtifact@1
+  inputs:
+    targetPath: $(Build.ArtifactStagingDirectory)/av2
+    artifact: av2-azure-advisory

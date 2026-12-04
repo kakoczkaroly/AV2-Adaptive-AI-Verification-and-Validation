@@ -51,3 +51,7 @@ The [PR evidence chain](PR-EVIDENCE.md#versioned-evidence-chains) is a determini
 ## Optional mutation evidence
 
 An isolated runner produces a local report; a reviewed requirement-to-source mapping connects one mutation to an advisory observation. It does not alter the evidence classifier, default dependencies or authority boundary. [Run the example](../experiments/mutation-testing/README.md).
+
+## Provider adapters and human decision boundary
+
+[GitHub Actions](../integrations/github-actions/README.md) resolves the exact merge checkout and consumes existing test evidence. [Azure and Jira/Xray](../integrations/provider-adapters/README.md) read selected native provider records and build a run observation without assuming a green status is proof. The verified policy, exact candidate and reviewed assertion still meet in the core. The report remains advisory and a human retains release authority. See the [interactive architecture](../demos/av2-architecture-hu.html) and the [evidence levels](INTEGRATION-VALIDATION.md).

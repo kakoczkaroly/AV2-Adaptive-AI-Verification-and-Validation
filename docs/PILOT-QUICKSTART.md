@@ -36,3 +36,7 @@ Not a production-ready gate or managed 24/7 service. Jira/Xray examples are offl
 ## Optional: check whether a test catches the fault
 
 The main-branch mutation pilot runs with or without StrykerJS; it is not included in the older v1.0.0 tag. [Run the example](../experiments/mutation-testing/README.md).
+
+## Optional provider integration on main
+
+The [integration previews](INTEGRATION-VALIDATION.md) and their public fixture tests are available on main, not in older release archives. Start with one rule. Running the standard AV² example still needs no provider account or integration.

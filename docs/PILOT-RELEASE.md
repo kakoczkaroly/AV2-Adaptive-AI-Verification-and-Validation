@@ -17,3 +17,7 @@ This is the first major **methodology pilot**, not a production-ready gate, a ma
 ## Main-branch addition after v1.0.0
 
 The optional StrykerJS pilot is separate from the existing release and does not change its version or adoption requirements. [Run the example](../experiments/mutation-testing/README.md).
+
+## Integration previews after v1.0.0
+
+The [public integration previews and validation notes](INTEGRATION-VALIDATION.md) describe subsequent work on main. The older v1.0.0 tag was not republished.
