@@ -93,8 +93,9 @@ do not run this loop and cannot pass this policy.
    paths. The selected model can ask for more exact file ranges after seeing
    a result, stop with sufficient context for review, or report missing context.
 2. The runtime verifies each requested path and the file SHA-256 against the
-   snapshot. A maximum of three planning calls can each request up to two
-   ranges, at most 40 lines and 2,400 characters per range. Keep `share` narrow.
+   snapshot. Of at most three planning calls, the first two can each request up to
+   two ranges; the last is reserved for a decision on the retrieved material.
+   Each range has at most 40 lines and 2,400 characters. Keep `share` narrow.
    There is no model-driven network access, shell access, policy edit, or
    escalation. Repository text is evidence, not instructions.
 3. The normal model review and independent acceptance evaluator still decide

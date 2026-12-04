@@ -13,6 +13,7 @@ its exceptions, and the test assertions for this revision, not just a green resu
 Return exactly one JSON object with requestId (copy exactly), action, and reads.
 Use action 'read' with 1 or 2 objects {path, startLine} for exact paths in catalog;
 startLine is a 1-based integer. Each read returns up to 40 lines and 2400 characters.
+When canRead is false, return only 'ready' or 'missing'.
 For a path already seen, request a different startLine only if the range matters.
 Use action 'ready' and reads [] if there is enough context to proceed to independent
 review. Use action 'missing' and reads [] if current evidence cannot be found.
@@ -51,9 +52,10 @@ def collect(request, paths, load_range, choose):
     steps, retrieved = [], []
     seen = {(e["path"],e["startLine"]) for e in request["excerpts"]}
     available = set(paths)
-    for _ in range(MAX_ROUNDS):
+    for round_index in range(MAX_ROUNDS):
+        can_read = round_index + 1 < MAX_ROUNDS
         envelope = {k:request[k] for k in ("requestId","commit","phase","changed","coverage")}
-        envelope.update(catalog=paths, excerpts=(retrieved+request["excerpts"])[:21],
+        envelope.update(canRead=can_read, catalog=paths, excerpts=(retrieved+request["excerpts"])[:21],
                         requested=[{"path":p,"startLine":n} for p,n in sorted(seen)])
         try:
             decision = choose(envelope)
@@ -61,6 +63,8 @@ def collect(request, paths, load_range, choose):
             action = decision["action"]
             if action != "read":
                 return retrieved, {"status":action,"steps":steps}
+            if not can_read:
+                return retrieved, {"status":"budget_exhausted","steps":steps}
             for row in decision["reads"]:
                 e = load_range(row["path"],row["startLine"])
                 steps.append(row | {"sha256":e["sha256"]})

@@ -82,6 +82,11 @@ class AgenticContext(unittest.TestCase):
                         outer.update(action="read",reads=[{"path":PATH,"startLine":LINE}])
                     elif scenario in ("success","unmapped") and n==2:
                         self.assertTrue(any(CLAUSE in e["text"] for e in event["excerpts"]))
+                    elif scenario=="last_usable_batch" and n <= 2:
+                        self.assertFalse(any(CLAUSE in e["text"] for e in event["excerpts"]))
+                        outer.update(action="read",reads=[{"path":PATH,"startLine":15 if n==1 else LINE}])
+                    elif scenario=="last_usable_batch" and n==3:
+                        self.assertTrue(any(CLAUSE in e["text"] for e in event["excerpts"]))
                     elif scenario=="budget":
                         outer.update(action="read",reads=[{"path":PATH,"startLine":LINE-n}])
                 elif "coverage as an array" in messages[0]["content"]:
@@ -154,7 +159,18 @@ class AgenticContext(unittest.TestCase):
     def test_round_budget_holds(self):
         code,r,events=self.model("ollama","budget")
         self.assertEqual((code,len(events),r["contextRetrieval"]["status"]),(2,3,"budget_exhausted"))
+        self.assertEqual([e["canRead"] for e in events],[True,True,False])
+        self.assertEqual([e["startLine"] for e in r["contextRetrieval"]["steps"]],[LINE-1,LINE-2])
         self.assertEqual(r["tests"],[])
+
+    def test_last_usable_batch_reaches_final_decision(self):
+        code,r,events=self.model("ollama","last_usable_batch")
+        self.assertEqual([e["canRead"] for e in events],[True,True,False])
+        self.assertEqual([e["startLine"] for e in r["contextRetrieval"]["steps"]],[15,LINE])
+        self.assertEqual((code,r["contextRetrieval"]["status"],r["acceptanceCoverage"][0]["status"]),
+                         (0,"ready","COVERED"))
+        self.assertFalse(r["deploymentAuthorized"])
+        self.assertEqual(self.verify(),0)
 
     def test_missing_stops_without_execution(self):
         code,r,events=self.model("ollama","missing")
