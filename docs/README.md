@@ -16,3 +16,7 @@
 ## Optional mutation-testing pilot
 
 Runnable test-of-tests example, setup and limits [Run the example](../experiments/mutation-testing/README.md).
+
+## Integration previews and validation
+
+[GitHub Actions, Azure DevOps and Jira/Xray](INTEGRATION-VALIDATION.md) distinguishes hosted observations from locally tested templates.

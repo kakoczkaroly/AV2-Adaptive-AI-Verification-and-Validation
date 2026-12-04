@@ -51,3 +51,7 @@ This is a way to flag evidence gaps alongside existing CI without changing branc
 4. On a distinct later ordinary PR, replay the unchanged reviewed assertion against the new candidate. Report continued protection separately from actual recurrence detection. If no qualifying PR exists, do not manufacture a release round or count an old run as new.
 
 The private Azure feature trial had eight passing tests but only four of five conditions correctly matched by the AI. This verifier would not prove semantic correctness on its own. The full combined trial needs a new ordinary PR and independent sign-off, and remains unverified. Keep native branch policies unchanged.
+
+## Follow-up hosted Azure observation
+
+A later, manually initiated private observer verified the independently measured package bytes, publishing job and job attempt. A separate advisory step joined one reviewed Boards rule to its matching native test result and reported **EVIDENCE_COMPLETE for that one rule**. It did not establish full PR coverage, signed production trust, or automatic release enforcement. The result complements, rather than replaces, the earlier HOLD sample above. [Sanitized method and limits](INTEGRATION-VALIDATION.md).

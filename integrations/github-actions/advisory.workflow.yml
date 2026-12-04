@@ -1,0 +1,53 @@
+# Copy into .github/workflows/ only after reviewing the trust boundary in README.md.
+# Call from a trusted same-repository pull_request workflow after publishing its evidence artifact.
+name: AV2 advisory template
+on:
+  workflow_call:
+    inputs:
+      evidence_artifact:
+        required: true
+        type: string
+      av2_commit:
+        description: A reviewed immutable commit of the public AV2 repository containing this adapter.
+        required: true
+        type: string
+permissions:
+  contents: read
+jobs:
+  advisory:
+    if: github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Require immutable AV2 source
+        env:
+          AV2_REF: ${{ inputs.av2_commit }}
+        run: '[[ "$AV2_REF" =~ ^[0-9a-f]{40}$ ]]'
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          path: candidate
+          fetch-depth: 2
+          persist-credentials: false
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          repository: kakoczkaroly/AV2-Adaptive-AI-Verification-and-Validation
+          ref: ${{ inputs.av2_commit }}
+          path: av2
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22'
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: ${{ inputs.evidence_artifact }}
+          path: observation
+      - name: Write an advisory report
+        shell: bash
+        run: |
+          node av2/integrations/github-actions/advisory.mjs candidate observation/artifact.bin observation/policy.json observation/plan.json observation/receipt.json | tee av2-advisory.json
+          node av2/integrations/github-actions/advisory.mjs candidate observation/artifact.bin observation/policy.json observation/plan.json observation/receipt.json --markdown >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: av2-advisory
+          path: av2-advisory.json
+          if-no-files-found: error

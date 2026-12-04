@@ -19,6 +19,8 @@
 
 **New on main: [Optional mutation-testing pilot](experiments/mutation-testing/README.md)** · [Magyar kipróbálás](experiments/mutation-testing/QUICKSTART-HU.md). See a green suite miss a six-person booking boundary and a new test catch it. StrykerJS is separately installed, adds advisory information only, and is not required by AV².
 
+**Integration previews:** [GitHub Actions](integrations/github-actions/README.md) · [Azure DevOps](integrations/azure-pipelines/README.md) · [Jira/Xray](integrations/provider-adapters/README.md) · [Hosted pilot evidence and limits](docs/INTEGRATION-VALIDATION.md) · [Animált architektúra (HU)](https://kakoczkaroly.github.io/AV2-Adaptive-AI-Verification-and-Validation/architecture-hu.html). These are advisory examples: GitHub and Azure were exercised on hosted runners in private pilots; Jira/Xray is only fixture-tested.
+
 ## What would make you trust a green build?
 
 A patch fixes duplicate quote requests. The new test passes. The next patch stops counting legitimate requests, but CI still looks green because the QA suite silently dropped the check that could have caught it. **Who should be allowed to change the evidence that approves a release?**

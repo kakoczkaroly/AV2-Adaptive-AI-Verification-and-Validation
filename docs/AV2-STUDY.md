@@ -226,3 +226,7 @@ These are comparisons of purpose and documented capabilities, not head-to-head b
 ## Optional mutation-testing extension
 
 In a local controlled booking example, 2/2 tests passed on the unchanged code while the six-person mutation survived. With a third, boundary-specific test the mutation was detected. Baseline AV² reports were identical with or without the add-on. No production effectiveness, automatic mapping or live CI integration is claimed. [Run the example](../experiments/mutation-testing/README.md).
+
+## Additional hosted integration observations
+
+Two private same-repository GitHub PR runs exercised the live Actions path: current evidence verified one scoped business condition; a genuine previous passing receipt from another candidate was held even though the built bytes were identical. A private, manually initiated Azure pipeline bound the byte digest, native job attempt, Boards revision and actual test result for one scoped rule. The public templates and generic adapters are fixture-tested, and Jira/Xray has no live tenant result. These are bounded validation results, not estimates of accuracy or broad production readiness. [Validation matrix and reproduction entry points](INTEGRATION-VALIDATION.md).

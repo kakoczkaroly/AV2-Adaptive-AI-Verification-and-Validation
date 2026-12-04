@@ -1,0 +1,24 @@
+name: AV2 integration fixtures
+on:
+  pull_request:
+    paths:
+      - 'integrations/**'
+      - 'framework/pr-evidence.mjs'
+      - '.github/workflows/av2-provider-adapters.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  local-fixtures:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22'
+      - name: Exercise all adapter contracts offline
+        run: |
+          AV2_CORE_DIR="$GITHUB_WORKSPACE" node --test integrations/github-actions/advisory.test.mjs integrations/provider-adapters/adapters.test.mjs tests/azure-native-evidence.test.mjs tests/pr-evidence.test.mjs

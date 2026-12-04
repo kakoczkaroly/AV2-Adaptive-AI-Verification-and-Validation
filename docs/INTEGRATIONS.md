@@ -41,3 +41,11 @@ A protected adapter can produce the [PR evidence packet](PR-EVIDENCE.md) from yo
 - [Ministry of Testing: AI evaluations discussion](https://club.ministryoftesting.com/t/ai-evaluations-verification-or-product-evolution/88021) and [forum rules](https://club.ministryoftesting.com/guidelines): relevant practitioner conversation; follow the forum's rules on AI-assisted material. GitHub is the venue for this RFC.
 
 The useful next conversation with a maintainer is a concrete interoperability question or reproducible example, not a promotional tag.
+
+## Public advisory integration previews
+
+- [GitHub Actions](../integrations/github-actions/README.md): a pinned adapter observes the actual merge candidate and its build evidence. A genuine earlier green receipt was rejected in a separate hosted pilot.
+- [Azure Pipelines](../integrations/azure-pipelines/README.md): a manually initiated private observer connected one Boards rule to the matching native test, job attempt and exact artifact. The generic portable CLI is fixture-tested.
+- [Jira Cloud and Xray Cloud](../integrations/provider-adapters/README.md): a read-only adapter for a pinned issue and test execution. No live tenant is verified.
+
+[Scope and evidence](INTEGRATION-VALIDATION.md). These previews do not give merge or deployment authority.
