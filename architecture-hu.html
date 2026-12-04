@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="hu">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AV² · Animált architektúra</title>
+<style>
+:root{color-scheme:dark;--bg:#08111f;--panel:#101d31;--ink:#f4f8ff;--light:#a9bad3;--line:#263954;--blue:#77b2ff;--mint:#62e8c1;--gold:#ffcb86;--red:#ffab9d;--r:24px}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 42% -20%,#193956 0,transparent 55%),var(--bg);color:var(--ink);font:15px/1.5 system-ui,-apple-system,Segoe UI,sans-serif}
+main{width:min(1480px,100%);margin:auto;padding:30px clamp(15px,4vw,62px) 48px}button{font:inherit;color:inherit;cursor:pointer}button:focus-visible,[tabindex]:focus-visible{outline:2px solid white;outline-offset:3px}p,h1,h2,h3{margin:0}a{color:var(--blue)}.mast,.inline,.controls,.modes,.labels{display:flex;align-items:center;gap:12px}.mast{justify-content:space-between;border-bottom:1px solid var(--line);padding-bottom:18px}.wordmark{display:flex;align-items:center;gap:10px;font-weight:780}.mark{display:grid;place-items:center;width:34px;height:34px;background:#1a3352;border:1px solid #33547a;border-radius:10px;color:var(--mint);font-size:18px}.sub{color:var(--light);font-size:12px}.badge{display:inline-flex;align-items:center;gap:7px;border:1px solid #3d526d;border-radius:999px;padding:5px 9px;color:#cbd9ed;font-size:10px;font-weight:720;letter-spacing:.07em;text-transform:uppercase}.badge:before,.key i{content:'';display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--mint)}
+.hero{display:grid;grid-template-columns:1fr minmax(210px,305px);align-items:end;gap:20px;padding:32px 0 25px}.eyebrow,.micro{font-weight:770;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--mint)}h1{font-size:clamp(34px,5vw,71px);letter-spacing:-.061em;line-height:1.04;margin:7px 0 13px}.hero p{color:var(--light);max-width:65ch}.hero-note{border-left:2px solid var(--blue);padding:4px 0 4px 14px;font-size:13px;color:var(--light)}.hero-note strong{color:var(--ink);display:block;font-size:14px}
+.board{display:grid;grid-template-columns:minmax(0,1fr) minmax(245px,306px);border:1px solid #304762;border-radius:var(--r);overflow:hidden;background:var(--panel);box-shadow:0 20px 70px #03091680}.diagram{min-width:0;background:linear-gradient(180deg,#0d1a2e,#0c1728);display:flex;flex-direction:column}.diagram-top{padding:16px 18px 0;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px}.diagram-top h2{font-size:13px;letter-spacing:.045em}.labels{flex-wrap:wrap;gap:12px}.key{color:var(--light);font-size:11px;display:inline-flex;align-items:center;gap:5px}.key.dev i{background:var(--blue)}.key.qa i{background:var(--mint)}.key.feedback i{background:var(--gold)}
+.scroller{overflow-x:auto;scrollbar-color:#456281 #101c30;min-width:0}.scrollhint{display:none;margin:5px 18px 0;font-size:11px;color:var(--light)}.map{position:relative;min-width:610px;aspect-ratio:920/404;background:radial-gradient(circle,#4e6a8627 1px,transparent 1.1px) center/18px 18px}.map svg.wires{position:absolute;width:100%;height:100%;inset:0;pointer-events:none;overflow:visible}.wire{fill:none;stroke:#436079;stroke-width:1.8;vector-effect:non-scaling-stroke;opacity:.72}.wire[data-kind=qa]{stroke:#3a907d}.wire[data-kind=dev]{stroke:#628abb}.wire[data-kind=feedback]{stroke:#c39556;stroke-dasharray:5 6}.wire.active{opacity:1;stroke-width:2.55;stroke:var(--mint);filter:drop-shadow(0 0 5px #61e9c599)}.wire.active[data-kind=dev]{stroke:var(--blue);filter:drop-shadow(0 0 5px #77b2ff99)}.wire.active[data-kind=feedback]{stroke:var(--gold);filter:drop-shadow(0 0 5px #ffcb8699)} .particle{display:none;pointer-events:none;fill:#fff;filter:drop-shadow(0 0 6px var(--mint))}.playing .particle{display:block}
+.node{position:absolute;left:var(--x);top:var(--y);transform:translate(-50%,-50%);width:16.5%;min-height:77px;padding:8px 7px;text-align:left;background:#15263d;border:1px solid #38516e;border-radius:12px;box-shadow:0 6px 20px #0005;transition:border-color .2s,background .2s}.node:hover{border-color:#9abbe1;background:#1b3350}.node.active{background:#163738;border-color:var(--mint);box-shadow:0 0 0 3px #62e8c126,0 6px 20px #0005}.node.active[data-lane=dev]{background:#183758;border-color:var(--blue);box-shadow:0 0 0 3px #77b2ff23}.node.active[data-lane=feedback]{background:#3d302a;border-color:var(--gold);box-shadow:0 0 0 3px #ffcb8622}.node strong,.node small{display:block}.node strong{font-size:clamp(11px,1.08vw,15px);line-height:1.13;margin:3px 0}.node small{font-size:clamp(8px,.72vw,10px);color:var(--light);line-height:1.15}.node b{color:var(--mint);font-size:10px;font-weight:800;letter-spacing:.06em}.node[data-lane=dev] b{color:var(--blue)}.node[data-lane=feedback] b{color:var(--gold)}.lane-tag{position:absolute;left:21.7%;font-size:9px;letter-spacing:.12em;font-weight:800;white-space:nowrap;pointer-events:none}.lane-tag.dev{top:7%;color:var(--blue)}.lane-tag.qa{top:83%;color:var(--mint)}.feedback-label{position:absolute;bottom:2.9%;right:10.4%;color:var(--gold);font-size:9px;font-weight:800;letter-spacing:.06em;text-align:right}
+.controls{padding:13px 15px;border-top:1px solid var(--line);gap:8px;flex-wrap:wrap;margin-top:auto}.control{border:1px solid #3d536e;border-radius:9px;background:#17283f;padding:6px 9px;font-size:12px}.control:hover,.modes button:hover,.step:hover{background:#243c59}.play{background:var(--mint);color:#08251f;border-color:var(--mint);font-weight:760;min-width:99px}.play:hover{background:#87f0d2}.controls .counter{color:var(--light);font-size:11px;margin-left:auto;white-space:nowrap}.steps{display:flex;flex-wrap:wrap;gap:4px}.step{width:24px;height:24px;border-radius:50%;padding:0;background:transparent;border:1px solid #425c79;font-size:10px;color:var(--light)}.step[aria-current=step]{background:var(--mint);color:#08251f;border-color:var(--mint);font-weight:800}
+.inspector{padding:18px;border-left:1px solid var(--line);background:linear-gradient(180deg,#182842,#111d30);display:flex;flex-direction:column;gap:13px}.inspector h2{font-size:clamp(19px,2vw,26px);line-height:1.14;letter-spacing:-.025em}.inspector p{font-size:13px;color:var(--light)}.in-out{display:grid;gap:8px}.io{border:1px solid #3d5069;border-radius:9px;padding:7px 9px;background:#0d1929;font-size:11px;color:#dbe7f6}.io span{color:var(--light);font-weight:740;margin-right:5px}.scenario{border-top:1px solid #3b506b;padding-top:12px;margin-top:auto}.scenario .micro{color:#dce7f8}.modes{gap:4px;margin:6px 0 9px;padding:3px;border:1px solid #3d526d;border-radius:10px}.modes button{flex:1;background:transparent;border:0;border-radius:7px;padding:5px 4px;color:#bccde3;font-size:11px;text-align:center}.modes button[aria-pressed=true]{background:#2b4667;color:#fff;font-weight:730}.result{border-left:2px solid var(--mint);padding:6px 8px;background:#163132;color:#d8fff3;border-radius:0 8px 8px 0}.result.hold{border-color:var(--red);background:#37252e;color:#ffe0dc}.result strong{display:block;font-size:12px;letter-spacing:.015em}.result p{color:inherit;font-size:11px}.identity{margin-top:7px;display:grid;gap:3px;color:#c6d6ee;font-size:10px}.identity div{display:flex;justify-content:space-between;gap:6px}.identity code{color:white;white-space:nowrap}
+.notes{margin-top:16px;display:grid;grid-template-columns:repeat(4,1fr);gap:9px}.note{border:1px solid var(--line);border-radius:14px;padding:11px 12px;color:var(--light);font-size:11px;background:#10203680}.note strong{display:block;color:var(--ink);font-size:12px;margin:2px 0 3px}.note .micro{font-size:8px;letter-spacing:.09em}.note.lab .micro{color:var(--blue)}.note.optional .micro{color:var(--gold)}.note.actor .micro{color:#e1caff}.foot{margin-top:14px;color:var(--light);font-size:11px}
+@media(max-width:1050px){.board{grid-template-columns:minmax(0,1fr) 242px}.node{min-height:62px}.lane-tag.dev{top:4%}.lane-tag.qa{top:86%}}
+@media(max-width:830px){.board{grid-template-columns:1fr}.inspector{border-left:0;border-top:1px solid var(--line);display:grid;grid-template-columns:1fr 1fr}.inspector .head{grid-column:1}.scenario{grid-column:2;grid-row:1 / span 2;border-top:0;border-left:1px solid #3b506b;padding:0 0 0 13px;margin:0}.in-out{grid-column:1}.hero{grid-template-columns:1fr}.hero-note{max-width:60ch}.notes{grid-template-columns:1fr 1fr}}
+@media(max-width:620px){main{padding-top:17px}.hero{padding:22px 0 15px}.hero-note{font-size:12px}.map{min-width:650px}.scrollhint{display:block}.inspector{display:flex}.scenario{border-left:0;border-top:1px solid #3b506b;padding:10px 0 0}.controls{justify-content:flex-start}.counter{margin:0!important}.diagram-top h2{width:100%}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}.particle{display:none!important}}
+</style>
+<body><main id="viewer">
+<header class="mast"><div class="wordmark"><span class="mark" aria-hidden="true">AV²</span><div>AV² <span class="sub">/ architektúraterv</span></div></div><span class="badge">Interaktív modell</span></header>
+<section class="hero"><div><div class="eyebrow">Verifikáció és validáció · két párhuzamos szál</div><h1>A követelménytől<br>az igazolt kiadásig.</h1><p>Kövesd végig, melyik rendszer mit ad át a következőnek, és hol áll meg a folyamat, ha a zöld teszt nem ehhez a buildhez tartozik.</p></div><aside class="hero-note"><strong>Az AV² nem új tesztfuttató.</strong>A meglévő CI és a QA bizonyítékait kapcsolja össze. A kiadásról az ember dönt.</aside></section>
+<section class="board" aria-label="AV² adatfolyam és döntés">
+<div class="diagram">
+  <header class="diagram-top"><h2>Az adat útja</h2><div class="labels"><span class="key dev"><i></i>Fejlesztés</span><span class="key qa"><i></i>Független QA</span><span class="key feedback"><i></i>Visszacsatolás</span></div></header>
+  <p class="scrollhint">Az ábra oldalra görgethető. Koppints egy állomásra.</p>
+  <div class="scroller" id="scroller" tabindex="0" aria-label="Görgethető folyamatábra">
+    <div class="map" id="map">
+      <svg class="wires" viewBox="0 0 920 404" preserveAspectRatio="none" aria-hidden="true">
+        <defs>
+          <marker id="arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto" markerUnits="strokeWidth"><path d="M1 1L6 3.5L1 6" fill="none" stroke="#7992af" stroke-width="1"/></marker>
+          <marker id="arrowGold" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto" markerUnits="strokeWidth"><path d="M1 1L6 3.5L1 6" fill="none" stroke="#ffcb86" stroke-width="1"/></marker>
+        </defs>
+        <path class="wire" id="w0" data-kind="dev" marker-end="url(#arrow)" d="M161 176 C181 176 174 99 209 99"/>
+        <path class="wire" id="w1" data-kind="qa" marker-end="url(#arrow)" d="M161 216 C181 216 174 289 209 289"/>
+        <path class="wire" id="w2" data-kind="dev" marker-end="url(#arrow)" d="M361 99 H389"/>
+        <path class="wire" id="w3" data-kind="qa" marker-end="url(#arrow)" d="M361 289 H389"/>
+        <path class="wire" id="w4" data-kind="dev" marker-end="url(#arrow)" d="M465 142 V246"/>
+        <path class="wire" id="w5" data-kind="qa" marker-end="url(#arrow)" d="M541 289 C574 289 556 222 567 222"/>
+        <path class="wire" id="w6" data-kind="dev" marker-end="url(#arrow)" d="M541 99 C574 99 556 172 567 172"/>
+        <path class="wire" id="w7" data-kind="qa" marker-end="url(#arrow)" d="M719 197 H747"/>
+        <path class="wire" id="w8" data-kind="feedback" marker-end="url(#arrowGold)" d="M820 245 V352 Q820 374 798 374 H293 Q273 374 273 354 V332"/>
+        <circle class="particle" id="particle0" r="3.1"/><circle class="particle" id="particle1" r="3.1"/>
+      </svg>
+      <span class="lane-tag dev">01 / fejlesztési szál</span><span class="lane-tag qa">02 / független QA-szál</span><span class="feedback-label">↶ Felülvizsgált teszt a következő körre</span>
+      <button class="node" data-step="0" style="--x:9.2%;--y:48.8%"><b>01 / IGÉNY</b><strong>Üzleti feltétel</strong><small>Jira / Azure Boards</small></button>
+      <button class="node" data-step="1" data-lane="dev" style="--x:31%;--y:24.5%"><b>02 / DEV</b><strong>Kódváltozás</strong><small>Pull request · PR</small></button>
+      <button class="node" data-step="2" style="--x:31%;--y:71.5%"><b>03 / QA</b><strong>Tesztállítás</strong><small>Független review · Stryker?</small></button>
+      <button class="node" data-step="3" data-lane="dev" style="--x:50.5%;--y:24.5%"><b>04 / CI</b><strong>Build + futás</strong><small>GitHub Actions / Azure</small></button>
+      <button class="node" data-step="4" style="--x:50.5%;--y:71.5%"><b>05 / ADAPTER</b><strong>Bizonyíték</strong><small>Azonosítás és eredet</small></button>
+      <button class="node" data-step="5" style="--x:70%;--y:48.8%"><b>06 / MAG</b><strong>AV² értékelő</strong><small>Feltételenkénti riport</small></button>
+      <button class="node" data-step="6" data-lane="feedback" style="--x:89.5%;--y:48.8%"><b>07 / EMBER</b><strong>Kiadási döntés</strong><small>Döntés és visszacsatolás</small></button>
+    </div>
+  </div>
+  <div class="controls"><button id="play" class="control play" type="button" aria-label="Animáció lejátszása">▶ Lejátszás</button><button id="prev" class="control" type="button" aria-label="Előző állomás">←</button><button id="next" class="control" type="button" aria-label="Következő állomás">→</button><div class="steps" aria-label="Állomások" id="steps"></div><span id="counter" class="counter">1 / 7</span></div>
+</div>
+<aside class="inspector" aria-label="Az aktuális állomás részletei">
+  <div class="head"><div class="micro" id="stageLabel">01 / Igény</div><h2 id="stageTitle">Üzleti feltétel</h2><p id="stageBody">A jóváhagyott elvárás változatát rögzítjük, hogy ugyanazt kérjük számon a következő lépésekben.</p></div>
+  <div class="in-out"><div class="io"><span>BE</span> <b id="stageIn">üzleti igény</b></div><div class="io"><span>KI</span> <b id="stageOut">jóváhagyott szabály + verzió</b></div></div>
+  <div class="scenario"><div class="micro">Próba · szemléltetés</div><div class="modes" aria-label="Bizonyíték típusa"><button id="modeCurrent" aria-pressed="true" type="button">Aktuális</button><button id="modeStale" aria-pressed="false" type="button">Elavult zöld</button></div>
+  <div class="result" id="result" role="status"><strong id="verdict">EVIDENCE_COMPLETE</strong><p id="explain">A mintafeltételhez tartozó teszt átment az aktuális builden.</p></div>
+  <div class="identity" aria-label="Fiktív azonosítók"><div><span>Aktuális build</span><code>8a42…d1</code></div><div><span>Tesztelt build</span><code id="testId">8a42…d1</code></div><div><span>Buildtartalom SHA-256</span><code>ugyanaz mindkét módban</code></div></div></div>
+</aside>
+</section>
+<section class="notes" aria-label="Megvalósítási állapot">
+  <article class="note"><span class="micro">Bizonyított privát PR-futás</span><strong>GitHub Actions</strong>Valódi aktuális és elavult zöld eredménnyel kipróbálva. Csak riportol.</article>
+  <article class="note lab"><span class="micro">Kézi próba élő Azure-futón</span><strong>Azure DevOps</strong>Egy Boards-feltételt a hozzá tartozó natív teszt és a pontos build igazolt. Nem automatikus PR-kapu.</article>
+  <article class="note lab"><span class="micro">Helyi adapterteszt</span><strong>Jira/Xray</strong>Az illesztő tesztelt API-mintákkal; élő tenant még nincs igazolva.</article>
+  <article class="note optional"><span class="micro">Opcionális QA</span><strong>Stryker</strong>Azt ellenőrzi, észreveszi-e a teszt a szándékosan létrehozott hibát. Nem kiadási kapu.</article>
+  <article class="note actor"><span class="micro">Felelősség</span><strong>Független QA és kiadásgazda</strong>Az AI javasolhat. Az elfogadási feltételt nem az AI vagy a kód szerzője hagyja jóvá egyedül.</article>
+</section>
+<footer class="foot">Offline, kattintható szemléltetés. Nem csatlakozik környezethez és nem indít futást. Billentyűk: ← → az állomások között, a Lejátszás gombon Enter vagy Szóköz.</footer>
+</main>
+<script>
+'use strict';
+const data=[
+  ['Igény','Üzleti feltétel','A jóváhagyott elvárás változatát rögzítjük. Példa: személyes átvételnél a szállítási díj egész számként nulla.','üzleti igény','jóváhagyott szabály + verzió',[]],
+  ['Fejlesztés','Kódváltozás','A fejlesztő vagy az AI módosítást javasol. A PR azonosítja a változást, de a ténylegesen tesztelt commit ettől eltérhet.','szabály + változási javaslat','PR + forrás commit',['w0']],
+  ['Független QA','Felülvizsgált tesztállítás','A QA megnézi, hogy a teszt tényleg az elvárást ellenőrzi. Az AI javasolhat tesztet, a Stryker opcionálisan próbára teheti a teszt érzékenységét.','verziózott feltétel','jóváhagyott teszt és elvárt eredmény',['w1']],
+  ['Meglévő CI','Build és teszteredmény','A meglévő runner előállítja a buildet, lefuttatja a tesztet, és rögzíti, pontosan melyik változaton dolgozott.','PR + jóváhagyott teszt','tesztelt commit + eredmény + buildlenyomat',['w2','w4']],
+  ['Illesztés','Bizonyíték összekapcsolása','Az illesztő egységesíti a szolgáltatói adatokat. A védett bizonyíték az elvárást, a teszt változatát, az adott futást és a buildet kapcsolja össze.','futás + külön ellenőrzött azonosítók','jelölt, verzióhoz kötött bizonyíték',['w3','w4']],
+  ['Értékelés','AV² összehasonlít','A mag feltételenként ellenőrzi a megfelelést. A hibás, elavult vagy nem igazolható bizonyíték HOLD, még akkor is, ha maga a teszt zöld.','aktuális elvárás + bizonyíték','EVIDENCE_COMPLETE vagy HOLD; csak riport',['w5','w6']],
+  ['Döntés','Ember dönt a kiadásról','A kiadásgazda értelmezi a riportot. A hibából felülvizsgált teszt születhet, amelyet a független QA megtart a következő körre.','AV² riport + kockázati döntés','emberi döntés + regressziós tanulság',['w7','w8']]
+];
+const by=id=>document.getElementById(id);
+let step=0,stale=false,playing=false,timer=null,raf=null,epoch=0;
+const reduce=window.matchMedia('(prefers-reduced-motion: reduce)');
+const nodes=[...document.querySelectorAll('.node')],wires=[...document.querySelectorAll('.wire')];
+const particles=[by('particle0'),by('particle1')],nav=[];
+const pause=()=>{playing=false;clearInterval(timer);cancelAnimationFrame(raf);by('viewer').classList.remove('playing');by('play').textContent='▶ Lejátszás';by('play').setAttribute('aria-label','Animáció lejátszása');};
+function paint(n,scroll=false){
+  step=(n+data.length)%data.length;const d=data[step];epoch=performance.now();
+  by('stageLabel').textContent=(step+1).toString().padStart(2,'0')+' / '+d[0];
+  for(const [id,value] of [['stageTitle',d[1]],['stageBody',d[2]],['stageIn',d[3]],['stageOut',d[4]],['counter',(step+1)+' / 7']])by(id).textContent=value;
+  nodes.forEach((b,i)=>{b.classList.toggle('active',i===step);b.setAttribute('aria-pressed',String(i===step));});
+  nav.forEach((b,i)=>i===step?b.setAttribute('aria-current','step'):b.removeAttribute('aria-current'));
+  wires.forEach(w=>w.classList.toggle('active',d[5].includes(w.id)));
+  if(scroll){
+    const viewport=by('scroller'),node=nodes[step];
+    if(viewport.scrollWidth>viewport.clientWidth)viewport.scrollTo({left:node.offsetLeft-viewport.clientWidth/2,behavior:reduce.matches?'auto':'smooth'});
+  }
+}
+function tick(t){
+  if(!playing)return;
+  const active=data[step][5];
+  particles.forEach((c,i)=>{
+    const wire=by(active[i]);c.style.visibility=wire?'visible':'hidden';
+    if(wire){const length=wire.getTotalLength(),p=wire.getPointAtLength(length*(((t-epoch)+i*160)%1200)/1200);c.setAttribute('cx',p.x);c.setAttribute('cy',p.y);}
+  });
+  raf=requestAnimationFrame(tick);
+}
+function play(){
+  playing=true;by('viewer').classList.add('playing');by('play').textContent='Ⅱ Szünet';by('play').setAttribute('aria-label','Animáció szüneteltetése');
+  if(step===data.length-1)paint(0,true);
+  timer=setInterval(()=>step===data.length-1?pause():paint(step+1,true),2100);
+  if(!reduce.matches)raf=requestAnimationFrame(tick);
+}
+function manual(n){pause();paint(n,true);}
+function mode(old){
+  stale=old;
+  by('modeCurrent').setAttribute('aria-pressed',String(!stale));by('modeStale').setAttribute('aria-pressed',String(stale));
+  by('result').classList.toggle('hold',stale);
+  by('verdict').textContent=stale?'HOLD · Másik build':'EVIDENCE_COMPLETE';
+  by('explain').textContent=stale?'A teszt zöld és a buildbájtok azonosak, de az eredmény korábbi commitra szól.':'A mintafeltételhez tartozó teszt átment az aktuális builden.';
+  by('testId').textContent=stale?'64bf…09':'8a42…d1';
+  manual(5);
+}
+data.forEach((d,i)=>{const b=document.createElement('button');b.type='button';b.className='step';b.textContent=i+1;b.setAttribute('aria-label',(i+1)+'. '+d[1]);b.addEventListener('click',()=>manual(i));by('steps').append(b);nav.push(b);});
+nodes.forEach((b,i)=>b.addEventListener('click',()=>manual(i)));
+by('modeCurrent').addEventListener('click',()=>mode(false));by('modeStale').addEventListener('click',()=>mode(true));
+by('play').addEventListener('click',()=>playing?pause():play());
+by('prev').addEventListener('click',()=>manual(step-1));by('next').addEventListener('click',()=>manual(step+1));
+by('viewer').addEventListener('keydown',e=>{if(e.altKey||e.ctrlKey||e.metaKey||e.shiftKey)return;if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();manual(step+(e.key==='ArrowRight'?1:-1));}});
+reduce.addEventListener('change',()=>{if(playing){pause();}});
+paint(0);
+</script>
+</body></html>
