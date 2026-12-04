@@ -1,8 +1,19 @@
 # AV² · Adaptive AI Verification & Validation
 
-![AV² v1.0.0 Pilot: A green build is not a QA verdict.](demos/av2-pilot-launch.svg)
+![AV² synthetic example: 8 of 8 tests pass, only 4 of 5 required business conditions are verified, and the advisory verdict is HOLD.](demos/av2-pr-evidence-at-a-glance.svg)
 
 **[Try the v1.0.0 Pilot](docs/PILOT-QUICKSTART.md)** · [Where AV² fits](docs/PILOT-RELATED-APPROACHES.md) · [Release notes](docs/PILOT-RELEASE.md)
+
+**Keep your CI. Make it show what it actually proved.** AV² is both a QA methodology and an open reference framework. Its independent QA strand runs beside delivery and checks not only the change, but also whether changes to QA itself leave important protections intact.
+
+| Use AV² to… | What you get |
+| --- | --- |
+| Explain a PR decision | See which business conditions were verified, remain unproven, or are out of scope. A skipped or unrelated test is not a pass. |
+| Keep evidence tied to the candidate | A green result from the wrong revision is not evidence for the current one. |
+| Improve the QA suite safely | Evaluate a proposed test against known faults and look for lost regression protection before adopting it. |
+| Put AI to work without handing it the keys | Use AI proposals and test authoring alongside independent review. The pilot makes advisory decisions; it cannot approve deployment. |
+
+**The graphic is a runnable synthetic example, not a production result.** Try it with Node.js 22+: `node examples/pr-evidence.mjs --markdown all-green`. Use the [pilot quickstart](docs/PILOT-QUICKSTART.md) for a first run and the [study](docs/AV2-STUDY.md#4-what-we-tested) for the private lab evidence and its limits.
 
 ## What would make you trust a green build?
 
@@ -18,6 +29,16 @@ AV² is an **assurance layer for the delivery tools you already use**, whether t
 ![AV² double helix with independent delivery and QA strands, one release per turn and overlapping production observation](demos/av2-double-helix.svg)
 
 **Protected evidence preview:** an [Azure DevOps advisory observer](docs/PROTECTED-EVIDENCE.md#observed-azure-smoke-run) ran manually in a private pilot and published `HOLD` when it could not establish the exact validation job attempt. The observer completed successfully; that did not make the candidate eligible. It reports only, does not run on every PR, and cannot approve a merge or deployment.
+
+## Where it fits beside other tools
+
+| If your need is… | An established approach | The AV² question on top |
+| --- | --- | --- |
+| Select fewer relevant tests | [Develocity Predictive Test Selection](https://docs.develocity.ai/2026.3/guides/predictive-test-selection/) | Was every affected business condition actually proved, including where execution was skipped? |
+| Tie evidence to a build | [SLSA build provenance](https://slsa.dev/spec/v1.2/build-provenance) and [CDEvents artifact identity](https://github.com/cdevents/spec/discussions/348) | Is this evidence from the right artifact, and is the assertion suitable for the business rule? |
+| Ask for current specification-linked evidence | [Spec Kit Verify Review Ship](https://github.com/cadugevaerd/spec-kit-verify-review-ship) | Can the PR explain the difference between latest-green, verified, unproven and out of scope, and can QA evolve without dropping regression protection? |
+
+This compares documented roles, not whole products. No head-to-head benchmark or claim that alternatives cannot do the same via policy, plugins or configuration. [See the detailed comparison and evidence limits.](docs/PILOT-RELATED-APPROACHES.md)
 
 ## Try the prototype in one command
 
@@ -51,4 +72,3 @@ Run `node examples/regression-continuity.mjs`: a weak test stays green even when
 [Propose your first integration](https://github.com/kakoczkaroly/AV2-Adaptive-AI-Verification-and-Validation/issues/2) · [Explore related communities](docs/INTEGRATIONS.md#candidate-integration-points-not-affiliations) · [Original v0.1 discussion](https://github.com/kakoczkaroly/AV2-Adaptive-AI-Verification-and-Validation/discussions/1)
 
 *Version 1.0.0 Pilot of the methodology and reference implementation by Károly Kakocz. No production connectors, managed AI service or deployment authority is shipped.*
-
