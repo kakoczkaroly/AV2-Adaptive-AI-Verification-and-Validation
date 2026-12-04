@@ -1,5 +1,7 @@
 # AV² · Adaptive AI Verification & Validation
 
+**One-page overview:** [English](https://kakoczkaroly.github.io/AV2-Adaptive-AI-Verification-and-Validation/en/) · [Magyar](https://kakoczkaroly.github.io/AV2-Adaptive-AI-Verification-and-Validation/hu/)
+
 ![AV² synthetic example: 8 of 8 tests pass, only 4 of 5 required business conditions are verified, and the advisory verdict is HOLD.](demos/av2-pr-evidence-at-a-glance.svg)
 
 **[Try the v1.0.0 Pilot](docs/PILOT-QUICKSTART.md)** · [Where AV² fits](docs/PILOT-RELATED-APPROACHES.md) · [Release notes](docs/PILOT-RELEASE.md)
