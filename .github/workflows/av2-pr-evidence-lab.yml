@@ -16,7 +16,7 @@ jobs:
         with:
           node-version: '22'
       - name: Verify the evidence classifier and CLI
-        run: node --test tests/pr-evidence.test.mjs
+        run: node --test tests/pr-evidence.test.mjs tests/regression-continuity.test.mjs
       - name: Display synthetic examples, not evidence about this PR
         shell: bash
         run: |
@@ -28,3 +28,10 @@ jobs:
             node framework/pr-evidence-cli.mjs "$RUNNER_TEMP/av2-policy.json" "$RUNNER_TEMP/av2-packet.json" --markdown >> "$GITHUB_STEP_SUMMARY"
             printf '\n' >> "$GITHUB_STEP_SUMMARY"
           done
+      - name: Show unchanged assertion across three fixture candidates
+        shell: bash
+        run: |
+          printf '\n### Regression continuity (synthetic)\n\n' >> "$GITHUB_STEP_SUMMARY"
+          echo '```json' >> "$GITHUB_STEP_SUMMARY"
+          node examples/regression-continuity.mjs >> "$GITHUB_STEP_SUMMARY"
+          echo '```' >> "$GITHUB_STEP_SUMMARY"

@@ -54,3 +54,7 @@ The CLI exits 0 for a valid advisory report, including HOLD; 1 for invalid invoc
 ## Test the value on your own PR
 
 Compare native CI and your strongest existing reviewer workflow with the advisory summary. Use matching real evidence, an irrelevant omission, an incorrect assertion, and stale evidence. Record time to reach the right decision, unsupported green decisions, and unnecessary holds. Start with one change per consenting team and use only anonymised evidence. This evaluates decision quality, not CI time savings. See [related tools](PILOT-RELATED-APPROACHES.md).
+
+## Regression continuity
+
+The single-PR report checks one candidate. For independent fail-before/pass-after qualification and unchanged replay on a later PR, see [Regression continuity](REGRESSION-CONTINUITY.md).
