@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AV² | Every test passed. Did we build the right thing?</title>
+<meta name="description" content="AV² shows what the tests actually prove about the version you plan to ship, and what still needs evidence. For software written by people, AI, or both.">
+<link rel="canonical" href="https://kakoczkaroly.github.io/AV2-Adaptive-AI-Verification-and-Validation/en/">
+<link rel="alternate" hreflang="hu" href="https://kakoczkaroly.github.io/AV2-Adaptive-AI-Verification-and-Validation/hu/">
+<link rel="alternate" hreflang="en" href="https://kakoczkaroly.github.io/AV2-Adaptive-AI-Verification-and-Validation/en/">
+<link rel="alternate" hreflang="x-default" href="https://kakoczkaroly.github.io/AV2-Adaptive-AI-Verification-and-Validation/en/">
+<link rel="icon" href="../assets/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/style.css">
+<meta property="og:title" content="AV² | Every test passed. Did we build the right thing?">
+<meta property="og:description" content="AV² shows what the tests actually prove about the version you plan to ship, and what still needs evidence. For software written by people, AI, or both.">
+<meta property="og:type" content="website"><meta property="og:url" content="https://kakoczkaroly.github.io/AV2-Adaptive-AI-Verification-and-Validation/en/">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="shell nav">
+<a class="brand" href="./" aria-label="AV²"><img class="mark" src="../assets/mark.svg" alt="" width="26" height="26">AV²</a>
+<nav class="navlinks" aria-label="Language and page navigation">
+<a href="#demo">Try the demo</a><a href="https://github.com/kakoczkaroly/AV2-Adaptive-AI-Verification-and-Validation">GitHub</a>
+<a href="../hu/" lang="hu" hreflang="hu">Magyar</a><a href="../en/" lang="en" hreflang="en" aria-current="page">English</a>
+</nav></div></header>
+<main id="main" class="shell">
+<section class="hero" aria-labelledby="headline"><div><p class="kicker">Adaptive AI Verification and Validation</p>
+<h1 id="headline">Every test passed. <span>Did we build the right thing?</span></h1><p class="lead">AV² shows what the tests actually prove about the version you plan to ship, and what still needs evidence. For software written by people, AI, or both.</p>
+<div class="actions"><a class="button primary" href="#demo">Try the demo ↓</a><a class="button" href="https://github.com/kakoczkaroly/AV2-Adaptive-AI-Verification-and-Validation/blob/main/docs/METHODOLOGY.md">Read the methodology ↗</a></div></div>
+<figure class="visual"><img src="../assets/double-helix.svg" alt="" width="570" height="275">
+<div class="legend"><span><i class="dev"></i>Development</span><span><i class="qa"></i>Independent QA</span></div>
+<figcaption>Two parallel strands, one goal: a release backed by evidence.</figcaption></figure></section>
+<section class="section proof" id="pelda"><p class="kicker">GREEN TESTS ARE NOT A RELEASE DECISION</p><h2 class="sectitle">Eight tests passed. One condition is still unproven.</h2>
+<div class="metrics"><div class="metric"><strong>8/8</strong><span>tests passed</span></div><div class="metric"><strong>4/5</strong><span>business conditions verified</span></div><div class="metric"><strong>HOLD</strong><span>review required</span></div></div><p class="evidence">The selected test proves that the response is valid JSON. It never checks whether the response is compact by default. The pass is real; the business requirement is still unproven.</p><p class="deck">Runnable example with fictional data, not a production release result.</p></section>
+<section class="section"><h2 class="sectitle">What does AV² give you?</h2><ol class="cards"><li class="card"><span class="num">01</span><h3>See what green actually proves</h3><p>A test can pass without checking the business rule that matters. AV² makes that gap visible.</p></li><li class="card"><span class="num">02</span><h3>Know what’s missing</h3><p>A test may be out of scope, skipped, failed or simply missing. The report tells you which.</p></li><li class="card"><span class="num">03</span><h3>Link evidence to the right build</h3><p>A green result from an older build does not count as evidence for the current version.</p></li><li class="card"><span class="num">04</span><h3>Keep the tools you use</h3><p>AV² works alongside your test runner. It uses existing results to show what is verified and what still needs review.</p></li></ol></section>
+<section class="section"><h2 class="sectitle">The product and its QA evolve together.</h2><p class="deck">That is the AV² double helix: development and independent QA work in parallel. New tests are reviewed before they become part of ongoing regression protection.</p>
+<div class="strands"><article class="strand"><h3>Development</h3><p>A feature or fix starts with a change. The development strand makes clear what changed and which exact version is intended for release.</p></article><article class="strand"><h3>Independent QA</h3><p>The QA strand checks that the test proves the business rule and that a revised test suite still catches the failures it caught before.</p></article></div>
+<p class="callout">Requirement revision → reviewed test → observed result → tested build</p></section>
+<section class="section status-grid" aria-label="Pilot"><article class="card"><h2>What you can try today</h2><p>Five fictional scenarios run locally. The report shows, condition by condition, what is verified and where the evidence is missing.</p></article>
+<article class="card"><h2>The next goal</h2><p>For each change, AI finds relevant requirements, proposes missing tests and helps remove redundant ones without losing protection. Parts have been piloted; hands-off operation is not yet proven.</p><p class="callout"><strong>People decide what ships. AV² does not authorize deployment.</strong></p></article></section>
+<section class="section try" id="demo"><h2 class="sectitle">Run the “all tests passed” example.</h2><p class="deck">Download and unpack the source. It needs Node.js 22+, but no package installation, API key or AI model. From the extracted folder, run:</p>
+<code class="code">node examples/pr-evidence.mjs --chain all-green</code>
+<div class="actions"><a class="button primary" href="https://github.com/kakoczkaroly/AV2-Adaptive-AI-Verification-and-Validation/archive/0c9b73b709b7bd7284c4d9848bd9f56b11c904b2.zip">Download demo source (ZIP) ↓</a><a class="button" href="https://github.com/kakoczkaroly/AV2-Adaptive-AI-Verification-and-Validation/blob/0c9b73b709b7bd7284c4d9848bd9f56b11c904b2/docs/PR-EVIDENCE.md#versioned-evidence-chains">Read the evidence chain guide ↗</a></div></section>
+</main><footer class="foot"><div class="shell"><span>AV² · Independent quality assurance for human- and AI-written code.</span><a href="https://github.com/kakoczkaroly/AV2-Adaptive-AI-Verification-and-Validation/wiki">GitHub Wiki</a></div></footer>
+</body></html>

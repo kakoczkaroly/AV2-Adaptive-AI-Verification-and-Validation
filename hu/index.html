@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="hu">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AV² | Minden teszt zöld. De azt kaptuk, amit kértünk?</title>
+<meta name="description" content="Az AV² megmutatja, mit igazolnak a tesztek az élesítésre szánt verzióról, és mi az, ami még bizonyítékra vár. Akár ember, akár AI írta a kódot.">
+<link rel="canonical" href="https://kakoczkaroly.github.io/AV2-Adaptive-AI-Verification-and-Validation/hu/">
+<link rel="alternate" hreflang="hu" href="https://kakoczkaroly.github.io/AV2-Adaptive-AI-Verification-and-Validation/hu/">
+<link rel="alternate" hreflang="en" href="https://kakoczkaroly.github.io/AV2-Adaptive-AI-Verification-and-Validation/en/">
+<link rel="alternate" hreflang="x-default" href="https://kakoczkaroly.github.io/AV2-Adaptive-AI-Verification-and-Validation/en/">
+<link rel="icon" href="../assets/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/style.css">
+<meta property="og:title" content="AV² | Minden teszt zöld. De azt kaptuk, amit kértünk?">
+<meta property="og:description" content="Az AV² megmutatja, mit igazolnak a tesztek az élesítésre szánt verzióról, és mi az, ami még bizonyítékra vár. Akár ember, akár AI írta a kódot.">
+<meta property="og:type" content="website"><meta property="og:url" content="https://kakoczkaroly.github.io/AV2-Adaptive-AI-Verification-and-Validation/hu/">
+</head>
+<body>
+<a class="skip" href="#main">Ugrás a tartalomra</a>
+<header class="top"><div class="shell nav">
+<a class="brand" href="./" aria-label="AV²"><img class="mark" src="../assets/mark.svg" alt="" width="26" height="26">AV²</a>
+<nav class="navlinks" aria-label="Nyelv és ugrópontok">
+<a href="#demo">Kipróbálás</a><a href="https://github.com/kakoczkaroly/AV2-Adaptive-AI-Verification-and-Validation">GitHub</a>
+<a href="../hu/" lang="hu" hreflang="hu" aria-current="page">Magyar</a><a href="../en/" lang="en" hreflang="en">English</a>
+</nav></div></header>
+<main id="main" class="shell">
+<section class="hero" aria-labelledby="headline"><div><p class="kicker">Adaptive AI Verification and Validation</p>
+<h1 id="headline">Minden teszt zöld. <span>De azt kaptuk, amit kértünk?</span></h1><p class="lead">Az AV² megmutatja, mit igazolnak a tesztek az élesítésre szánt verzióról, és mi az, ami még bizonyítékra vár. Akár ember, akár AI írta a kódot.</p>
+<div class="actions"><a class="button primary" href="#demo">Kipróbálom ↓</a><a class="button" href="https://github.com/kakoczkaroly/AV2-Adaptive-AI-Verification-and-Validation/blob/main/docs/METHODOLOGY.md">A módszertan ↗</a></div></div>
+<figure class="visual"><img src="../assets/double-helix.svg" alt="" width="570" height="275">
+<div class="legend"><span><i class="dev"></i>Fejlesztés</span><span><i class="qa"></i>Független QA</span></div>
+<figcaption>Két párhuzamos szál, egy közös cél: olyan kiadás, amelyre van bizonyíték.</figcaption></figure></section>
+<section class="section proof" id="pelda"><p class="kicker">A ZÖLD TESZT NEM KIADÁSI DÖNTÉS</p><h2 class="sectitle">Nyolc teszt átment. Egy feltétel még nincs igazolva.</h2>
+<div class="metrics"><div class="metric"><strong>8/8</strong><span>teszt átment</span></div><div class="metric"><strong>4/5</strong><span>üzleti feltétel igazolva</span></div><div class="metric"><strong>HOLD</strong><span>felülvizsgálat szükséges</span></div></div><p class="evidence">A kiválasztott teszt igazolja, hogy a válasz érvényes JSON, de nem ellenőrzi, hogy alapértelmezetten tömör formátumú-e. Ezért a teszt zöld, az üzleti feltétel viszont nem igazolt.</p><p class="deck">Fiktív adatokon futtatható példa, nem éles kiadási eredmény.</p></section>
+<section class="section"><h2 class="sectitle">Mire jó az AV²?</h2><ol class="cards"><li class="card"><span class="num">01</span><h3>Megmutatja, mit bizonyít a zöld</h3><p>Egy átment teszt nem feltétlenül azt ellenőrzi, amit az üzlet kért. Az AV² láthatóvá teszi a különbséget.</p></li><li class="card"><span class="num">02</span><h3>Külön jelzi, mi hiányzik</h3><p>Más, ha egy teszt nem érintett, kimaradt, elbukott, vagy nincs megfelelő teszt az adott feltételre.</p></li><li class="card"><span class="num">03</span><h3>A megfelelő verzióhoz köti a bizonyítékot</h3><p>A korábbi build zöld eredménye nem lesz automatikusan bizonyíték az aktuális verzióra.</p></li><li class="card"><span class="num">04</span><h3>Nem kell lecserélni a tesztfuttatót</h3><p>A meglévő tesztfuttatás eredményét használja, és megmutatja, mi igazolt, illetve mit kell még felülvizsgálni.</p></li></ol></section>
+<section class="section"><h2 class="sectitle">A termék és a minőségbiztosítás együtt fejlődik.</h2><p class="deck">Ez az AV² kettős spirálja: a fejlesztés és a független minőségbiztosítás párhuzamosan dolgozik. Az új tesztek csak ellenőrzés után bővítik a regressziós védelmet.</p>
+<div class="strands"><article class="strand"><h3>Fejlesztés</h3><p>Új igényből vagy hibajelzésből javítás készül. A fejlesztői szál megmutatja, mi változott, és pontosan melyik verzió kerülhet ki.</p></article><article class="strand"><h3>Független QA</h3><p>A QA megvizsgálja, hogy a teszt tényleg az üzleti szabályt ellenőrzi-e, és hogy egy új vagy átalakított tesztcsomag továbbra is elkapja-e a korábbi hibákat.</p></article></div>
+<p class="callout">Követelményverzió → jóváhagyott teszt → futási eredmény → tesztelt verzió</p></section>
+<section class="section status-grid" aria-label="Pilot"><article class="card"><h2>Amit ma ki lehet próbálni</h2><p>Öt helyben futtatható, fiktív példa. A riport követelményenként mutatja, mi igazolt, és hol hiányzik bizonyíték.</p></article>
+<article class="card"><h2>A következő cél</h2><p>Az AI minden kódváltozásnál keresse meg az érintett feltételeket, javasoljon hiányzó teszteket, és segítsen ritkítani a feleslegeseket a meglévő védelem elvesztése nélkül. Ennek részeit teszteltük; a teljes önálló működés még nem bizonyított.</p><p class="callout"><strong>A kiadásról ember dönt. Az AV² nem ad élesítési engedélyt.</strong></p></article></section>
+<section class="section try" id="demo"><h2 class="sectitle">Próbáld ki az „összes teszt zöld” példát!</h2><p class="deck">Töltsd le és csomagold ki a forráscsomagot. Node.js 22+ kell; nincs csomagtelepítés, API-kulcs vagy AI-modell. A kicsomagolt mappában futtasd:</p>
+<code class="code">node examples/pr-evidence.mjs --chain all-green</code>
+<div class="actions"><a class="button primary" href="https://github.com/kakoczkaroly/AV2-Adaptive-AI-Verification-and-Validation/archive/0c9b73b709b7bd7284c4d9848bd9f56b11c904b2.zip">Demó forrása (ZIP) ↓</a><a class="button" href="https://github.com/kakoczkaroly/AV2-Adaptive-AI-Verification-and-Validation/blob/0c9b73b709b7bd7284c4d9848bd9f56b11c904b2/docs/PR-EVIDENCE.md#versioned-evidence-chains">A bizonyítéklánc leírása ↗</a></div></section>
+</main><footer class="foot"><div class="shell"><span>AV² · Független minőségbiztosítás emberi és AI-alapú fejlesztéshez.</span><a href="https://github.com/kakoczkaroly/AV2-Adaptive-AI-Verification-and-Validation/wiki">GitHub Wiki</a></div></footer>
+</body></html>
