@@ -1,0 +1,10 @@
+{
+  "criterion": "booking-max-six",
+  "revision": "1",
+  "file": "src/booking.mjs",
+  "location": { "start": { "line": 2, "column": 10 }, "end": { "line": 2, "column": 21 } },
+  "original": "guests <= 6",
+  "replacement": "guests < 6",
+  "mutatorName": "EqualityOperator",
+  "recommendation": "Adj hozzá tesztet: pontosan 6 vendég esetén a foglalás legyen engedélyezett."
+}

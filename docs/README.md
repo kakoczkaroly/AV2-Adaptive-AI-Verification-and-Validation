@@ -12,3 +12,7 @@
 
 - [PR evidence summary](PR-EVIDENCE.md): explain relevant passes, justified omissions, and missing, inappropriate or stale evidence in existing CI.
 - [Regression continuity](REGRESSION-CONTINUITY.md): qualify a reviewed test on a before/fixed pair and replay it on a later PR.
+
+## Optional mutation-testing pilot
+
+Runnable test-of-tests example, setup and limits [Run the example](../experiments/mutation-testing/README.md).
