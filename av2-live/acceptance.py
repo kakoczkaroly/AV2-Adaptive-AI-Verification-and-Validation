@@ -28,7 +28,7 @@ def validate_policy(data, check_ids):
                     or any(not _str(path, 600) or not _matches(DIGEST, digest) for path, digest in inputs.items())):
                 raise ValueError("Reviewed coverage needs a known check and pinned test input hashes")
 
-def request_rows(criteria, excerpts, files, active_checks):
+def request_rows(criteria, excerpts, files, active_checks, source_allowed=None):
     sources = {}
     for e in excerpts:
         sources.setdefault(e["path"],[]).append(e)
@@ -39,7 +39,11 @@ def request_rows(criteria, excerpts, files, active_checks):
         reviewed = sorted(check for check, inputs in row["reviewedChecks"].items()
                           if check in active_checks and all(files.get(path) == digest for path, digest in inputs.items()))
         result.append({k: row[k] for k in ("id", "revision", "source", "sourceSha256", "clause")} |
-                      {"sourceAvailable": source_ok, "reviewedChecks": reviewed})
+                      {"sourceAvailable": source_ok, "reviewedChecks": reviewed,
+                       "reviewedCheckSources": {
+                           check: sorted(path for path in row["reviewedChecks"][check]
+                                         if source_allowed is not None and source_allowed(path))
+                           for check in reviewed}})
     return result
 
 def validate_choices(choices, criteria):
@@ -100,7 +104,9 @@ def assess(criteria, choices, results):
 GUIDANCE = """For every changed criterion in request.coverage return a row in coverage:
 {id, revision, check, source, clause, reason, gapTest}.
 Copy its id, revision, source and exact clause. Determine whether an available check
-actually exercises that behavior from its source; explain why. Use only a reviewed
+actually exercises that behavior from its source; explain why. Use reviewedCheckSources
+to connect the check ID to its test file. If the file contains the relevant assertion,
+identify the assertion, not just the check name. Use only a reviewed
 check id when evidence supports the match. Do not select checks solely because they
 ran or because their id appears in reviewedChecks. If no suitable test, set check to
 null and write gapTest as {steps: [manual steps], expected: "observable result"}.

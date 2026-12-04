@@ -166,6 +166,10 @@ def artifact_id(root,d):
     except (KeyError,OSError,ValueError):
         return None
 
+def share_allowed(d, path):
+    return not SECRET.search(path) and any(fnmatch.fnmatchcase(path,g) for g in d["share"])
+
+
 def make_request(a, root, state, d, s):
     h = history(state)
     last = next((r for r in reversed(h) if r["phase"] in ("proposal", "development")), None)
@@ -214,7 +218,7 @@ def make_request(a, root, state, d, s):
          "candidateArtifact": d.get("artifact"), "artifactSha256": artifact_id(root,d), "approvedChecks":[t["id"] for t in d["tests"] if a.phase in t["phases"]],
          "suite":suite,"previous": [{k:r[k] for k in ("round","phase","verdict","reason","commit","artifactSha256","tests")} for r in h[-4:]]}
     if "coverage" in d:
-        q["coverage"] = acceptance.request_rows(d["coverage"], excerpts, s["files"], q["approvedChecks"])
+        q["coverage"] = acceptance.request_rows(d["coverage"], excerpts, s["files"], q["approvedChecks"], lambda p: share_allowed(d,p))
     q["requestId"] = sha(canon(q))
     return q
 
@@ -358,7 +362,7 @@ def with_context(req, retrieved, d, snap):
     # Keep every selected range, and accept a clause in any exact, hash-verified range.
     excerpts = retrieved + req["excerpts"]
     return req | {"excerpts":excerpts,
-                  "coverage":acceptance.request_rows(d["coverage"],excerpts,snap["files"],req["approvedChecks"])}
+                  "coverage":acceptance.request_rows(d["coverage"],excerpts,snap["files"],req["approvedChecks"],lambda p: share_allowed(d,p))}
 
 def infer_with_context(root, d, snap, req, mode, model, infer):
     if not d.get("agenticContext"):
@@ -369,7 +373,8 @@ def infer_with_context(root, d, snap, req, mode, model, infer):
                 lambda p: not SECRET.search(p) and any(fnmatch.fnmatchcase(p,g) for g in d["share"]))
     def choose(envelope):
         return json.loads(model_json(model,mode,[{"role":"system","content":agentic_context.SYSTEM},
-                    {"role":"user","content":canon(envelope).decode()}],max_tokens=700))
+                    {"role":"user","content":canon(envelope).decode()}],max_tokens=700,
+                                     schema=agentic_context.response_schema(envelope)))
     retrieved, trace = agentic_context.collect(req,paths,
         lambda p,n:agentic_read(root,d,snap,p,n),choose)
     if trace["status"] != "ready":
@@ -378,7 +383,7 @@ def infer_with_context(root, d, snap, req, mode, model, infer):
     try:
         return review(effective,infer(effective,model)), trace
     except (ValueError, KeyError, TypeError, OSError, IndexError):
-        return None, trace | {"status":"review_unavailable"}
+        return None, trace | {"status":"review_unavailable","reason":"REVIEW_UNAVAILABLE_OR_INVALID_RESPONSE"}
 
 def replay_context(root,d,snap,req,trace):
     expect(type(trace) is dict and set(trace)=={"status","steps"} and trace["status"]=="ready"
@@ -398,17 +403,18 @@ def replay_context(root,d,snap,req,trace):
         entries.append(e)
     return with_context(req,entries,d,snap)
 
-def model_json(model,mode,messages,*,max_tokens=3200):
+def model_json(model,mode,messages,*,max_tokens=3200,schema=None):
     if mode == "ollama":
         expect(bounded_text(model,180) and not model.lower().endswith((":cloud","-cloud")), "Local model required")
         raw=local_model_post("http://127.0.0.1:11434/api/chat",{
-            "model":model,"format":"json","stream":False,"options":{"temperature":0,"num_predict":max_tokens},"messages":messages})
+            "model":model,"format":schema or "json","stream":False,"options":{"temperature":0,"num_predict":max_tokens},"messages":messages})
         expect(not raw.get("remote_host") and not raw.get("remote_model"),"Remote model response refused")
         return raw["message"]["content"]
     expect(mode=="llama.cpp" and bounded_text(model,180), "Local model required")
     raw=local_model_post("http://127.0.0.1:8080/v1/chat/completions",{
             "model":model,"temperature":0,"max_tokens":max_tokens,"stream":False,
-            "response_format":{"type":"json_object"},"messages":messages})
+            "response_format":({"type":"json_object","schema":schema} if schema is not None else {"type":"json_object"}),
+        "messages":messages})
     return raw["choices"][0]["message"]["content"]
 
 def coverage_model_review(req, model, mode, base):

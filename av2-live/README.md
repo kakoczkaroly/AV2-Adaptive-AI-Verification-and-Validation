@@ -114,6 +114,12 @@ test, and refusal paths. A run with a live model still needs separate validation
 these tests do not establish that a real model consistently retrieves or
 interprets the right source.
 
+
+The model sees reviewed check IDs next to their allowed, pinned file paths. Planner
+responses use a bounded schema and the runtime still checks every read. Failed
+retrieval records a fixed reason code and round, not raw model output. These
+changes do not authorize any additional sources, tests or release actions.
+
 ### Work in parallel with development
 
 - **Proposal:** use `--phase proposal discover`, then `--phase proposal submit …` to review business expectations before implementation; the configured proposal checks should not need a built artifact.

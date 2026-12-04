@@ -70,6 +70,10 @@ class AgenticContext(unittest.TestCase):
                     event=json.loads(user)
                     events.append(event)
                     self.assertNotIn(".env.local",event["catalog"])
+                    schema=payload["format"] if backend=="ollama" else payload["response_format"]["schema"]
+                    self.assertEqual(schema["properties"]["requestId"]["enum"],[event["requestId"]])
+                    self.assertEqual(event["coverage"][0]["reviewedCheckSources"],
+                                     {} if scenario=="unmapped" else {"existing-checkout":["test_order.py"]})
                     self.assertNotIn("never-share",user)
                     n=len(events)
                     outer={"requestId":event["requestId"],"action":"ready","reads":[]}
@@ -153,7 +157,8 @@ class AgenticContext(unittest.TestCase):
     def test_bad_path_holds_without_tests_or_content(self):
         code,r,_=self.model("ollama","denied")
         self.assertEqual((code,r["reason"],r["tests"]),(2,"AGENTIC_CONTEXT_INCOMPLETE",[]))
-        self.assertEqual(r["contextRetrieval"],{"status":"unavailable","steps":[]})
+        self.assertEqual(r["contextRetrieval"],{"status":"unavailable","steps":[],
+                         "reason":"UNAPPROVED_OR_INVALID_RANGE","round":1})
         self.assertNotIn("never-share",json.dumps(r))
 
     def test_round_budget_holds(self):
@@ -190,3 +195,22 @@ class AgenticContext(unittest.TestCase):
         r=json.loads(self.receipt.read_text())
         self.assertEqual(r["contextRetrieval"]["status"],"local_model_required")
         self.assertEqual(r["tests"],[])
+
+    def test_denied_reviewed_source_is_not_disclosed(self):
+        import acceptance
+        secret = "credentials.note"
+        policy=self.cfg["coverage"]
+        digest="a"*64
+        policy[0]["reviewedChecks"]["existing-checkout"][secret]=digest
+        files={"test_order.py":self.digest("test_order.py"),secret:digest}
+        result=acceptance.request_rows(policy,[],files,["existing-checkout"],
+                                       lambda path:path=="test_order.py")
+        self.assertEqual(result[0]["reviewedCheckSources"],{"existing-checkout":["test_order.py"]})
+        self.assertNotIn(secret,json.dumps(result))
+
+    def test_malformed_model_decision_has_safe_reason(self):
+        def malformed(_):
+            raise json.JSONDecodeError("sensitive content", "raw model text", 0)
+        q={"requestId":"x","commit":"y","phase":"ci","changed":[],"coverage":[],"excerpts":[]}
+        _, trace=agentic_context.collect(q,[],lambda *_: self.fail("unexpected read"),malformed)
+        self.assertEqual(trace,{"status":"unavailable","steps":[],"reason":"MODEL_NOT_JSON","round":1})
