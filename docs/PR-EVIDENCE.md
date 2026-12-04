@@ -31,6 +31,28 @@ The example executes small assertions against fictional, hashed fixture bundles.
 
 In the separately runnable `all-green` fixture, eight assertions actually execute and pass; the reviewed test for compact bytes passes too. But the deliberately unsuitable nomination checks only that the body parses, so just **4 of 5 known applicable business criteria are verified** and the decision is **HOLD**. An unrelated profile criterion is out of scope. The numbers echo the pilot aggregate for illustration; the bundle and nominations are synthetic, with no Azure connection, AI inference or reviewer in the fixture.
 
+## Versioned evidence chains
+
+The JSON report includes a `rows[].evidenceChain` (version 1) per business condition. Markdown presents the same links with shortened hashes; use the full JSON values for comparisons.
+
+| Link | What AV² shows |
+| --- | --- |
+| Requirement | Criterion ID, approved revision, source location and SHA-256 from the independent QA policy. |
+| Selected assertion | Test ID, whether QA reviewed it **for this requirement**, and the reviewed test digest when one exists. |
+| CI observation | Run ID, collector and suite, raw outcome and observed test digest. The reviewed and executed test digests can differ even when CI says PASS. |
+| Tested build | Tested commit and artifact SHA-256 for the current observation. The report's `candidate` separately identifies the target build. |
+| Assurance | The current criterion verdict, the reason and any identity mismatch. Missing, stale and out-of-scope evidence never become a pass. |
+
+```sh
+node examples/pr-evidence.mjs --chain all-green
+node examples/pr-evidence.mjs --chain ready
+node examples/pr-evidence.mjs --chain stale
+```
+
+In `all-green`, the parser has a real passing result on the target artifact, but no reviewed link to the compact-JSON rule. In `ready`, the reviewed compact-bytes assertion and its execution match. In `stale`, the report still names the target candidate but leaves the current run and tested-build link empty; it does not display the old green as a current observation. This is additive: the input contract and advisory decisions are unchanged.
+
+**Why KAG-inspired?** The report makes the relationships explicit instead of inferring them from similar wording. It is a small, portable JSON trace, not an OpenSPG integration, a graph database or automated reasoning over arbitrary business rules ([KAG research](https://arxiv.org/abs/2409.13731)). An AI using [RAG](https://arxiv.org/abs/2005.11401) can propose sources or tests; the independent policy and collected CI evidence still decide which links count. [CAG](https://arxiv.org/abs/2412.15605) is a possible cache optimization for stable model context and is not included. No model or network is needed for the evidence-chain report.
+
 ## Attach to an existing CI run
 
 ```sh

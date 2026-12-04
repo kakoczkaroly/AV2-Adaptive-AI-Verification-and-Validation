@@ -9,7 +9,7 @@
 | Use AV² to… | What you get |
 | --- | --- |
 | Explain a PR decision | See which business conditions were verified, remain unproven, or are out of scope. A skipped or unrelated test is not a pass. |
-| Keep evidence tied to the candidate | A green result from the wrong revision is not evidence for the current one. |
+| Trace a versioned evidence chain | Follow the [requirement → reviewed assertion → CI run → tested build](docs/PR-EVIDENCE.md#versioned-evidence-chains). See exactly which link is missing when CI is green but the criterion is still on HOLD. |
 | Improve the QA suite safely | Evaluate a proposed test against known faults and look for lost regression protection before adopting it. |
 | Put AI to work without handing it the keys | Use AI proposals and test authoring alongside independent review. The pilot makes advisory decisions; it cannot approve deployment. |
 

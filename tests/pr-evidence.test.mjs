@@ -200,3 +200,63 @@ test('wrong artifact and old policy have separate remedies and suppress current 
   assert.equal(row(wrongPolicy).bindingIssue, 'WRONG_POLICY');
   assert.match(row(wrongPolicy).nextAction, /current reviewed policy/);
 });
+
+test('versioned chain joins trusted requirement, assertion, observation and exact tested build', () => {
+  const p = fixturePacket('ready');
+  const r = row(assessPrEvidence(p, fixturePolicy));
+  const e = r.evidenceChain;
+  assert.equal(e.version, 1);
+  assert.deepEqual(e.requirement, {criterion:r.criterion, revision:r.revision, source:r.requirement, sha256:r.requirementSha256});
+  assert.equal(e.assertion.review, 'REVIEWED_FOR_REQUIREMENT');
+  assert.equal(e.assertion.reviewedSha256, r.reviewedTestSha256);
+  assert.deepEqual(e.run, {id:p.run.id, source:p.run.source, suite:p.run.suite, outcome:'PASS',
+    observedAssertionSha256:r.observedTestSha256, assertionMatchesReview:true});
+  assert.deepEqual(e.testedBuild, {testedCommit:p.candidate.tested, artifactSha256:p.candidate.artifact});
+  assert.equal(e.assurance.status, 'VERIFIED');
+  assert.match(prEvidenceMarkdown(assessPrEvidence(p, fixturePolicy)), /Versioned evidence chains/);
+});
+
+test('wrong test can have genuine run evidence without a reviewed requirement-to-assertion link', () => {
+  const e = row(assessPrEvidence(fixturePacket('all-green'), allGreenPolicy)).evidenceChain;
+  assert.equal(e.assertion.review, 'NOT_REVIEWED_FOR_REQUIREMENT');
+  assert.equal(e.assertion.reviewedSha256, null);
+  assert.equal(e.run.outcome, 'PASS');
+  assert.equal(e.run.assertionMatchesReview, null);
+  assert.equal(e.assurance.status, 'HOLD');
+});
+
+test('stale or wrong-policy run cannot populate observed execution or tested build', () => {
+  for (const edit of [p => p.run.candidate = {...p.candidate, artifact:'9'.repeat(64)}, p => p.run.policySha256 = 'f'.repeat(64)]) {
+    const e = row(ready(edit)).evidenceChain;
+    assert.equal(e.assertion.review, 'REVIEWED_FOR_REQUIREMENT');
+    assert.equal(e.run, null);
+    assert.equal(e.testedBuild, null);
+    assert.equal(e.assurance.status, 'HOLD');
+  }
+});
+
+test('changed test bytes remain visible but not accepted; missing and out-of-scope execution is not forged', () => {
+  const e = row(ready(p => p.run.results[1].testSha256 = 'e'.repeat(64))).evidenceChain;
+  assert.notEqual(e.run.observedAssertionSha256, e.assertion.reviewedSha256);
+  assert.equal(e.run.assertionMatchesReview, false);
+  assert.equal(e.assurance.reason, 'TEST_ASSERTION_VERSION_MISMATCH');
+  const missing = row(ready(p => p.run.results.splice(1,1))).evidenceChain;
+  assert.equal(missing.run, null);
+  assert.equal(missing.testedBuild, null);
+  const scope = ready().rows[1].evidenceChain;
+  assert.equal(scope.assurance.status, 'NOT_APPLICABLE');
+  assert.equal(scope.run, null);
+});
+
+test('chain demo exports a complete machine-readable target and separates ready and stale outcomes', () => {
+  const example = fileURLToPath(new URL('../examples/pr-evidence.mjs', import.meta.url));
+  for (const [scenario, decision] of [['ready','EVIDENCE_COMPLETE'],['stale','HOLD']]) {
+    const child = spawnSync(process.execPath,[example,'--chain',scenario],{encoding:'utf8'});
+    assert.equal(child.status,0,child.stderr);
+    const report = JSON.parse(child.stdout);
+    assert.equal(report.decision,decision);
+    assert.match(report.policySha256,/^[a-f0-9]{64}$/);
+    if (scenario === 'stale') assert.equal(report.chains[0].testedBuild,null);
+    else assert.equal(report.chains[0].testedBuild.artifactSha256,report.candidate.artifact);
+  }
+});
