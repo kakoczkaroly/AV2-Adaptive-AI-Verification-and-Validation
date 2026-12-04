@@ -33,3 +33,6 @@ In [the open pilot RFC](https://github.com/kakoczkaroly/AV2-Adaptive-AI-Verifica
 
 Not a production-ready gate or managed 24/7 service. Jira/Xray examples are offline. The Azure result came from a scoped adapter in a private pilot, not automatic installation into arbitrary pipelines. The workflow compares evidence; it does not guarantee business understanding, testing completeness, security or regulatory compliance.
 
+## Optional: check whether a test catches the fault
+
+The main-branch mutation pilot runs with or without StrykerJS; it is not included in the older v1.0.0 tag. [Run the example](../experiments/mutation-testing/README.md).

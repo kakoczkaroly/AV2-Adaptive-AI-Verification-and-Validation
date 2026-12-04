@@ -16,3 +16,7 @@ No commercial head-to-head benchmark was run. This table describes emphasis, not
 ## PR evidence summary: a narrower comparison
 
 [GitHub’s check documentation](https://docs.github.com/en/pull-requests/how-tos/merge-and-close-pull-requests/troubleshooting-required-status-checks#handling-skipped-but-required-checks) and [Community discussion #44490](https://github.com/orgs/community/discussions/44490) show the practical problem of conditional CI. [Develocity](https://docs.gradle.com/develocity/predictive-test-selection) already reports the reason for selecting or omitting tests. [Verify Review Ship](https://github.com/cadugevaerd/spec-kit-verify-review-ship), accepted into the [Spec Kit community catalog](https://github.com/github/spec-kit/pull/3450), already requires fresh matching evidence for configured checks. Neither demand frequency nor superiority is established by these examples. The [AV² PR summary](PR-EVIDENCE.md) tests a narrower proposition: whether reviewers can more easily see when a current green result does not verify a specific changed business criterion, without replacing their tools. That proposition still needs an external, side-by-side trial.
+
+## Mutation testing alongside AV²
+
+StrykerJS measures whether a suite reacts to changed code. The optional AV² lab interprets one deliberately mapped mutation in business terms. It is not a competing mutation engine or a comparative benchmark. [Run the example](../experiments/mutation-testing/README.md).

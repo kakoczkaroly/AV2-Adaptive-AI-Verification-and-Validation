@@ -1,0 +1,1 @@
+A foglalás legfeljebb hat főre engedélyezett, tehát pontosan hat fő még foglalhat, hét fő már nem.

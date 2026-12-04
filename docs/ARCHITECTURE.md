@@ -47,3 +47,7 @@ The [regression-continuity adapter](REGRESSION-CONTINUITY.md) correlates indepen
 ### Versioned trace for advisory PR evidence
 
 The [PR evidence chain](PR-EVIDENCE.md#versioned-evidence-chains) is a deterministic projection of the QA-owned policy and candidate-bound CI packet. It follows requirement revision → reviewed assertion → current run → tested commit and artifact digest. An unmatched link stays visible as a gap; a green raw result does not fill it. This is a lightweight KAG-inspired relationship view, separate from optional AI-assisted retrieval. It does not authenticate the evidence producer or grant merge authority.
+
+## Optional mutation evidence
+
+An isolated runner produces a local report; a reviewed requirement-to-source mapping connects one mutation to an advisory observation. It does not alter the evidence classifier, default dependencies or authority boundary. [Run the example](../experiments/mutation-testing/README.md).

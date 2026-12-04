@@ -13,3 +13,7 @@
 **Bring one counterexample.** What green result would your pipeline accept that AV² should hold? Report one anonymised case, the expected result and what actually happened.
 
 This is the first major **methodology pilot**, not a production-ready gate, a managed service, a live Jira/Xray connector or authorization to deploy. No license change is part of this release.
+
+## Main-branch addition after v1.0.0
+
+The optional StrykerJS pilot is separate from the existing release and does not change its version or adoption requirements. [Run the example](../experiments/mutation-testing/README.md).

@@ -84,3 +84,7 @@ Compare native CI and your strongest existing reviewer workflow with the advisor
 ## Regression continuity
 
 The single-PR report checks one candidate. For independent fail-before/pass-after qualification and unchanged replay on a later PR, see [Regression continuity](REGRESSION-CONTINUITY.md).
+
+## Optional mutation signal
+
+The booking example adds a TEST_GAP or DETECTED_BY_SUITE observation next to the unchanged core report. A bad or absent report cannot certify a criterion. [Run the example](../experiments/mutation-testing/README.md).

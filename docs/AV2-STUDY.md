@@ -222,3 +222,7 @@ These are comparisons of purpose and documented capabilities, not head-to-head b
 **What is not shipped:** a drop-in production GitHub or Azure gate; production-ready Jira, Xray or OpenText ALM connectors; a managed dashboard or 24/7 service; arbitrary stack/model compatibility; independent proof that the AI consistently understands business requirements; or autonomous authority to approve tests and deploy. The method is designed to work across toolchains. Proof of portability is bounded by the experiments above.
 
 **Open RFC:** Which part fails first in your pipeline: requirement authority, exact artifact identity, test-suite independence or the cost of maintaining evidence? Submit a concrete counterexample in the [AV² discussion issue](https://github.com/kakoczkaroly/AV2-Adaptive-AI-Verification-and-Validation/issues/2).
+
+## Optional mutation-testing extension
+
+In a local controlled booking example, 2/2 tests passed on the unchanged code while the six-person mutation survived. With a third, boundary-specific test the mutation was detected. Baseline AV² reports were identical with or without the add-on. No production effectiveness, automatic mapping or live CI integration is claimed. [Run the example](../experiments/mutation-testing/README.md).

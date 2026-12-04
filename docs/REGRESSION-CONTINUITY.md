@@ -55,3 +55,7 @@ Skipped, missing, substituted or rewritten checks do not prove continuity. A CI 
 | [#26: deliberately reintroduced defect](https://github.com/kakoczkaroly/AV2-Adaptive-AI-Verification-and-Validation/pull/26) | FAIL / PASS / FAIL | `HOLD / REGRESSION_CAUGHT`; the service returned a microwave for a lawnmower request | [Actions summary](https://github.com/kakoczkaroly/AV2-Adaptive-AI-Verification-and-Validation/actions/runs/46692400238) |
 
 GitHub marks both jobs green because the pilot verifies whether the observed decisions match the expected outcomes. This is not a green release verdict for #26. The pilot ran actual service code and verified Git ancestry. It used a simulated approval record, no model calls, no deployment, and no required merge check.
+
+## Optional mutation example
+
+Use mutations to supplement, not replace, known historical faults. The booking example reruns the same product code with two test suites. [Run the example](../experiments/mutation-testing/README.md).

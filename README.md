@@ -6,7 +6,7 @@
 
 **[Try the v1.0.0 Pilot](docs/PILOT-QUICKSTART.md)** · [Where AV² fits](docs/PILOT-RELATED-APPROACHES.md) · [Release notes](docs/PILOT-RELEASE.md)
 
-**Keep your CI. Make it show what it actually proved.** AV² is both a QA methodology and an open reference framework. Its independent QA strand runs beside delivery and checks not only the change, but also whether changes to QA itself leave important protections intact.
+**Keep your CI. Make it show what it actually proved.** AV² is both a QA methodology and a public reference implementation. Its independent QA strand runs beside delivery and checks not only the change, but also whether changes to QA itself leave important protections intact.
 
 | Use AV² to… | What you get |
 | --- | --- |
@@ -16,6 +16,8 @@
 | Put AI to work without handing it the keys | Use AI proposals and test authoring alongside independent review. The pilot makes advisory decisions; it cannot approve deployment. |
 
 **The graphic is a runnable synthetic example, not a production result.** Try it with Node.js 22+: `node examples/pr-evidence.mjs --markdown all-green`. Use the [pilot quickstart](docs/PILOT-QUICKSTART.md) for a first run and the [study](docs/AV2-STUDY.md#4-what-we-tested) for the private lab evidence and its limits.
+
+**New on main: [Optional mutation-testing pilot](experiments/mutation-testing/README.md)** · [Magyar kipróbálás](experiments/mutation-testing/QUICKSTART-HU.md). See a green suite miss a six-person booking boundary and a new test catch it. StrykerJS is separately installed, adds advisory information only, and is not required by AV².
 
 ## What would make you trust a green build?
 
