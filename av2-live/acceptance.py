@@ -29,11 +29,13 @@ def validate_policy(data, check_ids):
                 raise ValueError("Reviewed coverage needs a known check and pinned test input hashes")
 
 def request_rows(criteria, excerpts, files, active_checks):
-    sources = {e["path"]: e for e in excerpts}
+    sources = {}
+    for e in excerpts:
+        sources.setdefault(e["path"],[]).append(e)
     result = []
     for row in criteria:
-        source = sources.get(row["source"])
-        source_ok = bool(source and source["sha256"] == row["sourceSha256"] and row["clause"] in source["text"])
+        source_ok = any(e["sha256"] == row["sourceSha256"] and row["clause"] in e["text"]
+                        for e in sources.get(row["source"],()))
         reviewed = sorted(check for check, inputs in row["reviewedChecks"].items()
                           if check in active_checks and all(files.get(path) == digest for path, digest in inputs.items()))
         result.append({k: row[k] for k in ("id", "revision", "source", "sourceSha256", "clause")} |

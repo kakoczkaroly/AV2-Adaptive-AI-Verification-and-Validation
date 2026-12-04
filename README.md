@@ -31,6 +31,8 @@ It runs a fictional quote-counting example: current evidence for the correct ver
 
 Run `node examples/pr-evidence.mjs` to see why a green parse test does not prove a formatting rule, why an irrelevant profile test may stay skipped, and why old green evidence holds. The [PR evidence guide](docs/PR-EVIDENCE.md) explains the JSON and Markdown interface for your existing CI. This advisory extension is newer than the v1.0.0 tag.
 
+**Optional local AI context search:** the connected model can request additional approved file ranges, then the independent evaluator still checks the exact requirement and test evidence. [Setup and pilot limits](av2-live/README.md#agentic-context-retrieval-opt-in).
+
 | Where to start | What you'll find |
 | --- | --- |
 | [Framework](framework/README.md) | Local CLI, policy, report format and reproducible commands |

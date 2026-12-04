@@ -19,6 +19,7 @@ import time
 from urllib.request import HTTPRedirectHandler, ProxyHandler, build_opener, Request
 
 import acceptance
+import agentic_context
 
 VERSION = "av2.live/v1"
 PHASES = ("proposal", "development", "ci", "monitor")
@@ -138,6 +139,9 @@ def policy(a, root, state):
         ids.add(t["id"])
     if d.get("artifact"):
         under(root, d["artifact"])
+    expect(type(d.get("agenticContext", False)) is bool, "Invalid agenticContext value")
+    expect(not d.get("agenticContext") or "coverage" in d,
+           "Agentic context needs independently reviewed coverage criteria")
     if "coverage" in d:
         acceptance.validate_policy(d["coverage"], ids)
     return d
@@ -332,6 +336,81 @@ def llama_review(req, model):
         plan["proposals"]=[{"id":identity,"path":path,"equals":expected,"reason":reason,"source":source}]
     return plan
 
+def agentic_read(root, d, snap, path, start):
+    expect(not SECRET.search(path) and any(fnmatch.fnmatchcase(path,g) for g in d["share"])
+           and snap["files"].get(path), "Unapproved context read")
+    p = under(root, path)
+    expected = snap["files"][path]
+    expect(stat.S_ISREG(p.lstat().st_mode), "Not a regular context file")
+    with p.open("rb") as f:
+        raw = f.read(agentic_context.MAX_FILE+1)
+    expect(len(raw) <= agentic_context.MAX_FILE and sha(raw) == expected, "Unverifiable context file")
+    body = raw.decode("utf-8")
+    expect("\0" not in body, "Not a context text file")
+    lines = body.split("\n")
+    excerpt = "\n".join(lines[start-1:start+39])[:agentic_context.MAX_CHARS]
+    expect(bool(excerpt.strip()), "Empty context range")
+    return {"path":path,"startLine":start,"sha256":expected,"text":excerpt}
+
+def with_context(req, retrieved, d, snap):
+    if not retrieved:
+        return req
+    # Keep every selected range, and accept a clause in any exact, hash-verified range.
+    excerpts = retrieved + req["excerpts"]
+    return req | {"excerpts":excerpts,
+                  "coverage":acceptance.request_rows(d["coverage"],excerpts,snap["files"],req["approvedChecks"])}
+
+def infer_with_context(root, d, snap, req, mode, model, infer):
+    if not d.get("agenticContext"):
+        return review(req,infer(req,model)), None
+    known = {row["source"] for row in req["coverage"]} | {
+        p for k in ("requirements","tests","pipelines") for p in req["inventory"][k]}
+    paths = agentic_context.catalog(snap["files"],set(req["changed"]),known,
+                lambda p: not SECRET.search(p) and any(fnmatch.fnmatchcase(p,g) for g in d["share"]))
+    def choose(envelope):
+        return json.loads(model_json(model,mode,[{"role":"system","content":agentic_context.SYSTEM},
+                    {"role":"user","content":canon(envelope).decode()}],max_tokens=700))
+    retrieved, trace = agentic_context.collect(req,paths,
+        lambda p,n:agentic_read(root,d,snap,p,n),choose)
+    if trace["status"] != "ready":
+        return None, trace
+    effective = with_context(req,retrieved,d,snap)
+    try:
+        return review(effective,infer(effective,model)), trace
+    except (ValueError, KeyError, TypeError, OSError, IndexError):
+        return None, trace | {"status":"review_unavailable"}
+
+def replay_context(root,d,snap,req,trace):
+    expect(type(trace) is dict and set(trace)=={"status","steps"} and trace["status"]=="ready"
+           and type(trace["steps"]) is list and len(trace["steps"]) <= (agentic_context.MAX_ROUNDS-1)*agentic_context.MAX_READS,
+           "Missing verified context trace")
+    entries=[]
+    seen={(e["path"],e["startLine"]) for e in req["excerpts"]}
+    for step in trace["steps"]:
+        expect(type(step) is dict and set(step)=={"path","startLine","sha256"}
+               and type(step["path"]) is str and type(step["startLine"]) is int
+               and 1 <= step["startLine"] <= agentic_context.MAX_FILE, "Invalid context trace")
+        pair=(step["path"],step["startLine"])
+        expect(pair not in seen, "Repeated context in trace")
+        seen.add(pair)
+        e=agentic_read(root,d,snap,*pair)
+        expect(e["sha256"]==step["sha256"], "Stale context trace")
+        entries.append(e)
+    return with_context(req,entries,d,snap)
+
+def model_json(model,mode,messages,*,max_tokens=3200):
+    if mode == "ollama":
+        expect(bounded_text(model,180) and not model.lower().endswith((":cloud","-cloud")), "Local model required")
+        raw=local_model_post("http://127.0.0.1:11434/api/chat",{
+            "model":model,"format":"json","stream":False,"options":{"temperature":0,"num_predict":max_tokens},"messages":messages})
+        expect(not raw.get("remote_host") and not raw.get("remote_model"),"Remote model response refused")
+        return raw["message"]["content"]
+    expect(mode=="llama.cpp" and bounded_text(model,180), "Local model required")
+    raw=local_model_post("http://127.0.0.1:8080/v1/chat/completions",{
+            "model":model,"temperature":0,"max_tokens":max_tokens,"stream":False,
+            "response_format":{"type":"json_object"},"messages":messages})
+    return raw["choices"][0]["message"]["content"]
+
 def coverage_model_review(req, model, mode, base):
     plan = base(req, model)
     if "coverage" not in req:
@@ -347,16 +426,7 @@ def coverage_model_review(req, model, mode, base):
                     "with requestId copied from the input and coverage as an array. " + acceptance.GUIDANCE},
                    {"role":"user","content":canon({"request":scope,"feedback":feedback}).decode()}]
         try:
-            if mode == "ollama":
-                raw = local_model_post("http://127.0.0.1:11434/api/chat",{
-                    "model":model,"format":"json","stream":False,"options":{"temperature":0},"messages":payload})
-                expect(not raw.get("remote_host") and not raw.get("remote_model"),"Remote model response refused")
-                body = raw["message"]["content"]
-            else:
-                raw = local_model_post("http://127.0.0.1:8080/v1/chat/completions",{
-                    "model":model,"temperature":0,"max_tokens":3200,"stream":False,
-                    "response_format":{"type":"json_object"},"messages":payload})
-                body = raw["choices"][0]["message"]["content"]
+            body = model_json(model,mode,payload)
             result = json.loads(body)
             expect(type(result) is dict and set(result)=={"requestId","coverage"}
                    and result["requestId"]==req["requestId"], "Stale or invalid AI coverage response")
@@ -451,18 +521,21 @@ def active_suite(a, state):
         return out
     return load(state/"suite.json") if (state/"suite.json").exists() else []
 
-def execute(a, root, state, d, s, req, plan=None, origin=None):
+def execute(a, root, state, d, s, req, plan=None, origin=None, context=None):
     with writer(state):
         expect(snapshot(root) == s and policy(a,root,state) == d and make_request(a,root,state,d,s) == req,
                "Checkout, policy or QA evidence changed while awaiting analysis; rediscover")
-        return _execute(a,root,state,d,s,req,plan,origin)
+        if d.get("agenticContext") and plan and context and context["status"]=="ready":
+            req = replay_context(root,d,s,req,context)
+            review(req,plan)
+        return _execute(a,root,state,d,s,req,plan,origin,context)
 
 def ci_metadata():
     keys = ("GITHUB_RUN_ID", "GITHUB_RUN_ATTEMPT", "GITHUB_SHA", "AV2_PR_HEAD_SHA",
             "BUILD_BUILDID", "SYSTEM_JOBATTEMPT", "BUILD_SOURCEVERSION", "SYSTEM_PULLREQUEST_SOURCECOMMITID")
     return {k:os.environ[k][:128] for k in keys if k in os.environ}
 
-def _execute(a, root, state, d, s, req, plan=None, origin=None):
+def _execute(a, root, state, d, s, req, plan=None, origin=None, context=None):
     if (state/"hold.json").exists():
         raise ValueError("QA is paused. Inspect hold.json and explicitly resume before another run.")
     rows = []; trial = []; proposals = plan["proposals"] if plan else []
@@ -473,6 +546,8 @@ def _execute(a, root, state, d, s, req, plan=None, origin=None):
         reason = "WRONG_COMMIT"
     elif s["unsupported"] or (a.phase == "ci" and s["dirty"]):
         reason = "UNVERIFIABLE_CHECKOUT"
+    elif d.get("agenticContext") and (not context or context["status"] != "ready" or plan is None):
+        reason = "AGENTIC_CONTEXT_INCOMPLETE"
     elif (a.phase in ("proposal", "development") or a.cmd == "ai" or a.cmd == "watch") and plan is None:
         reason = "AI_REVIEW_MISSING"
     elif plan and (plan["questions"] or req["accessQuestions"]):
@@ -549,6 +624,9 @@ def _execute(a, root, state, d, s, req, plan=None, origin=None):
         "verdict":"HOLD" if reason else "PASS","reason":reason or "CHECKS_PASSED",
         "deploymentAuthorized":False
     }
+    if d.get("agenticContext"):
+        receipt["contextRetrieval"] = context or {"status":"local_model_required","steps":[]}
+        receipt["contextEvidenceSha256"] = sha(canon(receipt["contextRetrieval"]))
     if coverage_report is not None:
         receipt["acceptanceCoverage"] = coverage_report
     if reason:
@@ -589,7 +667,7 @@ def watch(a, root, state):
     mode,model,infer = provider(a)
     def heartbeat(health, **info):
         write(status,{"health":health,"mode":mode,"pid":os.getpid(),"updated":now(),
-                      "validUntil":time.time()+max(3*a.seconds, 70 if health=="DEGRADED" else 0, 150 if health=="ANALYSING" else 0), **info})
+                      "validUntil":time.time()+max(3*a.seconds, 70 if health=="DEGRADED" else 0, info.pop("analysisWindow",150) if health=="ANALYSING" else 0), **info})
     delay = a.seconds
     try:
         while True:
@@ -618,10 +696,11 @@ def watch(a, root, state):
                             heartbeat("WAITING_FOR_HOST",commit=s["commit"],requestId=req["requestId"])
                             print("AI review requested:",req["requestId"],flush=True)
                         else:
-                            heartbeat("ANALYSING",commit=s["commit"],requestId=req["requestId"])
-                            plan=review(req,infer(req,model))
+                            heartbeat("ANALYSING",commit=s["commit"],requestId=req["requestId"],
+                                      analysisWindow=750 if d.get("agenticContext") else 150)
+                            plan, context=infer_with_context(root,d,s,req,mode,model,infer)
                             a.worker_key=key
-                            execute(a,root,state,d,s,req,plan,mode+":"+model)
+                            execute(a,root,state,d,s,req,plan,(mode+":"+model) if plan else None,context)
                             heartbeat("WAITING_FOR_HUMAN" if (state/"hold.json").exists() else "READY",
                                       commit=s["commit"],requestId=req["requestId"])
                         prior=key
@@ -655,6 +734,8 @@ def viewer(state, port):
                     trace.update({k:review_data[k] for k in ("summary","sources","questions","proposals") if k in review_data})
                     if "acceptanceCoverage" in r:
                         trace["acceptanceCoverage"]=r["acceptanceCoverage"]
+                    if "contextRetrieval" in r:
+                        trace["contextRetrieval"]=r["contextRetrieval"]
                     trace["accessQuestions"]=r["accessQuestions"]
                     trace["CI run identity"]=r.get("ci",{})
                     rows += (f'<article><b>Round {r["round"]} · {esc(r["phase"])}</b>'
@@ -731,7 +812,12 @@ def operate(a,root,state):
         if valid and "coverage" in d:
             try:
                 current = make_request(a,root,state,d,s)
-                reviewed = review(current | {"requestId":r["requestId"]}, r["review"])
+                current = current | {"requestId":r["requestId"]}
+                if d.get("agenticContext"):
+                    trace=r["contextRetrieval"]
+                    expect(r["contextEvidenceSha256"]==sha(canon(trace)), "Context trace identity mismatch")
+                    current=replay_context(root,d,s,current,trace)
+                reviewed = review(current,r["review"])
                 checked = acceptance.assess(current["coverage"], reviewed.get("coverage", []), r["tests"])
                 valid = bool(r["modelOrigin"]) and r["acceptanceCoverage"] == checked and all(
                     row["status"] == "COVERED" for row in checked)
@@ -752,11 +838,11 @@ def operate(a,root,state):
     if a.cmd == "ai":
         mode,model,infer=provider(a)
         try:
-            plan=review(req,infer(req,model))
+            plan,context=infer_with_context(root,d,s,req,mode,model,infer)
         except (ValueError,OSError,KeyError) as ex:
             print(f"AI unavailable or invalid: {type(ex).__name__}",file=sys.stderr)
-            plan=None
-        return execute(a,root,state,d,s,req,plan,(mode+":"+model) if plan else None)
+            plan,context=None,None
+        return execute(a,root,state,d,s,req,plan,(mode+":"+model) if plan else None,context)
     expect(a.phase in ("ci","monitor"),"Use the AI on the proposal and development phases; bare check is CI/monitor only")
     return execute(a,root,state,d,s,req)
 

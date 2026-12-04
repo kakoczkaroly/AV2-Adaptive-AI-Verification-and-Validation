@@ -81,6 +81,38 @@ The receipt and local viewer show the selected check, its observed result, separ
 
 Reproduce the positive and negative paths locally with `python3 -m unittest discover -s tests -v` from `av2-live`. The coverage cases run real fixture tests against a built local artifact and use injected plans for consistent verification. They do not measure a model's test-selection accuracy.
 
+### Agentic context retrieval (opt-in)
+
+Add `"agenticContext": true` alongside the independently reviewed `coverage`
+policy. Use the existing local `ai --ollama MODEL` or `ai --llama MODEL` entry
+point in the phase you want to review; the local model watcher uses the same
+retrieval. The bare `check` and the current external `discover/submit` bridge
+do not run this loop and cannot pass this policy.
+
+1. AV² supplies its normal excerpts and a bounded catalog of enabled checkout
+   paths. The selected model can ask for more exact file ranges after seeing
+   a result, stop with sufficient context for review, or report missing context.
+2. The runtime verifies each requested path and the file SHA-256 against the
+   snapshot. A maximum of three planning calls can each request up to two
+   ranges, at most 40 lines and 2,400 characters per range. Keep `share` narrow.
+   There is no model-driven network access, shell access, policy edit, or
+   escalation. Repository text is evidence, not instructions.
+3. The normal model review and independent acceptance evaluator still decide
+   whether a pinned, reviewed test actually establishes the changed condition
+   on this candidate. An AI-ready signal is not a PASS. Missing, invalid or
+   exhausted context produces HOLD. The receipt includes status and exact
+   path, start line and SHA-256 for each additional read without embedding its
+   contents in the trace. The verifier re-reads those ranges on the candidate
+   and checks their identity; it cannot authenticate a receipt on its own.
+
+The checked-out repository is the only retrieval source in this version. Use
+a read-only connector that supplies reviewed material to the checkout if an
+authority lives elsewhere. No Jira, Azure Boards or web connector is enabled
+here. Two local HTTP protocol doubles exercise the adapter, the real build and
+test, and refusal paths. A run with a live model still needs separate validation;
+these tests do not establish that a real model consistently retrieves or
+interprets the right source.
+
 ### Work in parallel with development
 
 - **Proposal:** use `--phase proposal discover`, then `--phase proposal submit …` to review business expectations before implementation; the configured proposal checks should not need a built artifact.
