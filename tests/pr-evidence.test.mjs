@@ -6,7 +6,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { assessPrEvidence, policyDigest, prEvidenceMarkdown } from '../framework/pr-evidence.mjs';
-import { fixturePacket, fixturePolicy } from '../examples/pr-evidence.mjs';
+import { fixturePacket, fixturePolicy, allGreenPolicy } from '../examples/pr-evidence.mjs';
 
 const ready = (edit = () => {}, policy = fixturePolicy) => {
   const packet = fixturePacket('ready');
@@ -40,6 +40,8 @@ test('a relevant skipped or absent test holds; absence is distinct from explicit
 test('observed regression and unrelated run failures remain visible', () => {
   const report = assessPrEvidence(fixturePacket('regression'), fixturePolicy);
   assert.equal(row(report).reason, 'TEST_FAIL');
+  assert.equal(report.tests.find(x => x.test === 'parse-json').status, 'PASS');
+  assert.equal(report.tests.find(x => x.test === 'default-bytes').status, 'FAIL');
   assert.equal(row(ready(p => p.run.results[1].status = 'ERROR')).reason, 'TEST_ERROR');
   const unrelated = ready(p => p.run.results[2].status = 'FAIL');
   assert.equal(unrelated.decision, 'HOLD');
@@ -137,7 +139,64 @@ test('public CLI produces JSON and Markdown, remains advisory by default, and ha
     assert.match(run('--markdown').stdout, /advisory/);
     assert.equal(run('--fail-on-hold').status, 2);
     assert.equal(run('--unknown').status, 1);
+    writeFileSync(policy, JSON.stringify(allGreenPolicy));
+    writeFileSync(packet, JSON.stringify(fixturePacket('all-green')));
+    const allGreen = run('--markdown');
+    assert.equal(allGreen.status, 0);
+    assert.match(allGreen.stdout, /\*\*4\/5\*\* known applicable verified/);
+    assert.match(allGreen.stdout, /8 passed/);
     writeFileSync(packet, 'not json');
     assert.equal(run().status, 1);
   } finally { rmSync(root, { force: true, recursive: true }); }
+});
+
+test('eight passing observations do not make five applicable business criteria verified', () => {
+  const report = assessPrEvidence(fixturePacket('all-green'), allGreenPolicy);
+  assert.deepEqual(report.observationCounts, {PASS: 8, FAIL: 0, SKIPPED: 0, ERROR: 0});
+  assert.deepEqual(report.coverage, {verified: 4, applicable: 5, outOfScope: 1, unknown: 0});
+  assert.equal(report.decision, 'HOLD');
+  assert.equal(report.rows[0].reason, 'UNREVIEWED_SELECTION');
+  assert.equal(report.rows[0].execution, 'PASS');
+  assert.equal(report.rows[0].reviewedTestSha256, null);
+  assert.ok(report.rows[0].observedTestSha256);
+  assert.match(report.rows[0].nextAction, /passing alternative/);
+  assert.equal(report.rows[1].impact, 'OUT_OF_SCOPE');
+  const md = prEvidenceMarkdown(report);
+  assert.match(md, /\*\*4\/5\*\* known applicable verified/);
+  assert.match(md, /8 passed/);
+  assert.match(md, /Next action/);
+});
+
+test('missing reviewed assertion is distinguishable from no selection and no run', () => {
+  const policy = structuredClone(fixturePolicy);
+  policy.criteria[0].reviewed = [];
+  const report = ready(p => {
+    p.plan.policySha256 = p.run.policySha256 = policyDigest(policy);
+  }, policy);
+  assert.equal(row(report).reason, 'NO_REVIEWED_TEST');
+  assert.match(row(report).nextAction, /independently review/);
+  const absent = ready(p => p.run.results.splice(1, 1));
+  assert.equal(row(absent).reason, 'TEST_NOT_RUN');
+  assert.match(row(absent).nextAction, /Run the reviewed assertion/);
+  const verified = row(ready());
+  assert.equal(verified.reviewedTestSha256, verified.observedTestSha256);
+  assert.equal(verified.nextAction, null);
+});
+
+test('unknown scope is tracked separately but still prevents an evidence complete result', () => {
+  const report = ready(p => p.changes.paths.push('new/outside-map.mjs'));
+  assert.equal(report.decision, 'HOLD');
+  assert.deepEqual(report.coverage, {verified: 1, applicable: 1, outOfScope: 0, unknown: 1});
+  assert.equal(report.rows[1].impact, 'UNKNOWN');
+  assert.match(report.rows[1].nextAction, /scope map/);
+});
+
+test('wrong artifact and old policy have separate remedies and suppress current execution counts', () => {
+  const wrongCandidate = ready(p => p.run.candidate = {...p.candidate, artifact: 'f'.repeat(64)});
+  assert.equal(row(wrongCandidate).bindingIssue, 'WRONG_CANDIDATE');
+  assert.equal(wrongCandidate.observationCounts, null);
+  assert.match(row(wrongCandidate).nextAction, /exact PR head/);
+  const wrongPolicy = ready(p => p.run.policySha256 = 'f'.repeat(64));
+  assert.equal(row(wrongPolicy).bindingIssue, 'WRONG_POLICY');
+  assert.match(row(wrongPolicy).nextAction, /current reviewed policy/);
 });
