@@ -132,7 +132,8 @@ export function assessPrEvidence(packet, policy) {
         test: chosen.test,
         review: reviewed ? 'REVIEWED_FOR_REQUIREMENT' : 'NOT_REVIEWED_FOR_REQUIREMENT',
         description: reviewed?.assertion ?? null,
-        reviewedSha256: reviewed?.testSha256 ?? null
+        reviewedSha256: reviewed?.testSha256 ?? null,
+        ...(reviewed?.location ? { reviewedLocation: reviewed.location } : {})
       } : null,
       run: result ? {
         id: run.id, source: run.source, suite: run.suite,
@@ -219,7 +220,7 @@ export function prEvidenceMarkdown(report) {
       r.impact + ': ' + (r.matchedPaths.length ? r.matchedPaths.join(', ') : 'No matched paths') + '; ' + r.scopeReason,
       [r.selectedTest, r.assertion, r.selectionReason].filter(Boolean).join(' · ') || null,
       r.execution,
-      r.status + ': ' + r.reason + (r.bindingIssue ? ' (' + r.bindingIssue + ')' : '') + (r.reviewedPasses.some(x => x.test !== r.selectedTest)
+      r.status + ': ' + r.reason + (r.traceIssue ? ' (' + r.traceIssue + ')' : '') + (r.bindingIssue ? ' (' + r.bindingIssue + ')' : '') + (r.reviewedPasses.some(x => x.test !== r.selectedTest)
         ? '; current reviewed alternative: ' + r.reviewedPasses.filter(x => x.test !== r.selectedTest)
             .map(x => x.test + ' (' + x.assertion + ')').join(', ') : ''),
       r.nextAction

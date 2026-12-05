@@ -230,3 +230,7 @@ In a local controlled booking example, 2/2 tests passed on the unchanged code wh
 ## Additional hosted integration observations
 
 Two private same-repository GitHub PR runs exercised the live Actions path: current evidence verified one scoped business condition; a genuine previous passing receipt from another candidate was held even though the built bytes were identical. A private, manually initiated Azure pipeline bound the byte digest, native job attempt, Boards revision and actual test result for one scoped rule. The public templates and generic adapters are fixture-tested, and Jira/Xray has no live tenant result. These are bounded validation results, not estimates of accuracy or broad production readiness. [Validation matrix and reproduction entry points](INTEGRATION-VALIDATION.md).
+
+## v1.1.0 follow-up: tested assertion versus current contract
+
+Public GitHub feedback identified a missing link between an assertion and the applicable revision. The [functional decoder replay](REQUIREMENT-TRACE.md) produces a green final-output-only run on the wrong assertion, a HOLD for an old reviewed requirement revision, a failed timing assertion on the old implementation, and complete current evidence on the fixed implementation. This is a local, independently authored reference fixture, not third-party AV² adoption or a production validation.

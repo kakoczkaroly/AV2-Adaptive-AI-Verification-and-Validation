@@ -88,3 +88,7 @@ The single-PR report checks one candidate. For independent fail-before/pass-afte
 ## Optional mutation signal
 
 The booking example adds a TEST_GAP or DETECTED_BY_SUITE observation next to the unchanged core report. A bad or absent report cannot certify a criterion. [Run the example](../experiments/mutation-testing/README.md).
+
+## Optional: compile current requirement revisions from Git
+
+[Versioned requirement evidence (v1.1.0)](REQUIREMENT-TRACE.md) adds a canonical contract, stable assertion marker and independently approved content digests. The legacy policy format remains supported.

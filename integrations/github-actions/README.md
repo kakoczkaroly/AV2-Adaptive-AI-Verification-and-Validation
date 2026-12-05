@@ -9,3 +9,7 @@ Keep policy and reviewed mapping outside the PR author's authority. Use a protec
 The template writes JSON and a job summary for advisory review, including when a result is `HOLD`. Verify input presence and authorization separately before considering any enforcement. Try the integration tests with `node --test integrations/github-actions/advisory.test.mjs`.
 
 The published tests use fixtures. A separate private hosted pilot exercised actual current and replayed-green evidence; see the [sanitized results](../../docs/INTEGRATION-VALIDATION.md).
+
+## Optional: requirement trace (v1.1.0)
+
+Pass `--requirement-trace` to the advisory CLI to read the contract and mapped test blobs from the verified merge checkout. Use the [registry instructions](../../docs/REQUIREMENT-TRACE.md), a protected review registry and a trusted receipt collector. Do not enable this flag against the old policy JSON or take a registry from the PR. No workflow default or authorization changes.
