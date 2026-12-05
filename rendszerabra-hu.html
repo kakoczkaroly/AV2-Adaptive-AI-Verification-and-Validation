@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="hu">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#081120">
+<title>Az AV² architektúrája · álló ábra</title>
+<style>
+*{box-sizing:border-box}html{color-scheme:dark}body{margin:0;background:radial-gradient(ellipse at 68% 0,#173253,transparent 58rem),#081120;color:#f3f7ff;font:15px/1.53 system-ui,-apple-system,Segoe UI,sans-serif}main{width:min(1120px,100%);margin:auto;padding:20px clamp(14px,4vw,36px) 36px}h1,h2,h3,p{margin:0}a{color:#a7d0ff;text-underline-offset:3px}a:focus-visible{outline:2px solid white;outline-offset:3px}.return{display:inline-flex;align-items:center;min-height:44px;font-weight:700}
+.av2-arch{margin-top:clamp(28px,5vw,56px);scroll-margin-top:16px;--arch-border:#385273;--arch-ink:#f3f7ff;--arch-muted:#b8cce4;--arch-blue:#a9cbff;--arch-mint:#7be9ce;--arch-gold:#ffcd83}
+.av2-arch-header{display:flex;align-items:flex-start;justify-content:space-between;gap:14px;margin-bottom:16px}
+.av2-arch-eyebrow,.av2-arch-label{font-size:.72rem;font-weight:800;letter-spacing:.085em;text-transform:uppercase;line-height:1.35;color:var(--arch-blue)}
+.av2-arch-header h1{color:var(--arch-ink);font-size:clamp(1.7rem,3.8vw,2.4rem);line-height:1.13;letter-spacing:-.036em;margin:4px 0 8px}
+.av2-arch-header p:not(.av2-arch-eyebrow){color:var(--arch-muted);max-width:70ch}
+.av2-arch-badge{border:1px solid var(--arch-border);border-radius:1rem;padding:5px 10px;color:var(--arch-muted);font-size:.75rem;white-space:nowrap}
+.av2-arch-figure{margin:0;padding:clamp(12px,3vw,26px);border:1px solid var(--arch-border);border-radius:19px;background:radial-gradient(ellipse at 50% 33%,#1a3047 0%,transparent 65%),#0c182b}
+.av2-arch-feeds{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.av2-arch-card,.av2-arch-evaluator{min-width:0;padding:14px 15px;border:1px solid #456181;border-radius:12px;background:#111f34}
+.av2-arch-card h3,.av2-arch-evaluator h3{margin:4px 0 5px;color:var(--arch-ink);font-size:clamp(1rem,2.2vw,1.18rem);line-height:1.25}
+.av2-arch-card p:not(.av2-arch-label),.av2-arch-evaluator p:not(.av2-arch-label),.av2-arch-loop p{color:var(--arch-muted);line-height:1.5;font-size:.88rem}
+.av2-arch-qa .av2-arch-label,.av2-arch-evaluator .av2-arch-label{color:var(--arch-mint)}
+.av2-arch-qa,.av2-arch-evaluator{border-color:#498173}
+.av2-arch-merge{height:45px;position:relative;color:var(--arch-mint)}
+.av2-arch-merge i,.av2-arch-merge b{display:block;position:absolute;background:currentColor;opacity:.67}
+.av2-arch-merge i{width:1px;top:0;height:19px}
+.av2-arch-merge i:nth-child(1){left:calc((100% - 28px)/6)}
+.av2-arch-merge i:nth-child(2){left:50%}
+.av2-arch-merge i:nth-child(3){right:calc((100% - 28px)/6)}
+.av2-arch-merge b{left:calc((100% - 28px)/6);right:calc((100% - 28px)/6);top:18px;height:1px}
+.av2-arch-merge span{position:absolute;left:50%;top:15px;transform:translateX(-50%);font-size:1.28rem}
+.av2-arch-evaluator{max-width:810px;margin:auto;background:linear-gradient(120deg,#193c3f,#122b36);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);align-items:center;gap:13px 20px}
+.av2-arch-evaluator h3{font-size:clamp(1.23rem,2.6vw,1.53rem);margin-bottom:0}
+.av2-arch-down,.av2-arch-next{display:grid;place-items:center;color:var(--arch-mint);font-size:1.28rem;line-height:1}
+.av2-arch-down{height:31px}
+.av2-arch-next::before{content:"→"}
+.av2-arch-outputs{max-width:810px;margin:auto;display:grid;grid-template-columns:minmax(0,1fr) 36px minmax(0,1fr)}
+.av2-arch-human{border-color:#806b51}
+.av2-arch-human .av2-arch-label{color:var(--arch-gold)}
+.av2-arch-loop{max-width:810px;margin:14px auto 0;padding:12px 14px;display:grid;grid-template-columns:1.55rem minmax(0,1fr);gap:10px;border:1px dashed #9f805c;border-radius:12px;background:#1f2332}
+.av2-arch-loop strong,.av2-arch-loop-icon{color:var(--arch-gold)}
+.av2-arch-loop strong{display:block;margin-bottom:2px;font-size:.9rem}
+.av2-arch-loop-icon{font-size:1.35rem;line-height:1}
+@media(max-width:670px){
+ .av2-arch-header{display:block}.av2-arch-badge{display:none}
+ .av2-arch-feeds{grid-template-columns:minmax(0,1fr);gap:8px}
+ .av2-arch-merge{height:34px}.av2-arch-merge i,.av2-arch-merge b{display:none}.av2-arch-merge span{top:0}
+ .av2-arch-evaluator,.av2-arch-outputs{grid-template-columns:minmax(0,1fr)}
+ .av2-arch-evaluator{gap:7px}.av2-arch-next{height:28px}.av2-arch-next::before{content:"↓"}
+}
+
+
+.av2-arch{margin-top:14px}
+</style>
+<body><main>
+<section id="architektura" class="av2-arch" aria-labelledby="av2-arch-title">
+  <header class="av2-arch-header">
+    <div>
+      <p class="av2-arch-eyebrow">Rendszerkép</p>
+      <h1 id="av2-arch-title">Az AV² architektúrája</h1>
+      <p>A meglévő automatizált folyamat (CI) futtatja a teszteket. Az AV² azt ellenőrzi, hogy a futás eredménye az aktuális követelményhez és a ténylegesen tesztelt verzióhoz tartozik-e.</p>
+    </div>
+    <span class="av2-arch-badge">Statikus ábra</span>
+  </header>
+  <figure class="av2-arch-figure" aria-labelledby="av2-arch-title">
+    <div class="av2-arch-feeds" aria-label="Az AV² értékelő három bemenete">
+      <article class="av2-arch-card">
+        <p class="av2-arch-label">Mit kell igazolni?</p>
+        <h3>Követelmény és módosítás</h3>
+        <p>A pull request (PR) megmutatja, mi változott. A kijelölt forrás rögzíti a követelmény azonosítóját és aktuális szövegét.</p>
+      </article>
+      <article class="av2-arch-card">
+        <p class="av2-arch-label">Mi futott le?</p>
+        <h3>CI és teszteredmény</h3>
+        <p>A CI rögzíti a futás azonosítóját, a teszteredményt és azt, hogy ténylegesen melyik commitot tesztelte. Ez eltérhet a PR utolsó commitjától.</p>
+      </article>
+      <article class="av2-arch-card av2-arch-qa">
+        <p class="av2-arch-label">Mit bizonyít a teszt?</p>
+        <h3>Független QA-felülvizsgálat</h3>
+        <p>A QA jóváhagyja, hogy a tesztben szereplő konkrét ellenőrzés alkalmas-e a feltétel igazolására. Az AI javasolhat tesztet, de nem hagyja jóvá.</p>
+      </article>
+    </div>
+    <div class="av2-arch-merge" aria-hidden="true"><i></i><i></i><i></i><b></b><span>↓</span></div>
+
+    <article class="av2-arch-evaluator">
+      <div>
+        <p class="av2-arch-label">A bizonyítékok ellenőrzése</p>
+        <h3>AV² értékelő</h3>
+      </div>
+      <p>Összeveti a követelmény verzióját, a jóváhagyott ellenőrzést és a futás adatait. Egy zöld eredmény nem használható bizonyítékként, ha másik verzióhoz vagy másik feltételhez tartozik.</p>
+    </article>
+
+    <span class="av2-arch-down" aria-hidden="true">↓</span>
+    <div class="av2-arch-outputs" aria-label="Az értékeléstől a kiadási döntésig">
+      <article class="av2-arch-card">
+        <p class="av2-arch-label">Kimenet</p>
+        <h3>Riport feltételenként</h3>
+        <p>Látszik, melyik feltételt igazolja a futás, mi nem érintett, és hol kell megállni vagy további bizonyítékot kérni (HOLD).</p>
+      </article>
+      <span class="av2-arch-next" aria-hidden="true"></span>
+      <article class="av2-arch-card av2-arch-human">
+        <p class="av2-arch-label">Felelősség</p>
+        <h3>A kiadásról ember dönt</h3>
+        <p>A QA a tesztet bírálja el. A kiadás felelőse a bizonyítékok alapján hoz döntést. A pilot riportot készít, nem indít élesítést.</p>
+      </article>
+    </div>
+    <figcaption class="av2-arch-loop">
+      <span class="av2-arch-loop-icon" aria-hidden="true">↶</span>
+      <div><strong>Visszacsatolás a következő PR-ra</strong>
+      <p>A jóváhagyott új teszt bekerülhet a regressziós készletbe, hogy egy későbbi módosítás ne hozza vissza észrevétlenül ugyanazt a hibát.</p></div>
+    </figcaption>
+  </figure>
+</section>
+<p><a class="return" href="./architecture-hu.html#szimulacio">← A kettős spirál animációja</a></p>
+</main></body></html>
