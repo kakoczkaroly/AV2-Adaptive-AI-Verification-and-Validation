@@ -21,3 +21,7 @@ The optional StrykerJS pilot is separate from the existing release and does not 
 ## Integration previews after v1.0.0
 
 The [public integration previews and validation notes](INTEGRATION-VALIDATION.md) describe subsequent work on main. The older v1.0.0 tag was not republished.
+
+## v1.1.0 follow-up
+
+[Release scope and runnable verification](REQUIREMENT-TRACE.md): optional versioned requirement evidence and a functional decoder regression replay. The v1.0.0 pilot tag and results are unchanged.

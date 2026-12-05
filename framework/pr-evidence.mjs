@@ -219,7 +219,7 @@ export function prEvidenceMarkdown(report) {
       r.impact + ': ' + (r.matchedPaths.length ? r.matchedPaths.join(', ') : 'No matched paths') + '; ' + r.scopeReason,
       [r.selectedTest, r.assertion, r.selectionReason].filter(Boolean).join(' · ') || null,
       r.execution,
-      r.status + ': ' + r.reason + (r.bindingIssue ? ' (' + r.bindingIssue + ')' : '') + (r.reviewedPasses.some(x => x.test !== r.selectedTest)
+      r.status + ': ' + r.reason + (r.traceIssue ? ' (' + r.traceIssue + ')' : '') + (r.bindingIssue ? ' (' + r.bindingIssue + ')' : '') + (r.reviewedPasses.some(x => x.test !== r.selectedTest)
         ? '; current reviewed alternative: ' + r.reviewedPasses.filter(x => x.test !== r.selectedTest)
             .map(x => x.test + ' (' + x.assertion + ')').join(', ') : ''),
       r.nextAction

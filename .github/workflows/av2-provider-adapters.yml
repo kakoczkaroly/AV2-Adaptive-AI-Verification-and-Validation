@@ -4,6 +4,10 @@ on:
     paths:
       - 'integrations/**'
       - 'framework/pr-evidence.mjs'
+      - 'framework/requirement-trace.mjs'
+      - 'framework/pr-evidence-cli.mjs'
+      - 'examples/requirement-trace/**'
+      - 'tests/requirement-trace.test.mjs'
       - '.github/workflows/av2-provider-adapters.yml'
   workflow_dispatch:
 permissions:
@@ -21,4 +25,4 @@ jobs:
           node-version: '22'
       - name: Exercise all adapter contracts offline
         run: |
-          AV2_CORE_DIR="$GITHUB_WORKSPACE" node --test integrations/github-actions/advisory.test.mjs integrations/provider-adapters/adapters.test.mjs tests/azure-native-evidence.test.mjs tests/pr-evidence.test.mjs
+          AV2_CORE_DIR="$GITHUB_WORKSPACE" node --test integrations/github-actions/advisory.test.mjs integrations/provider-adapters/adapters.test.mjs tests/azure-native-evidence.test.mjs tests/pr-evidence.test.mjs tests/requirement-trace.test.mjs

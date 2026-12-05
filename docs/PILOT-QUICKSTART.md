@@ -40,3 +40,7 @@ The main-branch mutation pilot runs with or without StrykerJS; it is not include
 ## Optional provider integration on main
 
 The [integration previews](INTEGRATION-VALIDATION.md) and their public fixture tests are available on main, not in older release archives. Start with one rule. Running the standard AV² example still needs no provider account or integration.
+
+## Optional v1.1.0 example
+
+Run `node examples/requirement-trace/replay.mjs` to see an actual test run distinguish stale, weak, failing and current evidence. See [the traceability guide](REQUIREMENT-TRACE.md). The original pilot remains available at v1.0.0.

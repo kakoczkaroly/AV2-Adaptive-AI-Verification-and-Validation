@@ -36,3 +36,7 @@ Run `node examples/cdevents-assurance.mjs` for a test-run event with matching, s
 ## Regression continuity
 
 Use `assessRegressionContinuity(policy, input)` to check a reviewed assertion across distinct candidate runs. See the [regression continuity guide](../docs/REGRESSION-CONTINUITY.md). It is advisory and does not authenticate provenance.
+
+## Versioned requirements (v1.1.0)
+
+For the optional Git-backed registry and PR evidence CLI mode, see [versioned requirement evidence](../docs/REQUIREMENT-TRACE.md).
