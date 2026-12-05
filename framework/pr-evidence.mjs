@@ -132,7 +132,8 @@ export function assessPrEvidence(packet, policy) {
         test: chosen.test,
         review: reviewed ? 'REVIEWED_FOR_REQUIREMENT' : 'NOT_REVIEWED_FOR_REQUIREMENT',
         description: reviewed?.assertion ?? null,
-        reviewedSha256: reviewed?.testSha256 ?? null
+        reviewedSha256: reviewed?.testSha256 ?? null,
+        ...(reviewed?.location ? { reviewedLocation: reviewed.location } : {})
       } : null,
       run: result ? {
         id: run.id, source: run.source, suite: run.suite,

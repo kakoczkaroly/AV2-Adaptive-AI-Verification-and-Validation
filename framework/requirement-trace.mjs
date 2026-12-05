@@ -80,7 +80,8 @@ export function compileRequirementTrace(registration, tested, read) {
       scope: [...new Set([...c.scope, c.contract, ...c.reviews.map(r => r.file)])],
       scopeReason: 'Reviewed change scope, including the canonical contract and mapped test files.',
       reviewed: c.reviews.filter((_, i) => statuses[i].status === 'REVIEW_CURRENT')
-        .map(({test, assertion, testSha256}) => ({test, assertion, testSha256}))
+        .map(({test, assertion, testSha256, file, markerLine}) =>
+          ({test, assertion, testSha256, location: {file, markerLine}}))
     };
   });
   return { policy: { version: 1, source: registration.source, suite: registration.suite, criteria }, diagnostics };

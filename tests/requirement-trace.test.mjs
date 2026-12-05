@@ -37,6 +37,8 @@ test('versioned trace: functional replay, provenance, fail-closed paths and supp
       assert.notEqual(head,fixed);
       assert.equal(good.report.candidate.head,head);
       assert.equal(good.report.candidate.tested,fixed);
+      assert.deepEqual(row('fixed').evidenceChain.assertion.reviewedLocation,
+        {file:'timing.test.mjs',markerLine:6});
     });
     check('previous run is held and not attributed to the new candidate', () => {
       assert.equal(c.staleRun.report.decision,'HOLD');
