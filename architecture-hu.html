@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="Az AV² kettős spirálja: a fejlesztés és a független minőségbiztosítás együtt halad, és mindkét szál beépíti az előző kör tanulságait.">
 <meta name="theme-color" content="#081120">
-<title>AV² · A kettős spirál működése</title>
+<title>AV² · Kettős spirál és rendszerarchitektúra</title>
 <style>
 :root{color-scheme:dark;--bg:#081120;--panel:#101d31;--ink:#f3f7ff;--muted:#a9bdd8;--line:#29415f;--dev:#8cb9ff;--qa:#68e6c1;--gold:#ffcd83;--hold:#ffb5a3}
 *{box-sizing:border-box}body{margin:0;color:var(--ink);background:radial-gradient(ellipse at 68% 0,#173253,transparent 58rem),var(--bg);font:15px/1.53 system-ui,-apple-system,Segoe UI,sans-serif}
@@ -13,61 +13,170 @@ main{width:min(1260px,100%);margin:auto;padding:20px clamp(14px,4vw,48px) 40px}h
 @media(max-width:700px){.intro{padding:18px 0 14px}.intro .badge{display:none}.mast{padding-bottom:10px}.toolbar{padding:8px 10px}.legend{gap:5px 10px;font-size:11px}.graphic{padding:0 7px}.phase-nav{grid-template-columns:repeat(3,minmax(0,1fr));padding:0 10px 10px;gap:6px}.caption{padding:7px 10px 9px;display:block}.caption span{display:block}.round-link{margin:5px 0 0}.board{grid-template-columns:1fr}.evidence{grid-template-columns:1fr 1fr}}
 @media(max-width:360px){.toolbar{gap:6px}.controls{gap:5px}.controls button{padding-inline:7px}.lanes{grid-template-columns:1fr}.status{flex-wrap:wrap}.status p{text-align:left}}
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+.overview{padding:10px 0 0}.intro{padding-bottom:18px}.intro h1{max-width:880px}.intro .lede{max-width:780px;font-size:clamp(15px,1.7vw,18px);line-height:1.6}.overview-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}.overview-grid article{border:1px solid var(--line);border-radius:16px;padding:clamp(14px,2.1vw,22px);background:#101d31}.overview-grid h2{font-size:clamp(19px,2.2vw,24px);line-height:1.25;margin:6px 0}.overview-grid p,.section-head>p:last-child{color:var(--muted);max-width:77ch}.overview-grid a{display:inline-block;margin-top:10px;font-weight:750}.simulation{margin:clamp(28px,5vw,58px) 0;scroll-margin-top:16px}.section-head{display:grid;gap:7px;margin-bottom:16px}.section-head h2{font-size:clamp(26px,3.8vw,42px);line-height:1.12;letter-spacing:-.04em}.section-head strong{color:var(--ink)}.status[data-kind=pending]{background:#192839;border-color:#516681}.status[data-kind=pending] strong{color:#d2e3fa}.status strong{white-space:normal;overflow-wrap:anywhere}.demo-note{margin-top:12px;color:var(--muted);font-size:13px}.controls{flex-wrap:wrap}.caption{align-items:center}.caption span{flex:1}.round-link{white-space:normal}
+@media(max-width:700px){.overview-grid{grid-template-columns:1fr}.intro h1{font-size:clamp(32px,8.2vw,54px);line-height:1.06}.intro{padding-top:11px}}
+.av2-arch{margin-top:clamp(28px,5vw,56px);scroll-margin-top:16px;--arch-border:#385273;--arch-ink:#f3f7ff;--arch-muted:#b8cce4;--arch-blue:#a9cbff;--arch-mint:#7be9ce;--arch-gold:#ffcd83}
+.av2-arch-header{display:flex;align-items:flex-start;justify-content:space-between;gap:14px;margin-bottom:16px}
+.av2-arch-eyebrow,.av2-arch-label{font-size:.72rem;font-weight:800;letter-spacing:.085em;text-transform:uppercase;line-height:1.35;color:var(--arch-blue)}
+.av2-arch-header h2{color:var(--arch-ink);font-size:clamp(1.7rem,3.8vw,2.4rem);line-height:1.13;letter-spacing:-.036em;margin:4px 0 8px}
+.av2-arch-header p:not(.av2-arch-eyebrow){color:var(--arch-muted);max-width:70ch}
+.av2-arch-badge{border:1px solid var(--arch-border);border-radius:1rem;padding:5px 10px;color:var(--arch-muted);font-size:.75rem;white-space:nowrap}
+.av2-arch-figure{margin:0;padding:clamp(12px,3vw,26px);border:1px solid var(--arch-border);border-radius:19px;background:radial-gradient(ellipse at 50% 33%,#1a3047 0%,transparent 65%),#0c182b}
+.av2-arch-feeds{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.av2-arch-card,.av2-arch-evaluator{min-width:0;padding:14px 15px;border:1px solid #456181;border-radius:12px;background:#111f34}
+.av2-arch-card h3,.av2-arch-evaluator h3{margin:4px 0 5px;color:var(--arch-ink);font-size:clamp(1rem,2.2vw,1.18rem);line-height:1.25}
+.av2-arch-card p:not(.av2-arch-label),.av2-arch-evaluator p:not(.av2-arch-label),.av2-arch-loop p{color:var(--arch-muted);line-height:1.5;font-size:.88rem}
+.av2-arch-qa .av2-arch-label,.av2-arch-evaluator .av2-arch-label{color:var(--arch-mint)}
+.av2-arch-qa,.av2-arch-evaluator{border-color:#498173}
+.av2-arch-merge{height:45px;position:relative;color:var(--arch-mint)}
+.av2-arch-merge i,.av2-arch-merge b{display:block;position:absolute;background:currentColor;opacity:.67}
+.av2-arch-merge i{width:1px;top:0;height:19px}
+.av2-arch-merge i:nth-child(1){left:calc((100% - 28px)/6)}
+.av2-arch-merge i:nth-child(2){left:50%}
+.av2-arch-merge i:nth-child(3){right:calc((100% - 28px)/6)}
+.av2-arch-merge b{left:calc((100% - 28px)/6);right:calc((100% - 28px)/6);top:18px;height:1px}
+.av2-arch-merge span{position:absolute;left:50%;top:15px;transform:translateX(-50%);font-size:1.28rem}
+.av2-arch-evaluator{max-width:810px;margin:auto;background:linear-gradient(120deg,#193c3f,#122b36);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);align-items:center;gap:13px 20px}
+.av2-arch-evaluator h3{font-size:clamp(1.23rem,2.6vw,1.53rem);margin-bottom:0}
+.av2-arch-down,.av2-arch-next{display:grid;place-items:center;color:var(--arch-mint);font-size:1.28rem;line-height:1}
+.av2-arch-down{height:31px}
+.av2-arch-next::before{content:"→"}
+.av2-arch-outputs{max-width:810px;margin:auto;display:grid;grid-template-columns:minmax(0,1fr) 36px minmax(0,1fr)}
+.av2-arch-human{border-color:#806b51}
+.av2-arch-human .av2-arch-label{color:var(--arch-gold)}
+.av2-arch-loop{max-width:810px;margin:14px auto 0;padding:12px 14px;display:grid;grid-template-columns:1.55rem minmax(0,1fr);gap:10px;border:1px dashed #9f805c;border-radius:12px;background:#1f2332}
+.av2-arch-loop strong,.av2-arch-loop-icon{color:var(--arch-gold)}
+.av2-arch-loop strong{display:block;margin-bottom:2px;font-size:.9rem}
+.av2-arch-loop-icon{font-size:1.35rem;line-height:1}
+@media(max-width:670px){
+ .av2-arch-header{display:block}.av2-arch-badge{display:none}
+ .av2-arch-feeds{grid-template-columns:minmax(0,1fr);gap:8px}
+ .av2-arch-merge{height:34px}.av2-arch-merge i,.av2-arch-merge b{display:none}.av2-arch-merge span{top:0}
+ .av2-arch-evaluator,.av2-arch-outputs{grid-template-columns:minmax(0,1fr)}
+ .av2-arch-evaluator{gap:7px}.av2-arch-next{height:28px}.av2-arch-next::before{content:"↓"}
+}
+
 </style>
 </head>
 <body><main id="viewer">
 <header class="mast"><div class="word">AV²</div><small>Adaptive AI Verification and Validation</small></header>
-<section class="intro"><div><div class="kicker">Módszertan · interaktív architektúra</div><h1>Két szál. Együtt fejlődnek.</h1><p>A fejlesztés és a független QA párhuzamosan halad. A spirál fokain bizonyítékot adnak át egymásnak; az egyik körben feltárt hiba a következő körben már célzott ellenőrzés.</p></div><span class="badge">Szemléltető modell · AV² v1.1.0</span></section>
-<section class="shell" aria-label="A fejlesztés és a QA kettős spirálja">
-<div class="toolbar"><div class="legend" aria-label="Jelmagyarázat"><span style="--c:var(--dev)">Fejlesztés</span><span style="--c:var(--qa)">Független QA</span><span class="link" style="--c:var(--gold)">Bizonyíték és visszacsatolás</span></div><div class="controls"><button id="prev" aria-label="Előző állomás">←</button><button id="play" aria-pressed="false">▶︎ Lejátszás</button><button id="next" aria-label="Következő állomás">→</button><span class="round" id="counter">1. kör · 1/6</span></div></div>
-<div class="graphic"><svg id="helix" viewBox="0 0 900 255" role="img" aria-labelledby="visualTitle visualDesc"><title id="visualTitle">A fejlesztés és a független QA kettős spirálja</title><desc id="visualDesc">Két ellentétesen csavarodó szál halad balról jobbra. A köztük lévő fokok átadást jelentenek. Az arany nyíl a következő körben felhasznált javítást jelöli.</desc>
+<section class="overview" aria-labelledby="page-title">
+<div class="intro"><div><p class="kicker">Adaptive AI Verification and Validation</p><h1 id="page-title">Mit bizonyít valójában egy zöld teszt?</h1><p class="lede">Az AV² egy AI-támogatott minőségbiztosítási módszertan és kipróbálható eszköz. A fejlesztés és a független minőségbiztosítás párhuzamosan halad: a QA már a változtatás közben vizsgálja, hogyan lehet bizonyítani, hogy a megvalósítás tényleg megfelel a követelménynek.</p></div><span class="badge">AV² v1.1.0 · nyilvános pilot</span></div>
+<div class="overview-grid">
+  <article><span class="kicker">Interaktív bemutató</span><h2>Kövesd végig két változtatás történetét</h2><p>Egy szövegfeldolgozó hibás adatnál túl későn jelez. Az első körben a zöld teszt ezt nem veszi észre, ezért a QA pontosítja. A második változtatásnál ugyanaz a jóváhagyott teszt már megfogja a visszatérő hibát.</p><a href="#szimulacio">A kettős spirál animációja ↓</a></article>
+  <article><span class="kicker">Rendszerkép</span><h2>Nézd meg, hogyan áll össze a bizonyíték</h2><p>A külön architektúraábra megmutatja, honnan érkezik a követelmény és a teszteredmény, mit ellenőriz az AV², és hol dönt az ember.</p><a href="#architektura">Az architektúra ábrája ↓</a></article>
+</div>
+</section>
+<section id="szimulacio" class="simulation" aria-labelledby="simulation-title">
+<div class="section-head"><p class="kicker">Működés · interaktív bemutató</p><h2 id="simulation-title">A fejlesztés és a QA kettős spirálja</h2><p>A <strong>Lejátszás</strong> gomb a böngészőben végigvezeti a két mintakört. Nem futtat valódi tesztet, nem hív AI-modellt és nem kapcsolódik a CI-hoz. Az állomásokra kattintva saját tempóban is végigmehetsz rajta.</p></div>
+<div class="shell">
+<div class="toolbar"><div class="legend" aria-label="Jelmagyarázat"><span style="--c:var(--dev)">Fejlesztés</span><span style="--c:var(--qa)">Független QA</span><span class="link" style="--c:var(--gold)">A két szál közötti átadás</span></div><div class="controls"><button id="prev" aria-label="Előző állomás">←</button><button id="play" aria-pressed="false">▶︎ Lejátszás</button><button id="next" aria-label="Következő állomás">→</button><span class="round" id="counter">1. kör · 1/6</span></div></div>
+<div class="graphic"><svg id="helix" viewBox="0 0 900 255" role="img" aria-labelledby="visualTitle visualDesc"><title id="visualTitle">A fejlesztés és a független QA kettős spirálja</title><desc id="visualDesc">Két ellentétesen csavarodó szál halad balról jobbra. A köztük lévő fokok átadást jelentenek. Az arany nyíl mutatja, hová kerül vissza a javítandó feladat vagy a jóváhagyott teszt.</desc>
 <defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M1 1L7 4L1 7" fill="none" stroke="#ffcd83" stroke-width="1.5"/></marker></defs>
 <g id="guides"></g><g id="rungs"></g><g id="depth"></g><g id="front"></g><path id="loop" class="feedback-line" marker-end="url(#arrow)"/><g id="labels"></g>
 <circle id="returndot" class="dot" r="5.5" fill="#ffcd83" visibility="hidden"/><circle id="devdot" class="dot" r="7" fill="#8cb9ff"/><circle id="qadot" class="dot" r="7" fill="#68e6c1"/></svg></div>
-<noscript>Az animációhoz JavaScript kell. A két szál lépéseit és a bizonyíték útját lent olvashatod.</noscript>
-<div class="caption"><span><b>Arany fok:</b> közös ellenőrzési pont. A szálak nem váltják ki egymást.</span><span id="route">A nyíl a következő kör tesztfejlesztésére mutat.</span><button class="round-link" id="switchRound" type="button">2. kör: visszatérő hiba →</button></div>
+<noscript>Az animációhoz JavaScript szükséges. A rendszer felépítése az alábbi álló ábrán enélkül is követhető.</noscript>
+<div class="caption"><span><b>Arany összekötő:</b> mit ad át ezen a ponton a fejlesztés vagy a QA?</span><span id="route">A két szál ugyanabból a követelményből indul.</span><button class="round-link" id="switchRound" type="button">2. kör: az új változtatás →</button></div>
 <nav class="phase-nav" id="phases" aria-label="A spirál hat állomása"></nav>
-</section>
+</div>
 <div class="board">
-<section class="panel" aria-labelledby="stage"><div class="kicker" id="stageLabel">01 / Közös alap</div><h2 id="stage">Egy elvárás, két feladat</h2>
-<div class="lanes"><article class="lane"><h3>Fejlesztés</h3><p id="devText">Értelmezi a változást: a hibás bájt helyettesítő karaktere még ugyanabban a hívásban jelenjen meg.</p></article><article class="lane qa"><h3>Független QA</h3><p id="qaText">Külön ellenőrzi a szabályt, és azonosítja, hogy ez időzítési követelmény, nem csak helyes végkimenet.</p></article></div>
-<p class="handoff"><b>Mi megy át a másik szálra?</b> <span id="handoff">Az elvárás pontos szövege és a stabil követelményazonosító.</span></p>
+<section class="panel" aria-labelledby="stage"><div class="kicker" id="stageLabel">1. kör · 01 / Változás</div><h2 id="stage">Változik, mikor kell jeleznie a dekódernek</h2>
+<div class="lanes"><article class="lane"><h3>Fejlesztés</h3><p id="devText">Az új szabály szerint a feldolgozó hibás adatnál azonnal adjon helyettesítő karaktert, ne csak a feldolgozás végén.</p></article><article class="lane qa"><h3>Független QA</h3><p id="qaText">Rögzíti, mit kell bizonyítani: melyik művelet eredményében kell először megjelennie a karakternek.</p></article></div>
+<p class="handoff"><b>Mi kerül átadásra?</b> <span id="handoff">A módosított szabály és annak követelményazonosítója.</span></p>
 </section>
-<section class="panel" aria-label="Bizonyíték és visszacsatolás"><div class="kicker">Interaktív próba · UTF-8 dekóder</div><fieldset><legend class="tiny">Mi érkezik a CI-ból?</legend><div class="choices"><button data-mode="weak" aria-pressed="true">Zöld, de gyenge teszt</button><button data-mode="stale" aria-pressed="false">Zöld, régi build</button><button data-mode="ready" aria-pressed="false">Aktuális bizonyíték</button></div></fieldset>
-<div class="status" id="status" role="status" aria-atomic="true" data-kind="hold"><strong id="verdict">HOLD</strong><p id="reason">A teszt nem igazolja az időzítést.</p></div><p class="outcome" id="outcome">A csak végső kimenetet néző teszt mindkét megvalósításon zöld lehet.</p><p class="feedback"><b>Következő kör:</b> <span id="feedback">A QA célzott időzítési tesztet kér, majd a jóváhagyott ellenőrzést megtartja regresszióra.</span></p>
+<section class="panel" aria-label="Bizonyíték és visszacsatolás"><div class="kicker">Döntési példa · UTF-8 dekóder</div><fieldset><legend class="tiny">Hasonlíts össze három teszteredményt:</legend><div class="choices"><button data-mode="weak" aria-pressed="true">Zöld, de pontatlan teszt</button><button data-mode="stale" aria-pressed="false">Zöld, korábbi verzió</button><button data-mode="ready" aria-pressed="false">Megfelelő bizonyíték</button></div></fieldset>
+<div class="status" id="status" role="status" aria-atomic="true" data-kind="pending"><strong id="verdict">MÉG NINCS DÖNTÉS</strong><p id="reason">A példában még nem értékeltük a bizonyítékot.</p></div><p class="outcome" id="outcome">A teszt eredménye és a hozzá tartozó kódverzió együtt kerül az értékelésbe.</p><p class="feedback"><b>Következő teendő:</b> <span id="feedback">Az értékelésnél derül ki, mi igazolt és min kell javítani.</span></p>
 </section>
 </div>
-<section class="below" aria-label="Architektúra és korlátok"><details><summary>Mi mivel kapcsolódik a háttérben?</summary><div class="evidence">
-<p><b>1 · Követelményforrás</b>Egy jóváhagyott Git-dokumentum vagy követelménykezelő rögzíti az elvárást. Git esetén a fájl tartalma azonosítja a verziót.</p>
-<p><b>2 · Meglévő futtató</b>A futtató külön rögzíti a PR fejét, a ténylegesen tesztelt commitot, a buildlenyomatot és a teszteredményt.</p>
-<p><b>3 · AV² értékelő</b>A jelentés összekapcsolja az aktuális követelményt, a függetlenül jóváhagyott ellenőrzést és a futás bizonyítékát. A jelölés önmagában nem jóváhagyás.</p>
-<p><b>4 · Emberi döntés</b>A QA a tesztről, a kiadásgazda a kiadásról dönt. A HOLD ebben a pilotban jelzés. GitHub és Azure: szűk pilot; Jira/Xray: helyi minta.</p>
-</div></details><p class="foot">Az ábra nem indít futást. A <a href="https://github.com/kakoczkaroly/AV2-Adaptive-AI-Verification-and-Validation/blob/v1.1.0/docs/REQUIREMENT-TRACE.md">dekóderes példa külön futtatható</a> Git és Node.js 22+ használatával. Billentyűzet: ← → az állomások között; a Lejátszás gombbal bármikor megállítható.</p></section>
+<p class="demo-note">A valóban futtatható példa külön érhető el: <a href="https://github.com/kakoczkaroly/AV2-Adaptive-AI-Verification-and-Validation/blob/v1.1.0/docs/REQUIREMENT-TRACE.md">dekóderes teszt és futtatási útmutató</a> (Git és Node.js 22+). Billentyűzettel a bemutató gombjain állva a ← és → nyilakkal is léphetsz.</p>
+</section>
+<section id="architektura" class="av2-arch" aria-labelledby="av2-arch-title">
+  <header class="av2-arch-header">
+    <div>
+      <p class="av2-arch-eyebrow">Rendszerkép</p>
+      <h2 id="av2-arch-title">Az AV² architektúrája</h2>
+      <p>A meglévő automatizált folyamat (CI) futtatja a teszteket. Az AV² azt ellenőrzi, hogy a futás eredménye az aktuális követelményhez és a ténylegesen tesztelt verzióhoz tartozik-e.</p>
+    </div>
+    <span class="av2-arch-badge">Statikus ábra</span>
+  </header>
+  <figure class="av2-arch-figure" aria-labelledby="av2-arch-title">
+    <div class="av2-arch-feeds" aria-label="Az AV² értékelő három bemenete">
+      <article class="av2-arch-card">
+        <p class="av2-arch-label">Mit kell igazolni?</p>
+        <h3>Követelmény és módosítás</h3>
+        <p>A pull request (PR) megmutatja, mi változott. A kijelölt forrás rögzíti a követelmény azonosítóját és aktuális szövegét.</p>
+      </article>
+      <article class="av2-arch-card">
+        <p class="av2-arch-label">Mi futott le?</p>
+        <h3>CI és teszteredmény</h3>
+        <p>A CI rögzíti a futás azonosítóját, a teszteredményt és azt, hogy ténylegesen melyik commitot tesztelte. Ez eltérhet a PR utolsó commitjától.</p>
+      </article>
+      <article class="av2-arch-card av2-arch-qa">
+        <p class="av2-arch-label">Mit bizonyít a teszt?</p>
+        <h3>Független QA-felülvizsgálat</h3>
+        <p>A QA jóváhagyja, hogy a tesztben szereplő konkrét ellenőrzés alkalmas-e a feltétel igazolására. Az AI javasolhat tesztet, de nem hagyja jóvá.</p>
+      </article>
+    </div>
+    <div class="av2-arch-merge" aria-hidden="true"><i></i><i></i><i></i><b></b><span>↓</span></div>
+
+    <article class="av2-arch-evaluator">
+      <div>
+        <p class="av2-arch-label">A bizonyítékok ellenőrzése</p>
+        <h3>AV² értékelő</h3>
+      </div>
+      <p>Összeveti a követelmény verzióját, a jóváhagyott ellenőrzést és a futás adatait. Egy zöld eredmény nem használható bizonyítékként, ha másik verzióhoz vagy másik feltételhez tartozik.</p>
+    </article>
+
+    <span class="av2-arch-down" aria-hidden="true">↓</span>
+    <div class="av2-arch-outputs" aria-label="Az értékeléstől a kiadási döntésig">
+      <article class="av2-arch-card">
+        <p class="av2-arch-label">Kimenet</p>
+        <h3>Riport feltételenként</h3>
+        <p>Látszik, melyik feltételt igazolja a futás, mi nem érintett, és hol kell megállni vagy további bizonyítékot kérni (HOLD).</p>
+      </article>
+      <span class="av2-arch-next" aria-hidden="true"></span>
+      <article class="av2-arch-card av2-arch-human">
+        <p class="av2-arch-label">Felelősség</p>
+        <h3>A kiadásról ember dönt</h3>
+        <p>A QA a tesztet bírálja el. A kiadás felelőse a bizonyítékok alapján hoz döntést. A pilot riportot készít, nem indít élesítést.</p>
+      </article>
+    </div>
+    <figcaption class="av2-arch-loop">
+      <span class="av2-arch-loop-icon" aria-hidden="true">↶</span>
+      <div><strong>Visszacsatolás a következő PR-ra</strong>
+      <p>A jóváhagyott új teszt bekerülhet a regressziós készletbe, hogy egy későbbi módosítás ne hozza vissza észrevétlenül ugyanazt a hibát.</p></div>
+    </figcaption>
+  </figure>
+</section>
+
 </main>
 <script>
 'use strict';
 const by=id=>document.getElementById(id);
 const phases=[
- ['Közös alap','Egy elvárás, két feladat','Értelmezi a változást: a hibás bájt helyettesítő karaktere még ugyanabban a hívásban jelenjen meg.','Külön ellenőrzi a szabályt: ez időzítési követelmény, nem csak helyes végkimenet.','Az elvárás pontos szövege és a stabil követelményazonosító.'],
- ['Párhuzamos munka','Kód és teszt egymás mellett','Dolgozik a dekóder módosításán; a korábbi viselkedést nem írja felül észrevétlenül.','Megnézi, hogy a teszt megkülönbözteti-e az azonnali eredményt a későbbitől.','A változtatás hatóköre és az ellenőrizendő viselkedés.'],
- ['Futás','A teszt ténylegesen lefut','A meglévő CI összeállítja a jelöltet, és rögzíti, melyik commitot tesztelte.','A kiválasztott futások és a kontrollok eredményét a pontos buildhez kapcsolja.','A teszteredmény, a PR-azonosító és a ténylegesen tesztelt commit.'],
- ['Ellenőrzés','A zöld jelzés még nem bizonyíték','Megkapja, melyik változáshoz hiányzik elfogadható bizonyíték.','Megnézi, hogy a jó állítást teszteltük-e, a hatályos követelményhez és ehhez a buildhez.','Feltételenkénti AV²-riport: igazolt, nem érintett vagy HOLD.'],
- ['Döntés','A megfelelő helyre kerül vissza','Az ok szerint a kódot vagy a futtatást javítja.','Ha maga a teszt gyenge, célzott ellenőrzést készít és függetlenül felülvizsgálja.','Az emberi döntés és a konkrét javítási feladat.'],
- ['Tanulás','A következő kör már többet tud','A következő PR a korábbi bizonyítékra és a javított megvalósításra épít.','A jóváhagyott teszt a regressziós készlet része lesz. A QA azt is ellenőrzi, hogy elbukik-e a hibás változaton.','A jóváhagyott ellenőrzés és a megőrzött tanulság a következő körbe.']
+ ['Változás','Változik, mikor kell jeleznie a dekódernek','Az új szabály szerint a feldolgozó hibás adatnál azonnal adjon helyettesítő karaktert, ne csak a feldolgozás végén.','Rögzíti, mit kell bizonyítani: melyik művelet eredményében kell először megjelennie a karakternek.','A módosított szabály és annak követelményazonosítója.'],
+ ['Fejlesztés és QA','A kóddal párhuzamosan a teszt is vizsgázik','A fejlesztő módosítja a dekódert, hogy a már biztosan hibás bájtra ne kelljen a lezárásig várni.','A QA megnézi, milyen állítást ellenőriz a meglévő teszt: az azonnali reakciót vagy csak a teljes végső szöveget.','A módosított kód és az ellenőrizendő viselkedés.'],
+ ['Tesztfutás','A CI rögzíti, melyik verziót vizsgálta','A meglévő CI-folyamat futtatja a teszteket, és rögzíti a ténylegesen ellenőrzött kódverziót.','A QA a teszteredmény mellé kéri a futás azonosítóját és a tesztben ellenőrzött állítást.','A teszteredmény és a ténylegesen vizsgált kódverzió.'],
+ ['Értékelés','A zöld eredmény önmagában nem elég','A fejlesztő megkapja, melyik követelményhez nem elég a bemutatott bizonyíték.','Az AV² jelzi, ha a bizonyíték hiányos vagy nem az aktuális változathoz tartozik. Azt, hogy a teszt valóban a megfelelő viselkedést vizsgálja-e, független QA hagyja jóvá.','Követelményenkénti értékelés, konkrét indoklással.'],
+ ['Döntés','Oda kerül vissza a feladat, ahol a hiba van','Ha a megvalósítás hibás, a kódot javítják. Ha korábbi verzió eredménye érkezett, az aktuális változatot futtatják újra.','Ha csak a teszt állítása pontatlan, a QA a tesztet javítja. Az elfogadásról és a kiadásról továbbra is ember dönt.','A megállapítás, a felelős és a szükséges következő ellenőrzés.'],
+ ['Visszacsatolás','A jóváhagyott teszt átkerül a következő körbe','A következő módosítás már a javított megvalósításból indul.','A QA igazolja, hogy a pontosított teszt elbukik a régi megvalósításon, és átmegy az új változaton. Csak ezután tartja meg regressziós tesztként.','A felülvizsgált időzítési teszt a következő változtatásnál is rendelkezésre áll.']
 ];
 const nextPhases=[
- ['Új kör','A tanulság megmarad','Új változás indul ugyanazon a dekóderen.','A felülvizsgált időzítési elvárást és a hozzá tartozó regressziós tesztet újra előveszi.','A korábbi kör átadott ellenőrzése és az új változás hatóköre.'],
- ['Párhuzamos munka','A korábbi hiba nem vész el','Az új PR-ban a hibás bájt késleltetése véletlenül visszakerül.','Az időzítési tesztet már nem kell újra kitalálni: ott van a jóváhagyott készletben.','Célzott időzítési teszt az érintett kódra.'],
- ['Futás','Az ellenőrzés elkapja a visszaesést','A CI az új PR aktuális buildjét futtatja.','A régi, végső kimenetet néző ellenőrzés zöld, az időzítési teszt viszont elbukik.','Két külön eredmény ugyanarról a buildről.'],
- ['Ellenőrzés','A visszatérő hiba látható','Pontosan látja, melyik viselkedés tört meg.','A releváns, jóváhagyott időzítési teszt hibája az AV²-riportban HOLD.','HOLD: az aktuális build visszahozta a késleltetést.'],
- ['Döntés','A kód megy vissza javításra','A hibát javítja, nem a teszt elvárását lazítja.','Megtartja a tesztet, és új futás bizonyítékát kéri az aktuális jelölthöz.','Javítandó kód és az újrafuttatás feltételei.'],
- ['Tanulás','A QA és a fejlesztés együtt fejlődött','Új futás után a jó javítás bizonyítéka átadható az emberi döntéshez.','A teszt bent marad: igazoltan megfogott egy visszatérő hibát.','A javítás és az ellenőrzés együtt marad visszakövethető.']
+ ['Változás','Új módosítás érkezik ugyanahhoz a dekóderhez','Egy második kódváltozás átalakítja a hibás adatok kezelését. Ez új fejlesztési kör, saját tesztfutással.','A QA az érintett szabályhoz előveszi az első körben jóváhagyott időzítési tesztet.','Az új változtatás és az ismert kockázathoz tartozó teszt.'],
+ ['Fejlesztés és QA','A fejlesztés és az ellenőrzés ismét párhuzamos','Az új kód véletlenül visszahozza a hibás bájt késleltetett kezelését.','A QA a pontosított tesztet használja: az nemcsak a kimenetet, hanem a jelzés időpontját is ellenőrzi.','A célzott regressziós teszt az új változtatáshoz.'],
+ ['Tesztfutás','A pontosított teszt elbukik','A CI az új módosítás kódverzióján futtatja a teszteket.','A régi, csak végső kimenetet néző teszt átmegy. A célzott időzítési teszt viszont elbukik ugyanazon a verzión.','Két teszteredmény ugyanarról a kódverzióról.'],
+ ['Értékelés','A visszatérő hibát már nem rejti el a zöld teszt','A fejlesztő látja, melyik viselkedés romlott el.','Az AV² a jóváhagyott, aktuális futásban elbukott teszthez köti a HOLD jelzést.','HOLD: az új verzióban a dekóder ismét későn jelez.'],
+ ['Döntés','A fejlesztés kapja vissza a hibát','A fejlesztő a megvalósítást javítja, nem a teszt követelményét enyhíti.','A QA megtartja a hibát megfogó ellenőrzést, és friss futást kér a javított kódverzióról.','Javítandó viselkedés és a megismétlendő teszt.'],
+ ['Visszacsatolás','A következő módosítás erősebb tesztkészlettel indul','A javítás elfogadásához az új kódverzión is bizonyítani kell a helyes működést.','A célzott ellenőrzés megmarad: már igazoltan észrevett egy visszatérő hibát.','A teszt és az indoklása visszakerül a következő fejlesztési körbe.']
 ];
 const modes={
- weak:{verdict:'HOLD',reason:'A teszt nem igazolja az időzítést.',outcome:'A csak végső kimenetet néző teszt mindkét megvalósításon zöld lehet.',feedback:'A QA pontosítja a tesztet, majd a felülvizsgált ellenőrzést megtartja regresszióra.',route:'QA ← gyenge teszt: az ellenőrzést kell javítani.'},
- stale:{verdict:'HOLD',reason:'A zöld eredmény másik buildhez tartozik.',outcome:'A jó teszt nem bizonyítja, hogy az új jelölt is működik.',feedback:'A CI az aktuális jelölttel újrafut. Az érvényes tesztet nem kell átírni.',route:'CI ← régi build: az aktuális jelölttel kell újrafutni.'},
- ready:{verdict:'EVIDENCE_COMPLETE',reason:'A jó teszt az aktuális builden átment.',outcome:'A pontos, jóváhagyott teszt igazolja, hogy a karakter azonnal megjelent.',feedback:'A kiadásról ember dönt. A bevált teszt megmarad a következő PR-ra.',route:'QA ↺ az igazoló teszt megmarad a következő körre.'}
+ weak:{verdict:'HOLD',reason:'A teszt nem ellenőrzi, mikor jelenik meg a karakter.',outcome:'A végső szöveg mindkét változatban helyes lehet, akkor is, ha a jelzés túl későn jön.',feedback:'A QA pontosítja a tesztet: az már az adott hívás eredményén ellenőrzi a jelzést.',route:'Vissza a QA-hoz: a teszt állítását kell pontosítani.'},
+ stale:{verdict:'HOLD',reason:'A zöld eredmény másik kódverzióhoz tartozik.',outcome:'A megfelelő teszt múltbeli sikere nem igazolja az új változtatást.',feedback:'Új tesztfutás kell a ténylegesen kiadásra szánt verzión.',route:'Vissza a CI-hoz: új tesztfutás kell az aktuális verzión.'},
+ ready:{verdict:'EVIDENCE_COMPLETE',reason:'A jóváhagyott teszt az aktuális verzión átment.',outcome:'A teszt igazolja, hogy a karakter a megkövetelt pillanatban jelenik meg.',feedback:'A kiadásról ember dönt. A bizonyított ellenőrzés megmarad a következő változtatásnál.',route:'A jóváhagyott teszt átkerül a következő fejlesztési körbe.'}
 };
+const before = {verdict:'MÉG NINCS DÖNTÉS',reason:'A példában még nem értékeltük a bizonyítékot.',outcome:'A teszt eredménye és a hozzá tartozó kódverzió együtt kerül az értékelésbe.',feedback:'Az értékelésnél derül ki, mi igazolt és min kell javítani.'};
+const inherited = {verdict:'TESZT ELŐKÉSZÍTVE',reason:'Az előző körből már rendelkezésre áll a jóváhagyott teszt.',outcome:'Az eredményt csak az új verzió tényleges futása után lehet értékelni.',feedback:'A CI az új változtatáson futtatja az első körben pontosított tesztet.'};
+const recurrence = {verdict:'HOLD',reason:'Az aktuális verzión elbukott az időzítési teszt.',outcome:'A csak végső kimenetet ellenőrző teszt ettől még zöld maradt.',feedback:'A fejlesztő a kódot javítja. A hibát megfogó ellenőrzés megmarad.'};
 const svg=by('helix'), ns='http://www.w3.org/2000/svg', small=matchMedia('(max-width:600px)'), reduced=matchMedia('(prefers-reduced-motion:reduce)');
 let phase=0, round=1, mode='weak', playing=false, started=0, raf=0, timer=0, activeLine=null;
 const nav=[];
@@ -83,7 +192,7 @@ function redraw(){
   const t=i+.25,a=point(t,1),b=point(t,-1);
   element('line',mobile?{x1:58,x2:338,y1:a[1],y2:a[1],class:'guide'}:{x1:a[0],x2:a[0],y1:27,y2:217,class:'guide'},by('guides'));
   const label=element('text',mobile?{x:21,y:a[1]+4,class:'coil-label',id:'coil'+i}:{x:a[0],y:28,class:'coil-label','text-anchor':'middle',id:'coil'+i},by('labels'));
-  label.textContent=mobile?(i+1)+'. '+['Alap','Kód + QA','Futás','Bizonyíték','Döntés','Tanulás'][i]:'0'+(i+1);
+  label.textContent=mobile?(i+1)+'. '+['Változás','Kód + QA','Tesztfutás','Értékelés','Döntés','Visszacsat.'][i]:'0'+(i+1);
  }
  for(let n=0;n<36;n++){
   const t=.03+n*5.42/35,a=point(t,1),b=point(t,-1);element('line',{x1:a[0],y1:a[1],x2:b[0],y2:b[1],class:'rung'},by('rungs'));
@@ -102,36 +211,39 @@ function paintGraphic(t){
  for(const [k,v] of Object.entries({x1:a[0],y1:a[1],x2:b[0],y2:b[1]}))activeLine.setAttribute(k,v);
 }
 function loopPath(){
- const destination=round===2?1.25:mode==='stale'?2.25:mode==='ready'?.25:1.25, to=point(destination,round===2||mode==='stale'?1:-1), end=point(5.35,-1);
+ const destination=round===2?1.25:phase===5?.25:mode==='stale'?2.25:mode==='ready'?.25:1.25, to=point(destination,round===2||(phase!==5&&mode==='stale')?1:-1), end=point(5.35,-1);
  by('loop').setAttribute('d',small.matches?'M'+fmt(end)+' C370 '+end[1]+' 370 '+to[1]+' '+fmt(to):'M'+fmt(end)+' C865 249 '+to[0]+' 246 '+fmt(to));
  by('loop').classList.toggle('route',phase>=4);
+ by('loop').setAttribute('visibility',phase>=3?'visible':'hidden');
 }
 function render(){
- const d=(round===1?phases:nextPhases)[phase], m=modes[mode], second=round>1;
+ const d=(round===1?phases:nextPhases)[phase], second=round===2;
+ const m=second?(phase<2?inherited:recurrence):(phase<3?before:phase===5?modes.ready:modes[mode]);
+ const route=phase<3?'A két szál a változtatáson párhuzamosan dolgozik.':second?'Vissza a fejlesztéshez: a jóváhagyott teszt megfogta a hibát.':m.route;
  by('counter').textContent=round+'. kör · '+(phase+1)+'/6';
- by('switchRound').textContent=second?'← Vissza az 1. körre':'2. kör: visszatérő hiba →';
- for(const [id,str] of [['stageLabel','0'+(phase+1)+' / '+d[0]],['stage',d[1]],['devText',d[2]],['qaText',d[3]],['handoff',d[4]],['route',second?'Fejlesztés ← a teszt megfogta a visszaesést.':m.route],['verdict',second?(phase===5?'ÚJ FUTÁS':phase<2?'FUTÁS ELŐTT':'HOLD'):m.verdict],['reason',second?(phase===5?'A javítást friss bizonyítékkal kell igazolni.':phase<2?'A korábban jóváhagyott teszt már rendelkezésre áll.':'A pontos teszt megfogja a visszatérő hibát.'):m.reason],['outcome',second?'Ugyanaz a célzott regressziós teszt most már védi az időzítési feltételt.':m.outcome],['feedback',second?'A kódot javítják; a hibát megfogó ellenőrzést megtartják.':m.feedback]]) by(id).textContent=str;
- by('status').dataset.kind=!second&&mode==='ready'?'ready':'hold';
- document.querySelectorAll('[data-mode]').forEach(x=>x.setAttribute('aria-pressed',String(x.dataset.mode===mode&&!second)));
+ by('switchRound').textContent=second?'← Vissza az 1. körre':'2. kör: az új változtatás →';
+ for(const [id,str] of [['stageLabel',round+'. kör · 0'+(phase+1)+' / '+d[0]],['stage',d[1]],['devText',d[2]],['qaText',d[3]],['handoff',d[4]],['route',route],['verdict',m.verdict],['reason',m.reason],['outcome',m.outcome],['feedback',m.feedback]]) by(id).textContent=str;
+ by('status').dataset.kind=m.verdict==='EVIDENCE_COMPLETE'?'ready':m.verdict==='HOLD'?'hold':'pending';
+ document.querySelectorAll('[data-mode]').forEach(x=>x.setAttribute('aria-pressed',String(x.dataset.mode===mode&&!second&&phase>=3&&phase<5)));
  nav.forEach((b,i)=>{if(phase===i)b.setAttribute('aria-current','step');else b.removeAttribute('aria-current');by('coil'+i)?.classList.toggle('current',i===phase)});
  paintGraphic(phase+.25);loopPath();
 }
 function pause(){playing=false;by('returndot').setAttribute('visibility','hidden');cancelAnimationFrame(raf);clearTimeout(timer);by('play').textContent='▶︎ Lejátszás';by('play').setAttribute('aria-pressed','false')}
 function jump(delta){let pos=(round-1)*6+phase+delta;pos=(pos+12)%12;round=Math.floor(pos/6)+1;phase=pos%6;render()}
-function tick(now){if(!playing)return; const p=Math.min(1,(now-started)/1700);paintGraphic(phase+.25+p*.65);
+function tick(now){if(!playing)return; const p=Math.min(1,(now-started)/2600);paintGraphic(phase+.25+p*.65);
  const back=by('returndot'), loop=by('loop');
  if(phase===5){const pt=loop.getPointAtLength(loop.getTotalLength()*p);
    back.setAttribute('cx',pt.x);back.setAttribute('cy',pt.y);back.setAttribute('visibility','visible');
  }else back.setAttribute('visibility','hidden');
  raf=requestAnimationFrame(tick)}
-function schedule(){started=performance.now();if(!reduced.matches)raf=requestAnimationFrame(tick);timer=setTimeout(()=>{cancelAnimationFrame(raf);if(round===2&&phase===5){pause();paintGraphic(5.25);return}jump(1);schedule()},1900)}
+function schedule(){started=performance.now();if(!reduced.matches)raf=requestAnimationFrame(tick);timer=setTimeout(()=>{cancelAnimationFrame(raf);if(round===2&&phase===5){pause();paintGraphic(5.25);return}jump(1);schedule()},4600)}
 phases.forEach((d,i)=>{const b=document.createElement('button');const n=document.createElement('b');n.textContent='0'+(i+1);b.append(n,document.createTextNode(d[0]));b.addEventListener('click',()=>{pause();phase=i;render()});by('phases').append(b);nav.push(b)});
 by('play').addEventListener('click',()=>{if(playing){pause();return}if(round===2&&phase===5){round=1;phase=0;render()}playing=true;by('play').textContent='Ⅱ Szünet';by('play').setAttribute('aria-pressed','true');schedule()});
 by('prev').addEventListener('click',()=>{pause();jump(-1)});
 by('switchRound').addEventListener('click',()=>{pause();round=round===1?2:1;phase=0;render()});
 by('next').addEventListener('click',()=>{pause();jump(1)});
 document.querySelectorAll('[data-mode]').forEach(x=>x.addEventListener('click',()=>{pause();mode=x.dataset.mode;round=1;phase=3;render()}));
-by('viewer').addEventListener('keydown',e=>{if(e.altKey||e.ctrlKey||e.metaKey||e.shiftKey)return;if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();pause();jump(e.key==='ArrowRight'?1:-1)}});
+by('viewer').addEventListener('keydown',e=>{if(e.altKey||e.ctrlKey||e.metaKey||e.shiftKey||!e.target.closest('#szimulacio'))return;if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();pause();jump(e.key==='ArrowRight'?1:-1)}});
 small.addEventListener('change',()=>{redraw();render()});reduced.addEventListener('change',()=>{if(playing)pause()});
 redraw();render();
 </script>
