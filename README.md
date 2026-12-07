@@ -4,7 +4,7 @@
 
 ![AV² synthetic example: 8 of 8 tests pass, only 4 of 5 required business conditions are verified, and the advisory verdict is HOLD.](demos/av2-pr-evidence-at-a-glance.svg)
 
-**[Try the v1.0.0 Pilot](docs/PILOT-QUICKSTART.md)** · [Where AV² fits](docs/PILOT-RELATED-APPROACHES.md) · [Release notes](docs/PILOT-RELEASE.md)
+**[Try the pilot](docs/PILOT-QUICKSTART.md)** · [Download v1.1.0](https://github.com/kakoczkaroly/AV2-Adaptive-AI-Verification-and-Validation/releases/tag/v1.1.0) · [Where AV² fits](docs/PILOT-RELATED-APPROACHES.md) · [Release notes](docs/PILOT-RELEASE.md)
 
 **Keep your CI. Make it show what it actually proved.** AV² is both a QA methodology and a public reference implementation. Its independent QA strand runs beside delivery and checks not only the change, but also whether changes to QA itself leave important protections intact.
 
@@ -17,13 +17,19 @@
 
 **The graphic is a runnable synthetic example, not a production result.** Try it with Node.js 22+: `node examples/pr-evidence.mjs --markdown all-green`. Use the [pilot quickstart](docs/PILOT-QUICKSTART.md) for a first run and the [study](docs/AV2-STUDY.md#4-what-we-tested) for the private lab evidence and its limits.
 
-**New on main: [Optional mutation-testing pilot](experiments/mutation-testing/README.md)** · [Magyar kipróbálás](experiments/mutation-testing/QUICKSTART-HU.md). See a green suite miss a six-person booking boundary and a new test catch it. StrykerJS is separately installed, adds advisory information only, and is not required by AV².
+**[Optional mutation-testing pilot](experiments/mutation-testing/README.md)** · [Magyar kipróbálás](experiments/mutation-testing/QUICKSTART-HU.md). See a green suite miss a six-person booking boundary and a new test catch it. StrykerJS is separately installed, adds advisory information only, and is not required by AV².
 
 **Integration previews:** [GitHub Actions](integrations/github-actions/README.md) · [Azure DevOps](integrations/azure-pipelines/README.md) · [Jira/Xray](integrations/provider-adapters/README.md) · [Hosted pilot evidence and limits](docs/INTEGRATION-VALIDATION.md) · [Animált architektúra (HU)](https://kakoczkaroly.github.io/AV2-Adaptive-AI-Verification-and-Validation/architecture-hu.html). These are advisory examples: GitHub and Azure were exercised on hosted runners in private pilots; Jira/Xray is only fixture-tested.
 
 ### New in v1.1.0: A green test is not a current requirement
 
 Use one stable requirement ID and one canonical contract. AV² binds the independently reviewed assertion to the exact contract bytes and tested checkout. The real local decoder replay shows green-but-weak and green-but-old evidence held separately. [Try the replay and integration guide](docs/REQUIREMENT-TRACE.md).
+
+### On main: Evidence from separate app and test repositories
+
+[Use the optional two-checkout CLI](docs/MULTI-REPO-EVIDENCE.md) to record the application commit actually tested and the exact Git checkout that supplied the assertions. A green run from a different test checkout is held even if the assertion file is unchanged. No existing CI runner needs replacing; the current templates do not automatically collect this evidence.
+
+**Real browser replay:** on the old CryptPad build, the preview opened but the Next arrow did not switch files. On the fixed PR, the same Playwright test observed **A → B → A**. Selecting only the green preview-open check still yielded **HOLD**. This was our local replay on two public CryptPad revisions, not a CryptPad CI run or maintainer validation. [Run it yourself](examples/cryptpad/README.md) · [Results and build identities](https://github.com/kakoczkaroly/AV2-Adaptive-AI-Verification-and-Validation/pull/38).
 
 ## What would make you trust a green build?
 
@@ -81,6 +87,4 @@ Run `node examples/regression-continuity.mjs`: a weak test stays green even when
 
 [Propose your first integration](https://github.com/kakoczkaroly/AV2-Adaptive-AI-Verification-and-Validation/issues/2) · [Explore related communities](docs/INTEGRATIONS.md#candidate-integration-points-not-affiliations) · [Original v0.1 discussion](https://github.com/kakoczkaroly/AV2-Adaptive-AI-Verification-and-Validation/discussions/1)
 
-*Version 1.0.0 Pilot of the methodology and reference implementation by Károly Kakocz. No production connectors, managed AI service or deployment authority is shipped.*
-
-**Application and tests in separate repos?** [Bind evidence to both checkouts](docs/MULTI-REPO-EVIDENCE.md) using the optional advisory CLI mode.
+*Methodology and public reference implementation by Károly Kakocz. v1.1.0 is a tagged pilot; the two-checkout extension is newer and available on main. No production connectors, managed AI service or deployment authority is shipped.*

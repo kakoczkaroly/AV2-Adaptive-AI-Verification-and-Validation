@@ -13,3 +13,7 @@ The published tests use fixtures. A separate private hosted pilot exercised actu
 ## Optional: requirement trace (v1.1.0)
 
 Pass `--requirement-trace` to the advisory CLI to read the contract and mapped test blobs from the verified merge checkout. Use the [registry instructions](../../docs/REQUIREMENT-TRACE.md), a protected review registry and a trusted receipt collector. Do not enable this flag against the old policy JSON or take a registry from the PR. No workflow default or authorization changes.
+
+### Tests maintained in another Git repository
+
+The [optional CLI mode on main](../../docs/MULTI-REPO-EVIDENCE.md) can evaluate an application PR with test source from a separately checked-out repository. This template does not yet collect upstream test checkout identity automatically. Record both actual Git revisions in a trusted collector before using that mode; a green summary alone is not equivalent.

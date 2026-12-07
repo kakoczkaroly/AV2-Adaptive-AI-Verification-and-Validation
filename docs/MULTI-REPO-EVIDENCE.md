@@ -10,6 +10,8 @@ When CI tests a build from one Git checkout with tests from another, a green res
 | Two repository identifiers, plus the test commit that actually ran | `candidate.checkouts.applicationRepository`, `testRepository`, `testCheckout` |
 | The current contract text and reviewed test source | Regular tracked Git blobs, hashed with SHA-256 |
 
+**Availability:** on `main`, after the v1.1.0 pilot tag. Older release archives do not include this mode.
+
 ## Use it
 
 Use `framework/pr-evidence-cli.mjs` with two already available, trusted Git checkouts:
@@ -30,3 +32,5 @@ Use `--markdown` for a summary. Full SHA fields appear in JSON. The existing sin
 ## Functional target: CryptPad Drive
 
 [Issue #2402](https://github.com/cryptpad/cryptpad/issues/2402) and [PR #2403](https://github.com/cryptpad/cryptpad/pull/2403) describe a preview navigation regression. Two synthetic files, A and B, are enough: open A, click Next and see B, then click Previous and see A again. A test that simply sees the preview open does not prove that behavior. CryptPad maintains its [Playwright tests in a separate repository](https://github.com/cryptpad/e2e-test-suite). A locally authored replay using public code is not an upstream CI run, maintainer review, or evidence of adoption.
+
+The recorded [local replay](https://github.com/kakoczkaroly/AV2-Adaptive-AI-Verification-and-Validation/pull/38) gave HOLD for the older application's failed navigation, EVIDENCE_COMPLETE for the fixed build with the reviewed navigation assertion, and HOLD for the fixed build when only the green preview-open check was selected.

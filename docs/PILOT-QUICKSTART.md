@@ -1,4 +1,4 @@
-# AV² v1.0.0 Pilot: Start with one change
+# AV² pilot quickstart: Start with one change
 
 **Audience:** QA leads, platform engineers and teams shipping AI-assisted or human-written code.  
 **Time:** about ten minutes for the offline demo, then one real PR for an advisory trial.
@@ -44,3 +44,7 @@ The [integration previews](INTEGRATION-VALIDATION.md) and their public fixture t
 ## Optional v1.1.0 example
 
 Run `node examples/requirement-trace/replay.mjs` to see an actual test run distinguish stale, weak, failing and current evidence. See [the traceability guide](REQUIREMENT-TRACE.md). The original pilot remains available at v1.0.0.
+
+## Optional: real browser replay with a separate test checkout
+
+Use a **main** checkout and [the CryptPad instructions](../examples/cryptpad/README.md). Unlike the dependency-free fixtures above, this replay installs CryptPad and Playwright and starts a disposable local server. No CryptPad account on a live instance or special AV² API key is needed. See [the two-repository input contract](MULTI-REPO-EVIDENCE.md).
