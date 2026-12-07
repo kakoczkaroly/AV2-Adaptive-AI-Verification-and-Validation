@@ -1,5 +1,7 @@
 # AV² documentation
 
+**Architecture in code:** [Code-level design (EN)](https://kakoczkaroly.github.io/AV2-Adaptive-AI-Verification-and-Validation/low-level-design-en.html#code-architecture) · [Kódszintű műszaki terv (HU)](https://kakoczkaroly.github.io/AV2-Adaptive-AI-Verification-and-Validation/low-level-design-hu.html#code-architecture). See [target architecture](ARCHITECTURE.md) for the broader methodology and planned parts.
+
 - [Methodology](METHODOLOGY.md): the double helix, exact release rendezvous and assurance feedback loop.
 - [Adoption guide](ADOPTION-GUIDE.md): start with one reversible flow and your current tools.
 - [Integration and permissions](INTEGRATIONS.md): context, tool adapters, responsibilities and connections to practitioner communities.

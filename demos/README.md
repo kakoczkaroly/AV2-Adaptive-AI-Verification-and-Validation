@@ -1,5 +1,7 @@
 # Visual demos
 
+For the implementation rather than the animation, open the [Code-level design (EN)](https://kakoczkaroly.github.io/AV2-Adaptive-AI-Verification-and-Validation/low-level-design-en.html#code-architecture) · [Kódszintű műszaki terv (HU)](https://kakoczkaroly.github.io/AV2-Adaptive-AI-Verification-and-Validation/low-level-design-hu.html#code-architecture). It does not execute tests.
+
 - [Continuous release stream](av2-release-stream.html): two independent strands, six separate release rounds, and overlapping production observation. Toggle the held round: an affected candidate stops but the stream continues.
 - [Inside one turn](av2-loop.html): watch proposal challenge, early feedback, confirmation and regression. Try the regression and stale-evidence scenarios.
 

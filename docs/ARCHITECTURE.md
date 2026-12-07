@@ -1,5 +1,7 @@
 # AV² v0.4 · Concurrent agents and assurance
 
+> **Target versus current implementation.** The event router, admission service and release controller below are design targets. For the shipped advisory path, see [Code-level design (EN)](https://kakoczkaroly.github.io/AV2-Adaptive-AI-Verification-and-Validation/low-level-design-en.html#code-architecture) · [Kódszintű műszaki terv (HU)](https://kakoczkaroly.github.io/AV2-Adaptive-AI-Verification-and-Validation/low-level-design-hu.html#code-architecture). The diagrams show JavaScript ESM on Node.js 22+, Git-backed trace compilation, provider adapters and JSON/Markdown output. Existing CI runs tests; AV² does not grant release authority.
+
 Use a persistent event router with independent producer and assurance workers. There is no global BUILD → QA transition. A unit is a graph of artifacts and obligations, not a single status that makes QA wait for a handoff.
 
 | Component | Trigger and result | Authority boundary |
@@ -37,7 +39,7 @@ The [PR summary](PR-EVIDENCE.md) is a concrete read-only view over the target ev
 
 ## QA evolution and implementation status
 
-The QA strand consumes its own signals (missed faults, false holds, flaky checks and requirement changes). It proposes versioned suite changes and replays them on pinned product variants before review. Protect critical expectations, the current approved suite and the external holdout from the test writer. See [methodology](METHODOLOGY.md) and [integration design](INTEGRATIONS.md). This page describes the target architecture; the current [local prototype](../framework/README.md) implements receipt evaluation and QA replay, not agents, connectors or production deployment.
+The QA strand consumes its own signals (missed faults, false holds, flaky checks and requirement changes). It proposes versioned suite changes and replays them on pinned product variants before review. Protect critical expectations, the current approved suite and the external holdout from the test writer. See [methodology](METHODOLOGY.md) and [integration design](INTEGRATIONS.md). This section describes the target QA-evolution architecture. The current [core](../framework/README.md) implements evidence evaluation and QA replay; the separate [read-only adapter previews](INTEGRATION-VALIDATION.md) do not implement a production orchestrator, autonomous release authority or deployment.
 
 ## Regression continuity
 

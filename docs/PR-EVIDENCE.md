@@ -31,6 +31,10 @@ The example executes small assertions against fictional, hashed fixture bundles.
 
 In the separately runnable `all-green` fixture, eight assertions actually execute and pass; the reviewed test for compact bytes passes too. But the deliberately unsuitable nomination checks only that the body parses, so just **4 of 5 known applicable business criteria are verified** and the decision is **HOLD**. An unrelated profile criterion is out of scope. The numbers echo the pilot aggregate for illustration; the bundle and nominations are synthetic, with no Azure connection, AI inference or reviewer in the fixture.
 
+## Code-level flow
+
+[Code-level design (EN)](https://kakoczkaroly.github.io/AV2-Adaptive-AI-Verification-and-Validation/low-level-design-en.html#code-architecture) · [Kódszintű műszaki terv (HU)](https://kakoczkaroly.github.io/AV2-Adaptive-AI-Verification-and-Validation/low-level-design-hu.html#code-architecture) shows the CLI entry point, where Git and provider records enter, how the deterministic evaluator produces HOLD reasons, and where the human decision remains.
+
 ## Versioned evidence chains
 
 The JSON report includes a `rows[].evidenceChain` (version 1) per business condition. Markdown presents the same links with shortened hashes; use the full JSON values for comparisons.
