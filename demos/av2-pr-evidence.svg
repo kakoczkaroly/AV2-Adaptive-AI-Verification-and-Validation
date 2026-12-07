@@ -6,7 +6,7 @@
     <text x="54" y="64" fill="#6fe0cf" font-size="16" font-weight="700" letter-spacing="3">AV²  /  ADVISORY PR EVIDENCE</text>
     <text x="54" y="120" fill="#f3f7fc" font-size="38" font-weight="700">What does this green build prove?</text>
     <text x="54" y="158" fill="#c6d6e8" font-size="19">Scope + reviewed mapping + exact CI result → AV² evaluation</text>
-    <defs><marker id="branch" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5 0 10z" fill="#ffcd83"/></marker></defs><path d="M500 179V203M197 203H803" fill="none" stroke="#ffcd83" stroke-width="2"/><path d="M197 203V227 M500 203V227 M803 203V227" fill="none" stroke="#ffcd83" stroke-width="2" marker-end="url(#branch)"/>
+    <defs><marker id="branch" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5 0 10z" fill="#ffcd83"/></marker></defs><path d="M500 179V203M197 203H803" fill="none" stroke="#ffcd83" stroke-width="2"/><g fill="none" stroke="#ffcd83" stroke-width="2" marker-end="url(#branch)"><path d="M197 203V227"/><path d="M500 203V227"/><path d="M803 203V227"/></g>
     <g>
       <rect x="54" y="230" width="286" height="197" rx="15" fill="#163a3a" stroke="#43bfaa"/>
       <text x="75" y="270" fill="#86f0d7" font-size="22" font-weight="700">VERIFIED</text>
