@@ -26,6 +26,7 @@
 
 | Capability | What exists today |
 | --- | --- |
+| Bind tests from a separate repo | **Public main-branch CLI:** hold evidence recorded for a mismatched test checkout. A local CryptPad browser replay compares real app revisions; provider auto-collection is not included. [Guide](MULTI-REPO-EVIDENCE.md). |
 | Check release evidence | **Public demo:** evaluate versioned evidence against required checks. Return `ELIGIBLE` for the correct fixture, or `HOLD` for a failed, missing or mismatched mandatory check. No deployment authority. |
 | Check changes to the QA suite | **Public demo:** replay candidate suites against a fixed set of product variants. A suite that catches a new bug but misses an old one fails review. |
 | Combine test levels on a pull request | **Private GitHub lab:** one exact-revision verdict combined unit and browser results. A green unit run did not overrule a failing browser check. |
@@ -234,3 +235,9 @@ Two private same-repository GitHub PR runs exercised the live Actions path: curr
 ## v1.1.0 follow-up: tested assertion versus current contract
 
 Public GitHub feedback identified a missing link between an assertion and the applicable revision. The [functional decoder replay](REQUIREMENT-TRACE.md) produces a green final-output-only run on the wrong assertion, a HOLD for an old reviewed requirement revision, a failed timing assertion on the old implementation, and complete current evidence on the fixed implementation. This is a local, independently authored reference fixture, not third-party AV² adoption or a production validation.
+
+### Follow-up: same browser test, separate application and assertion revisions
+
+A [local Playwright replay](../examples/cryptpad/README.md) exercised the CryptPad Drive preview with two uploaded synthetic images in disposable instances. With the identical authored test checkout `67989a849da36bda249fb87a263cbf2605a8bc74`, the [base](https://github.com/cryptpad/cryptpad/commit/3a7021960499768dbe23024512c6fbebf973a585) opened the preview but showed A again after Next. The [PR head](https://github.com/cryptpad/cryptpad/commit/71685a003b37e53c4a9f1b030f80428293f760d1) showed A, then B, then A. Selecting only the green open check on the fixed checkout returned HOLD because that check was not reviewed for navigation. The [two-repository CLI](MULTI-REPO-EVIDENCE.md) also held a mismatched test checkout in the contract tests even when its assertion bytes were unchanged. [Recorded results](https://github.com/kakoczkaroly/AV2-Adaptive-AI-Verification-and-Validation/pull/38).
+
+This demonstrates a self-run external-code regression and checkout binding, not independent review by CryptPad, a hosted CryptPad CI run, or production adoption. Repository labels and checkout observations are supplied by a trusted collector; the advisory CLI does not authenticate the producer. The existing provider templates do not yet collect this pair automatically.

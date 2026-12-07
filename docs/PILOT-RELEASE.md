@@ -8,7 +8,7 @@
 
 **Evidence:** in one ordinary feature PR, Azure executed **8/8 passing tests**, while the model's final selections covered **4/5 checks** identified in a blind review by a separate AI. AV² reported the incomplete selection. This is a pilot result, not a general accuracy claim or human sign-off.
 
-**Try it:** unpack the source archive, then run `node examples/quote-assurance.mjs` (Node.js 22+, no dependencies). See the [pilot quickstart](docs/PILOT-QUICKSTART.md) and [working paper](docs/AV2-STUDY.md).
+**Try it:** unpack the source archive, then run `node examples/quote-assurance.mjs` (Node.js 22+, no dependencies). See the [pilot quickstart](PILOT-QUICKSTART.md) and [working paper](AV2-STUDY.md).
 
 **Bring one counterexample.** What green result would your pipeline accept that AV² should hold? Report one anonymised case, the expected result and what actually happened.
 
@@ -25,3 +25,7 @@ The [public integration previews and validation notes](INTEGRATION-VALIDATION.md
 ## v1.1.0 follow-up
 
 [Release scope and runnable verification](REQUIREMENT-TRACE.md): optional versioned requirement evidence and a functional decoder regression replay. The v1.0.0 pilot tag and results are unchanged.
+
+## Main branch after v1.1.0
+
+[Two-repository evidence](MULTI-REPO-EVIDENCE.md) is available on main, not in the v1.1.0 release archive. The [CryptPad replay](../examples/cryptpad/README.md) exercises the real browser flow on two app revisions with a separately versioned test checkout. This does not change the existing release tags or install a provider gate.

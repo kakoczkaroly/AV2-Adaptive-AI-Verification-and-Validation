@@ -6,6 +6,10 @@
 | Azure DevOps | [Observer template](../integrations/azure-pipelines/README.md) and [read adapter](../integrations/provider-adapters/README.md) | A manually initiated hosted observer bound the exact build, native job attempt and independently hashed package. A follow-up used a real Boards revision plus its matching Azure Test Run and result to verify **1/1 scoped condition**. It did not grade the full PR, run automatically on every PR, or approve merge/deploy. |
 | Jira Cloud / Xray Cloud | [Read adapter and fixtures](../integrations/provider-adapters/README.md) | Local API-shaped tests, including wrong candidate, changed requirement and non-terminal result. No live tenant has been verified. Server/Data Center is not covered. |
 
+## App and test code from two Git checkouts
+
+The optional [two-repository CLI](MULTI-REPO-EVIDENCE.md) reads the application and test Git revisions as separate inputs to an advisory evaluation. The [local CryptPad example](../examples/cryptpad/README.md) uses real Playwright observations and checks the application and test revisions separately. The public provider templates above do **not** yet gather the two-repository receipt automatically. No new hosted Azure, Jira or CryptPad deployment is implied.
+
 ## The end-to-end question
 
 Does a passing test result actually prove the requirement for the version about to be released?

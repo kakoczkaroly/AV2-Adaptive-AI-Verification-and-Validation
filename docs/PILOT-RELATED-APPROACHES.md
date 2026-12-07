@@ -20,3 +20,7 @@ No commercial head-to-head benchmark was run. This table describes emphasis, not
 ## Mutation testing alongside AV²
 
 StrykerJS measures whether a suite reacts to changed code. The optional AV² lab interprets one deliberately mapped mutation in business terms. It is not a competing mutation engine or a comparative benchmark. [Run the example](../experiments/mutation-testing/README.md).
+
+## A browser runner and AV² answer different questions
+
+[Playwright](https://playwright.dev/docs/intro) runs the browser assertions. AV² consumes their observations and can reject a green assertion as insufficient for one requirement or stale for one pair of Git checkouts. In [the CryptPad replay](../examples/cryptpad/README.md), Playwright detected A → B → A on the corrected build. AV² exposed why a weaker green open check was not evidence for navigation. Playwright and CI can already report metadata; this is a versioned QA decision using that input, not a claim that other tools cannot implement the same check.
