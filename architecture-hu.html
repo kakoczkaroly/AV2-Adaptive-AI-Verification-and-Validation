@@ -35,10 +35,10 @@ main{width:min(1260px,100%);margin:auto;padding:20px clamp(14px,4vw,48px) 40px}h
 .av2-arch-merge i:nth-child(2){left:50%}
 .av2-arch-merge i:nth-child(3){right:calc((100% - 28px)/6)}
 .av2-arch-merge b{left:calc((100% - 28px)/6);right:calc((100% - 28px)/6);top:18px;height:1px}
-.av2-arch-merge span{position:absolute;left:50%;top:15px;transform:translateX(-50%);font-size:1.28rem}
+.av2-arch-merge span{position:absolute;left:50%;top:18px;height:24px;width:2px;background:currentColor;transform:translateX(-50%);font-size:0}.av2-arch-merge span::after{content:"";position:absolute;bottom:0;left:-4px;border:5px solid transparent;border-top-color:currentColor;transform:translateY(50%)}
 .av2-arch-evaluator{max-width:810px;margin:auto;background:linear-gradient(120deg,#193c3f,#122b36);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);align-items:center;gap:13px 20px}
 .av2-arch-evaluator h3{font-size:clamp(1.23rem,2.6vw,1.53rem);margin-bottom:0}
-.av2-arch-down,.av2-arch-next{display:grid;place-items:center;color:var(--arch-mint);font-size:1.28rem;line-height:1}
+.av2-arch-down,.av2-arch-next{display:grid;place-items:center;color:var(--arch-gold);font-size:1.28rem;line-height:1}
 .av2-arch-down{height:31px}
 .av2-arch-next::before{content:"→"}
 .av2-arch-outputs{max-width:810px;margin:auto;display:grid;grid-template-columns:minmax(0,1fr) 36px minmax(0,1fr)}
@@ -51,7 +51,7 @@ main{width:min(1260px,100%);margin:auto;padding:20px clamp(14px,4vw,48px) 40px}h
 @media(max-width:670px){
  .av2-arch-header{display:block}.av2-arch-badge{display:none}
  .av2-arch-feeds{grid-template-columns:minmax(0,1fr);gap:8px}
- .av2-arch-merge{height:34px}.av2-arch-merge i,.av2-arch-merge b{display:none}.av2-arch-merge span{top:0}
+ .av2-arch-merge{height:34px}.av2-arch-merge i,.av2-arch-merge b{display:none}.av2-arch-merge span{top:3px}
  .av2-arch-evaluator,.av2-arch-outputs{grid-template-columns:minmax(0,1fr)}
  .av2-arch-evaluator{gap:7px}.av2-arch-next{height:28px}.av2-arch-next::before{content:"↓"}
 }
@@ -61,7 +61,7 @@ main{width:min(1260px,100%);margin:auto;padding:20px clamp(14px,4vw,48px) 40px}h
 <body><main id="viewer">
 <header class="mast"><div class="word">AV²</div><small>Adaptive AI Verification and Validation</small></header>
 <section class="overview" aria-labelledby="page-title">
-<div class="intro"><div><p class="kicker">Adaptive AI Verification and Validation</p><h1 id="page-title">Mit bizonyít valójában egy zöld teszt?</h1><p class="lede">Az AV² egy AI-támogatott minőségbiztosítási módszertan és kipróbálható eszköz. A fejlesztés és a független minőségbiztosítás párhuzamosan halad: a QA már a változtatás közben vizsgálja, hogyan lehet bizonyítani, hogy a megvalósítás tényleg megfelel a követelménynek.</p></div><span class="badge">AV² v1.1.0 · nyilvános pilot</span></div>
+<div class="intro"><div><p class="kicker">Adaptive AI Verification and Validation</p><h1 id="page-title">Mit bizonyít valójában egy zöld teszt?</h1><p class="lede">Az AV² egy AI-támogatott minőségbiztosítási módszertan és kipróbálható eszköz. A fejlesztés és a független minőségbiztosítás párhuzamosan halad: a QA már a változtatás közben vizsgálja, hogyan lehet bizonyítani, hogy a megvalósítás tényleg megfelel a követelménynek.</p></div><span class="badge">AV² · nyilvános pilot</span></div>
 <div class="overview-grid">
   <article><span class="kicker">Interaktív bemutató</span><h2>Kövesd végig két változtatás történetét</h2><p>Egy szövegfeldolgozó hibás adatnál túl későn jelez. Az első körben a zöld teszt ezt nem veszi észre, ezért a QA pontosítja. A második változtatásnál ugyanaz a jóváhagyott teszt már megfogja a visszatérő hibát.</p><a href="#szimulacio">A kettős spirál animációja ↓</a></article>
   <article><span class="kicker">Rendszerkép</span><h2>Nézd meg, hogyan áll össze a bizonyíték</h2><p>A külön architektúraábra megmutatja, honnan érkezik a követelmény és a teszteredmény, mit ellenőriz az AV², és hol dönt az ember.</p><a href="#architektura">Az architektúra ábrája ↓</a> · <a href="./low-level-design-hu.html">Műszaki terv (LLD) →</a></article>
@@ -73,10 +73,10 @@ main{width:min(1260px,100%);margin:auto;padding:20px clamp(14px,4vw,48px) 40px}h
 <div class="toolbar"><div class="legend" aria-label="Jelmagyarázat"><span style="--c:var(--dev)">Fejlesztés</span><span style="--c:var(--qa)">Független QA</span><span class="link" style="--c:var(--gold)">A két szál közötti átadás</span></div><div class="controls"><button id="prev" aria-label="Előző állomás">←</button><button id="play" aria-pressed="false">▶︎ Lejátszás</button><button id="next" aria-label="Következő állomás">→</button><span class="round" id="counter">1. kör · 1/6</span></div></div>
 <div class="graphic"><svg id="helix" viewBox="0 0 900 255" role="img" aria-labelledby="visualTitle visualDesc"><title id="visualTitle">A fejlesztés és a független QA kettős spirálja</title><desc id="visualDesc">Két ellentétesen csavarodó szál halad balról jobbra. A köztük lévő fokok átadást jelentenek. Az arany nyíl mutatja, hová kerül vissza a javítandó feladat vagy a jóváhagyott teszt.</desc>
 <defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M1 1L7 4L1 7" fill="none" stroke="#ffcd83" stroke-width="1.5"/></marker></defs>
-<g id="guides"></g><g id="rungs"></g><g id="depth"></g><g id="front"></g><path id="loop" class="feedback-line" marker-end="url(#arrow)"/><g id="labels"></g>
+<g id="guides"></g><g id="rungs"></g><g id="depth"></g><g id="front"></g><path id="loop" class="feedback-line" marker-end="url(#arrow)"/><g id="labels"></g><text id="routeLabel" class="coil-label" fill="#ffcd83" text-anchor="middle" visibility="hidden"></text>
 <circle id="returndot" class="dot" r="5.5" fill="#ffcd83" visibility="hidden"/><circle id="devdot" class="dot" r="7" fill="#8cb9ff"/><circle id="qadot" class="dot" r="7" fill="#68e6c1"/></svg></div>
 <noscript>Az animációhoz JavaScript szükséges. A rendszer felépítése az alábbi álló ábrán enélkül is követhető.</noscript>
-<div class="caption"><span><b>Arany összekötő:</b> mit ad át ezen a ponton a fejlesztés vagy a QA?</span><span id="route">A két szál ugyanabból a követelményből indul.</span><button class="round-link" id="switchRound" type="button">2. kör: az új változtatás →</button></div>
+<div class="caption"><span><b>Arany összekötő:</b> az aktuális átadás. Az íves nyíl megnevezi, ki kapja meg a visszajelzést.</span><span id="route">A két szál ugyanabból a követelményből indul.</span><button class="round-link" id="switchRound" type="button">2. kör: az új változtatás →</button></div>
 <nav class="phase-nav" id="phases" aria-label="A spirál hat állomása"></nav>
 </div>
 <div class="board">
@@ -104,17 +104,17 @@ main{width:min(1260px,100%);margin:auto;padding:20px clamp(14px,4vw,48px) 40px}h
       <article class="av2-arch-card">
         <p class="av2-arch-label">Mit kell igazolni?</p>
         <h3>Követelmény és módosítás</h3>
-        <p>A pull request (PR) megmutatja, mi változott. A kijelölt forrás rögzíti a követelmény azonosítóját és aktuális szövegét.</p>
+        <p>A PR megadja a jelölt változást és a módosított fájlokat. A kijelölt követelményforrás a független QA-szabályzat bemenete.</p>
+      </article>
+      <article class="av2-arch-card av2-arch-qa">
+        <p class="av2-arch-label">Mit bizonyít a teszt?</p>
+        <h3>Független QA-felülvizsgálat</h3>
+        <p>A QA a követelmény verziójához köti a jóváhagyott tesztállítást. A kiválasztási terv ezzel vethető össze. Az AI javasolhat, de nem hagy jóvá.</p>
       </article>
       <article class="av2-arch-card">
         <p class="av2-arch-label">Mi futott le?</p>
         <h3>CI és teszteredmény</h3>
         <p>A CI rögzíti a futás azonosítóját, a teszteredményt és azt, hogy ténylegesen melyik commitot tesztelte. Ez eltérhet a PR utolsó commitjától.</p>
-      </article>
-      <article class="av2-arch-card av2-arch-qa">
-        <p class="av2-arch-label">Mit bizonyít a teszt?</p>
-        <h3>Független QA-felülvizsgálat</h3>
-        <p>A QA jóváhagyja, hogy a tesztben szereplő konkrét ellenőrzés alkalmas-e a feltétel igazolására. Az AI javasolhat tesztet, de nem hagyja jóvá.</p>
       </article>
     </div>
     <div class="av2-arch-merge" aria-hidden="true"><i></i><i></i><i></i><b></b><span>↓</span></div>
@@ -144,7 +144,7 @@ main{width:min(1260px,100%);margin:auto;padding:20px clamp(14px,4vw,48px) 40px}h
     <figcaption class="av2-arch-loop">
       <span class="av2-arch-loop-icon" aria-hidden="true">↶</span>
       <div><strong>Visszacsatolás a következő PR-ra</strong>
-      <p>A jóváhagyott új teszt bekerülhet a regressziós készletbe, hogy egy későbbi módosítás ne hozza vissza észrevétlenül ugyanazt a hibát.</p></div>
+      <p><b>Hibás viselkedés → fejlesztés.</b> Alkalmatlan tesztállítás → QA. Régi vagy hiányzó futás → CI. A függetlenül jóváhagyott új teszt a következő PR regressziós készletébe kerülhet; a régi futási eredmény nem öröklődik.</p></div>
     </figcaption>
   </figure>
 </section>
@@ -186,7 +186,7 @@ function fmt(p){return p[0].toFixed(2)+' '+p[1].toFixed(2)}
 function redraw(){
  const mobile=small.matches;
  svg.setAttribute('viewBox',mobile?'0 0 390 374':'0 0 900 255');
- by('visualDesc').textContent=mobile?'Két szál halad fentről lefelé. Az arany fok az aktuális átadás; az íves nyíl a következő körre mutat.':'Két szál halad balról jobbra. Az arany fok az aktuális átadás; az íves nyíl a következő körre mutat.';
+ by('visualDesc').textContent=mobile?'Két szál halad fentről lefelé. Az arany fok az aktuális állomást jelöli; az íves nyíl felirata megnevezi a visszajelzés címzettjét.':'Két szál halad balról jobbra. Az arany fok az aktuális állomást jelöli; az íves nyíl felirata megnevezi a visszajelzés címzettjét.';
  for(const id of ['guides','rungs','depth','front','labels'])by(id).replaceChildren();
  for(let i=0;i<6;i++){
   const t=i+.25,a=point(t,1),b=point(t,-1);
@@ -211,16 +211,35 @@ function paintGraphic(t){
  for(const [k,v] of Object.entries({x1:a[0],y1:a[1],x2:b[0],y2:b[1]}))activeLine.setAttribute(k,v);
 }
 function loopPath(){
- const destination=round===2?1.25:phase===5?.25:mode==='stale'?2.25:mode==='ready'?.25:1.25, to=point(destination,round===2||(phase!==5&&mode==='stale')?1:-1), end=point(5.35,-1);
- by('loop').setAttribute('d',small.matches?'M'+fmt(end)+' C370 '+end[1]+' 370 '+to[1]+' '+fmt(to):'M'+fmt(end)+' C865 249 '+to[0]+' 246 '+fmt(to));
- by('loop').classList.toggle('route',phase>=4);
- by('loop').setAttribute('visibility',phase>=3?'visible':'hidden');
+ const loop=by('loop'), label=by('routeLabel'), mobile=small.matches;
+ // Each return starts at the active QA-side checkpoint, never at a later phase.
+ const from=point(phase+.25,-1);
+ let route=null;
+ if(phase>=3){
+   if(round===1&&phase===5) route={key:'next-qa',name:'Következő kör · QA',to:point(.25,-1)};
+   else if(round===2&&phase===5) route={key:'keep-regression',name:'Következő kör · QA',to:point(.25,-1)};
+   else if(round===2) route={key:'development',name:'Fejlesztés · kódjavítás',to:point(1.25,1)};
+   else if(mode==='weak') route={key:'qa',name:'QA · teszt javítása',to:point(1.25,-1)};
+   else if(mode==='stale') route={key:'ci',name:'CI · friss futás',to:mobile?[286,36+2.25*57]:[60+2.25*148,220]};
+   else route={key:'human',name:'Emberi kiadási döntés',to:mobile?[292,36+4.25*57]:[60+4.25*148,220]};
+ }
+ const visible=route?'visible':'hidden';
+ for(const item of [loop,label])item.setAttribute('visibility',visible);
+ if(!route){delete loop.dataset.target;return}
+ const {to}=route;
+ loop.dataset.target=route.key;
+ loop.setAttribute('d',mobile?'M'+fmt(from)+' C367 '+from[1]+' 367 '+to[1]+' '+fmt(to):'M'+fmt(from)+' C'+from[0]+' 226 '+to[0]+' 227 '+fmt(to));
+ label.textContent=route.name;
+ label.setAttribute('x',mobile?195:450);
+ label.setAttribute('y',mobile?364:248);
+ loop.classList.toggle('route',phase>=4);
 }
 function render(){
  const d=(round===1?phases:nextPhases)[phase], second=round===2;
  const m=second?(phase<2?inherited:recurrence):(phase<3?before:phase===5?modes.ready:modes[mode]);
- const route=phase<3?'A két szál a változtatáson párhuzamosan dolgozik.':second?'Vissza a fejlesztéshez: a jóváhagyott teszt megfogta a hibát.':m.route;
+ const route=phase<3?'A két szál a változtatáson párhuzamosan dolgozik.':phase===5?(second?'A teszt megmarad, de a kód HOLD-on van a friss javítási futásig.':'A javított példában friss, jóváhagyott futás igazolja a feltételt; csak a teszt kerül át a következő körbe.'):second?'Vissza a fejlesztéshez: a jóváhagyott teszt megfogta a hibát.':mode==='ready'?'Az AV²-riport az emberi kiadási döntés bemenete.':m.route;
  by('counter').textContent=round+'. kör · '+(phase+1)+'/6';
+ by('prev').disabled=round===1&&phase===0;by('next').disabled=round===2&&phase===5;
  by('switchRound').textContent=second?'← Vissza az 1. körre':'2. kör: az új változtatás →';
  for(const [id,str] of [['stageLabel',round+'. kör · 0'+(phase+1)+' / '+d[0]],['stage',d[1]],['devText',d[2]],['qaText',d[3]],['handoff',d[4]],['route',route],['verdict',m.verdict],['reason',m.reason],['outcome',m.outcome],['feedback',m.feedback]]) by(id).textContent=str;
  by('status').dataset.kind=m.verdict==='EVIDENCE_COMPLETE'?'ready':m.verdict==='HOLD'?'hold':'pending';
@@ -229,10 +248,10 @@ function render(){
  paintGraphic(phase+.25);loopPath();
 }
 function pause(){playing=false;by('returndot').setAttribute('visibility','hidden');cancelAnimationFrame(raf);clearTimeout(timer);by('play').textContent='▶︎ Lejátszás';by('play').setAttribute('aria-pressed','false')}
-function jump(delta){let pos=(round-1)*6+phase+delta;pos=(pos+12)%12;round=Math.floor(pos/6)+1;phase=pos%6;render()}
+function jump(delta){let pos=Math.max(0,Math.min(11,(round-1)*6+phase+delta));round=Math.floor(pos/6)+1;phase=pos%6;render()}
 function tick(now){if(!playing)return; const p=Math.min(1,(now-started)/2600);paintGraphic(phase+.25+p*.65);
  const back=by('returndot'), loop=by('loop');
- if(phase===5){const pt=loop.getPointAtLength(loop.getTotalLength()*p);
+ if(phase>=3&&loop.dataset.target){const pt=loop.getPointAtLength(loop.getTotalLength()*p);
    back.setAttribute('cx',pt.x);back.setAttribute('cy',pt.y);back.setAttribute('visibility','visible');
  }else back.setAttribute('visibility','hidden');
  raf=requestAnimationFrame(tick)}

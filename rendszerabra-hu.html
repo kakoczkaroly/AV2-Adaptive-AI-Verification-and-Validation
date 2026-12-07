@@ -26,10 +26,10 @@
 .av2-arch-merge i:nth-child(2){left:50%}
 .av2-arch-merge i:nth-child(3){right:calc((100% - 28px)/6)}
 .av2-arch-merge b{left:calc((100% - 28px)/6);right:calc((100% - 28px)/6);top:18px;height:1px}
-.av2-arch-merge span{position:absolute;left:50%;top:15px;transform:translateX(-50%);font-size:1.28rem}
+.av2-arch-merge span{position:absolute;left:50%;top:18px;height:24px;width:2px;background:currentColor;transform:translateX(-50%);font-size:0}.av2-arch-merge span::after{content:"";position:absolute;bottom:0;left:-4px;border:5px solid transparent;border-top-color:currentColor;transform:translateY(50%)}
 .av2-arch-evaluator{max-width:810px;margin:auto;background:linear-gradient(120deg,#193c3f,#122b36);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);align-items:center;gap:13px 20px}
 .av2-arch-evaluator h3{font-size:clamp(1.23rem,2.6vw,1.53rem);margin-bottom:0}
-.av2-arch-down,.av2-arch-next{display:grid;place-items:center;color:var(--arch-mint);font-size:1.28rem;line-height:1}
+.av2-arch-down,.av2-arch-next{display:grid;place-items:center;color:var(--arch-gold);font-size:1.28rem;line-height:1}
 .av2-arch-down{height:31px}
 .av2-arch-next::before{content:"→"}
 .av2-arch-outputs{max-width:810px;margin:auto;display:grid;grid-template-columns:minmax(0,1fr) 36px minmax(0,1fr)}
@@ -42,7 +42,7 @@
 @media(max-width:670px){
  .av2-arch-header{display:block}.av2-arch-badge{display:none}
  .av2-arch-feeds{grid-template-columns:minmax(0,1fr);gap:8px}
- .av2-arch-merge{height:34px}.av2-arch-merge i,.av2-arch-merge b{display:none}.av2-arch-merge span{top:0}
+ .av2-arch-merge{height:34px}.av2-arch-merge i,.av2-arch-merge b{display:none}.av2-arch-merge span{top:3px}
  .av2-arch-evaluator,.av2-arch-outputs{grid-template-columns:minmax(0,1fr)}
  .av2-arch-evaluator{gap:7px}.av2-arch-next{height:28px}.av2-arch-next::before{content:"↓"}
 }
@@ -65,17 +65,17 @@
       <article class="av2-arch-card">
         <p class="av2-arch-label">Mit kell igazolni?</p>
         <h3>Követelmény és módosítás</h3>
-        <p>A pull request (PR) megmutatja, mi változott. A kijelölt forrás rögzíti a követelmény azonosítóját és aktuális szövegét.</p>
+        <p>A PR megadja a jelölt változást és a módosított fájlokat. A kijelölt követelményforrás a független QA-szabályzat bemenete.</p>
+      </article>
+      <article class="av2-arch-card av2-arch-qa">
+        <p class="av2-arch-label">Mit bizonyít a teszt?</p>
+        <h3>Független QA-felülvizsgálat</h3>
+        <p>A QA a követelmény verziójához köti a jóváhagyott tesztállítást. A kiválasztási terv ezzel vethető össze. Az AI javasolhat, de nem hagy jóvá.</p>
       </article>
       <article class="av2-arch-card">
         <p class="av2-arch-label">Mi futott le?</p>
         <h3>CI és teszteredmény</h3>
         <p>A CI rögzíti a futás azonosítóját, a teszteredményt és azt, hogy ténylegesen melyik commitot tesztelte. Ez eltérhet a PR utolsó commitjától.</p>
-      </article>
-      <article class="av2-arch-card av2-arch-qa">
-        <p class="av2-arch-label">Mit bizonyít a teszt?</p>
-        <h3>Független QA-felülvizsgálat</h3>
-        <p>A QA jóváhagyja, hogy a tesztben szereplő konkrét ellenőrzés alkalmas-e a feltétel igazolására. Az AI javasolhat tesztet, de nem hagyja jóvá.</p>
       </article>
     </div>
     <div class="av2-arch-merge" aria-hidden="true"><i></i><i></i><i></i><b></b><span>↓</span></div>
@@ -105,7 +105,7 @@
     <figcaption class="av2-arch-loop">
       <span class="av2-arch-loop-icon" aria-hidden="true">↶</span>
       <div><strong>Visszacsatolás a következő PR-ra</strong>
-      <p>A jóváhagyott új teszt bekerülhet a regressziós készletbe, hogy egy későbbi módosítás ne hozza vissza észrevétlenül ugyanazt a hibát.</p></div>
+      <p><b>Hibás viselkedés → fejlesztés.</b> Alkalmatlan tesztállítás → QA. Régi vagy hiányzó futás → CI. A függetlenül jóváhagyott új teszt a következő PR regressziós készletébe kerülhet; a régi futási eredmény nem öröklődik.</p></div>
     </figcaption>
   </figure>
 </section>
