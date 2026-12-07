@@ -61,3 +61,7 @@ node framework/pr-evidence-cli.mjs REGISTRY.json PACKET.json --trace-root=/path/
 A trusted collector can import `gitTraceReader`, `compileRequirementTrace` and the existing `policyDigest` to prepare a bound packet. For the existing [GitHub advisory template](../integrations/github-actions/README.md), pass `--requirement-trace` to its collector and supply the protected registry instead of the legacy policy. The observer retains its existing merge-parent and artifact checks. The option is off by default. Existing v1 policies work unchanged. The portable CLI can consume independently collected evidence from other CI systems; this preview does not certify hosted Azure or Jira/Xray wiring for this new feature.
 
 This is report-only: no merge approval, deployment authorization, signature verification for this opt-in registry, or automated judgement of test adequacy. Keep the protected evidence workflow separate if signed CI/reviewer provenance is required. `EVIDENCE_COMPLETE` means the supplied, reviewed assertion and current evidence fit the particular scoped criterion; it is not universal test coverage or certification.
+
+## Separate test repository
+
+Use the [version 2 registry and separate checkout evidence](MULTI-REPO-EVIDENCE.md) when CI pulls browser tests from a different Git repository. The original single-repository mode is unchanged.

@@ -82,3 +82,5 @@ Run `node examples/regression-continuity.mjs`: a weak test stays green even when
 [Propose your first integration](https://github.com/kakoczkaroly/AV2-Adaptive-AI-Verification-and-Validation/issues/2) · [Explore related communities](docs/INTEGRATIONS.md#candidate-integration-points-not-affiliations) · [Original v0.1 discussion](https://github.com/kakoczkaroly/AV2-Adaptive-AI-Verification-and-Validation/discussions/1)
 
 *Version 1.0.0 Pilot of the methodology and reference implementation by Károly Kakocz. No production connectors, managed AI service or deployment authority is shipped.*
+
+**Application and tests in separate repos?** [Bind evidence to both checkouts](docs/MULTI-REPO-EVIDENCE.md) using the optional advisory CLI mode.

@@ -22,3 +22,5 @@ Runnable test-of-tests example, setup and limits [Run the example](../experiment
 [GitHub Actions, Azure DevOps and Jira/Xray](INTEGRATION-VALIDATION.md) distinguishes hosted observations from locally tested templates.
 
 - [Versioned requirement evidence (v1.1.0)](REQUIREMENT-TRACE.md): prevent a green run against the wrong requirement revision from counting as evidence.
+
+- [Multi-repository evidence](MULTI-REPO-EVIDENCE.md): bind the app build and independently checked-out test suite to the same report.

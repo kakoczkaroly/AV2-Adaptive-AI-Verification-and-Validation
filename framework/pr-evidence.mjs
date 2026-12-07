@@ -24,12 +24,28 @@ function validPolicy(policy) {
         bounded(t.assertion) && sha(t.testSha256)) && unique(c.reviewed, 'test')) && unique(policy.criteria, 'id');
 }
 
+const repoId = x => typeof x === 'string' && /^[a-zA-Z0-9][a-zA-Z0-9_.-]{0,99}\/[a-zA-Z0-9][a-zA-Z0-9_.-]{0,99}$/.test(x);
+export const validCheckouts = x => record(x) && repoId(x.applicationRepository) &&
+  repoId(x.testRepository) && x.applicationRepository.toLowerCase() !== x.testRepository.toLowerCase() &&
+  gitSha(x.testCheckout);
+
 function validCandidate(c) {
-  return record(c) && id(c.pr) && gitSha(c.head) && gitSha(c.tested) && sha(c.artifact);
+  return record(c) && id(c.pr) && gitSha(c.head) && gitSha(c.tested) && sha(c.artifact) &&
+    (c.checkouts === undefined || validCheckouts(c.checkouts));
+}
+
+function sameCheckouts(a, b) {
+  if (a === undefined || b === undefined) return a === b;
+  return validCheckouts(a) && validCheckouts(b) &&
+    ['applicationRepository', 'testRepository', 'testCheckout'].every(k => a[k] === b[k]);
+}
+
+function sameApplication(a, b) {
+  return record(b) && ['pr', 'head', 'tested', 'artifact'].every(k => a[k] === b[k]);
 }
 
 function sameCandidate(a, b) {
-  return validCandidate(b) && ['pr', 'head', 'tested', 'artifact'].every(k => a[k] === b[k]);
+  return validCandidate(b) && sameApplication(a, b) && sameCheckouts(a.checkouts, b.checkouts);
 }
 
 const states = new Set(['PASS', 'FAIL', 'SKIPPED', 'ERROR']);
@@ -37,7 +53,8 @@ const validResult = row => record(row) && id(row.test) && sha(row.testSha256) &&
 
 function bindingProblem(candidate, digest, supplied) {
   if (!record(supplied)) return null;
-  if (!sameCandidate(candidate, supplied.candidate)) return 'WRONG_CANDIDATE';
+  if (!sameApplication(candidate, supplied.candidate)) return 'WRONG_CANDIDATE';
+  if (!sameCheckouts(candidate.checkouts, supplied.candidate.checkouts)) return 'WRONG_TEST_CHECKOUT';
   if (supplied.policySha256 !== digest) return 'WRONG_POLICY';
   return null;
 }
@@ -63,6 +80,7 @@ function nextAction(cause, alternative) {
   if (cause === 'MISSING_TEST_SELECTION') return 'Select and explain a reviewed assertion for this criterion.';
   if (cause === 'UNREVIEWED_SELECTION') return 'Select an assertion reviewed for this criterion, or independently review a new one.';
   if (cause === 'WRONG_CANDIDATE') return 'Collect the plan and execution evidence for this exact PR head, tested commit, and artifact.';
+  if (cause === 'WRONG_TEST_CHECKOUT') return 'Collect the plan and execution evidence for the exact application and test repositories and test checkout.';
   if (cause === 'WRONG_POLICY') return 'Regenerate the evidence against the current reviewed policy and requirement revisions.';
   if (['TEST_NOT_RUN', 'TEST_SKIPPED'].includes(cause)) return 'Run the reviewed assertion on this candidate and attach the result.';
   if (cause === 'TEST_ASSERTION_VERSION_MISMATCH') return 'Run the reviewed assertion revision or review the updated assertion first.';
@@ -79,6 +97,7 @@ export function assessPrEvidence(packet, policy) {
   if (!validPolicy(policy)) return invalid('INVALID_POLICY');
   if (!record(packet) || packet.version !== 1 || !validCandidate(packet.candidate))
     return invalid('INVALID_CANDIDATE');
+  if (!sameCheckouts(policy.checkouts, packet.candidate.checkouts)) return invalid('INVALID_CHECKOUT_POLICY_BINDING');
   const digest = policyDigest(policy);
   const { candidate, changes, plan, run } = packet;
   const scopeReady = record(changes) && changes.complete === true &&
@@ -140,7 +159,10 @@ export function assessPrEvidence(packet, policy) {
         outcome: result.status, observedAssertionSha256: result.testSha256,
         assertionMatchesReview: reviewed ? result.testSha256 === reviewed.testSha256 : null
       } : null,
-      testedBuild: result ? { testedCommit: run.candidate.tested, artifactSha256: run.candidate.artifact } : null,
+      testedBuild: result ? {
+        testedCommit: run.candidate.tested, artifactSha256: run.candidate.artifact,
+        ...(candidate.checkouts ? { ...candidate.checkouts } : {})
+      } : null,
       assurance: { status, reason, bindingIssue }
     };
     return {
@@ -202,7 +224,9 @@ export function prEvidenceMarkdown(report) {
     '**' + report.decision + '** · This report cannot approve a merge or deployment.', '',
     ...(c ? ['PR: ' + md(c.pr) + ' · Head: ' + md(c.head) + ' · Tested: ' + md(c.tested),
       'Artifact SHA-256: ' + md(c.artifact) + ' · Run: ' + md(report.runId),
-      'Plan identity: ' + md(report.planBinding) + ' · Run identity: ' + md(report.runBinding), ''] : []),
+      'Plan identity: ' + md(report.planBinding) + ' · Run identity: ' + md(report.runBinding),
+      ...(c.checkouts ? ['Application repository: ' + md(c.checkouts.applicationRepository),
+        'Test repository: ' + md(c.checkouts.testRepository) + ' · Test checkout: ' + md(c.checkouts.testCheckout)] : []), ''] : []),
     ...(report.coverage ? [
       'Business evidence: **' + report.coverage.verified + '/' + report.coverage.applicable + '** known applicable verified · ' +
         report.coverage.outOfScope + ' out of scope · ' + report.coverage.unknown + ' unknown impact.',
