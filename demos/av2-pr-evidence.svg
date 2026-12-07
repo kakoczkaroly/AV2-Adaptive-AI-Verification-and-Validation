@@ -1,12 +1,12 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1000" height="510" viewBox="0 0 1000 510" role="img" aria-labelledby="title description">
-  <title id="title">AV² PR evidence: three different meanings of a green build</title>
-  <desc id="description">An independently reviewed rule, selected assertion and exact CI run produce one of three advisory outcomes: verified, not applicable or hold.</desc>
+  <title id="title">AV² PR evidence: criterion outcomes, not a build verdict</title>
+  <desc id="description">Scope, independent QA mapping and current CI evidence enter the AV² evaluator. Each criterion is verified, not applicable or on hold.</desc>
   <rect x="1" y="1" width="998" height="508" rx="26" fill="#101b2c" stroke="#30455b" stroke-width="2"/>
   <g font-family="system-ui, sans-serif">
     <text x="54" y="64" fill="#6fe0cf" font-size="16" font-weight="700" letter-spacing="3">AV²  /  ADVISORY PR EVIDENCE</text>
     <text x="54" y="120" fill="#f3f7fc" font-size="38" font-weight="700">What does this green build prove?</text>
-    <text x="54" y="158" fill="#c6d6e8" font-size="19">Changed business criterion → reviewed assertion → exact CI run</text>
-    <path d="M500 180v27M197 226v-19h606v19M500 207v19" fill="none" stroke="#5d7b97" stroke-width="2"/>
+    <text x="54" y="158" fill="#c6d6e8" font-size="19">Scope + reviewed mapping + exact CI result → AV² evaluation</text>
+    <defs><marker id="branch" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5 0 10z" fill="#ffcd83"/></marker></defs><path d="M500 179V203M197 203H803" fill="none" stroke="#ffcd83" stroke-width="2"/><g fill="none" stroke="#ffcd83" stroke-width="2" marker-end="url(#branch)"><path d="M197 203V227"/><path d="M500 203V227"/><path d="M803 203V227"/></g>
     <g>
       <rect x="54" y="230" width="286" height="197" rx="15" fill="#163a3a" stroke="#43bfaa"/>
       <text x="75" y="270" fill="#86f0d7" font-size="22" font-weight="700">VERIFIED</text>
@@ -16,7 +16,7 @@
     <g>
       <rect x="357" y="230" width="286" height="197" rx="15" fill="#23374d" stroke="#80a8cc"/>
       <text x="378" y="270" fill="#c4e0fa" font-size="22" font-weight="700">NOT APPLICABLE</text>
-      <text x="378" y="310" fill="#f1f7fd" font-size="17">Profile behaviour is out of scope.</text>
+      <text x="378" y="310" fill="#f1f7fd" font-size="17">Trusted scope excludes this rule.</text>
       <text x="378" y="337" fill="#f1f7fd" font-size="17">Skipped is not a pass.</text>
     </g>
     <g>
