@@ -4,9 +4,11 @@ AV² is an assurance layer alongside human or agent-written development. Its tar
 
 ## What exists today
 
+[Code-level design (EN)](https://kakoczkaroly.github.io/AV2-Adaptive-AI-Verification-and-Validation/low-level-design-en.html#code-architecture) · [Kódszintű műszaki terv (HU)](https://kakoczkaroly.github.io/AV2-Adaptive-AI-Verification-and-Validation/low-level-design-hu.html#code-architecture) shows how trusted inputs travel through the optional Git trace compiler and the mandatory evidence classifier. See [integration validation](INTEGRATION-VALIDATION.md) for which provider paths were hosted versus fixture-tested.
+
 The dependency-free Node CLI takes a local JSON candidate/report packet and an independent policy file. It checks exact artifact identity, contract and suite versions, report source label, required cases and observed values. It returns an explainable `ELIGIBLE` or `HOLD`. It does not connect to your tracker, run your CI or deploy. The fictional fixture runner generates a packet and exercises the same public CLI contract. The replay demo separately asks if a changed QA suite deserves to be reviewed for adoption.
 
-The prototype compares declared identities. There is no signature verification or identity binding yet. Its input files must come from a trusted local environment. **Do not use it as a production gate over arbitrary pull request artifacts.** A digest identifies content; it does not establish who generated it. The example hashes a fixture function to stand in for an immutable product artifact, not a ship-ready build.
+The basic CLI compares supplied identities and digests; it does not authenticate the evidence producer. An optional [signed-evidence verifier](PROTECTED-EVIDENCE.md) checks independently signed CI and QA envelopes with operator-pinned keys. That pilot is not a managed trust service. **Do not use it as a production gate over arbitrary pull request artifacts.** A digest identifies content; it does not establish who generated it. The example hashes a fixture function to stand in for an immutable product artifact, not a ship-ready build.
 
 ## Map your tools before granting any access
 
@@ -23,7 +25,7 @@ Identity and independence belong in role and permission boundaries, not in an ag
 ## First useful adapter: existing CI test output
 
 1. In staging, select one small flow and two invariants. Use [the adoption guide](ADOPTION-GUIDE.md) for the shift from shadow mode to a release rendezvous.
-2. Keep your current test runner. Have a protected QA job export numeric observations into the [packet format](../framework/README.md). For example, export observed count 2 for two valid cases. Do not treat a generic green CI job as proof that every required assertion ran. JUnit XML import and authenticated artifact receipts are **candidate integrations**, not shipped features.
+2. Keep your current test runner. Have a protected QA job export numeric observations into the [packet format](../framework/README.md). For example, export observed count 2 for two valid cases. Do not treat a generic green CI job as proof that every required assertion ran. Generic JUnit XML import is a candidate integration; the [optional signed-evidence pilot](PROTECTED-EVIDENCE.md) is a separate path and does not authenticate ordinary JSON inputs.
 3. Run the CLI alongside the current decision, without a required status or writes. Save mismatches. Prove a clean result, a known defect, a missing result and a green receipt belonging to a previous candidate.
 4. Evaluate how the QA checks evolve: replay the last approved suite and the proposed suite on the same good and faulty artifacts. Keep critical protection; use a QA-owned holdout. New requirements must trace to a newly approved contract. Separate valid changes in expected behaviour from a weaker check.
 5. Before turning shadow results into a required check, enforce trusted provenance and independent policy ownership. Start with one reversible flow and an existing release owner. Expand only based on missed faults, false holds and actionable feedback time.
