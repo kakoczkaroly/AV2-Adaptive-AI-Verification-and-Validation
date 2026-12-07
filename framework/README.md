@@ -40,3 +40,5 @@ Use `assessRegressionContinuity(policy, input)` to check a reviewed assertion ac
 ## Versioned requirements (v1.1.0)
 
 For the optional Git-backed registry and PR evidence CLI mode, see [versioned requirement evidence](../docs/REQUIREMENT-TRACE.md).
+
+For separate application and test checkouts, see [multi-repository evidence](../docs/MULTI-REPO-EVIDENCE.md).
