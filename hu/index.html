@@ -1,52 +1,85 @@
 <!doctype html>
 <html lang="hu">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>AV² | Minden teszt zöld. De azt kaptuk, amit kértünk?</title>
-<meta name="description" content="Az AV² megmutatja, mit igazolnak a tesztek az élesítésre szánt verzióról, és mi az, ami még bizonyítékra vár. AI-val készült módosításoknál is visszakövethető, mit ellenőriztünk, melyik verzión és milyen eredmény alapján.">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AV² | A minőség együtt él a kóddal</title>
+<meta name="description" content="Az AV² minőségbiztosítási módszertan és eszköztár. Összeköti az üzleti elvárást, a tesztet és a vizsgált verziót, hogy lásd, mire alapozható a kiadási döntés.">
 <link rel="canonical" href="https://kakoczkaroly.github.io/AV2-Adaptive-AI-Verification-and-Validation/hu/">
 <link rel="alternate" hreflang="hu" href="https://kakoczkaroly.github.io/AV2-Adaptive-AI-Verification-and-Validation/hu/">
 <link rel="alternate" hreflang="en" href="https://kakoczkaroly.github.io/AV2-Adaptive-AI-Verification-and-Validation/en/">
 <link rel="alternate" hreflang="x-default" href="https://kakoczkaroly.github.io/AV2-Adaptive-AI-Verification-and-Validation/en/">
 <link rel="icon" href="../assets/mark.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../assets/style.css">
-<meta property="og:title" content="AV² | Minden teszt zöld. De azt kaptuk, amit kértünk?">
-<meta property="og:description" content="Az AV² megmutatja, mit igazolnak a tesztek az élesítésre szánt verzióról, és mi az, ami még bizonyítékra vár. AI-val készült módosításoknál is visszakövethető, mit ellenőriztünk, melyik verzión és milyen eredmény alapján.">
-<meta property="og:type" content="website"><meta property="og:url" content="https://kakoczkaroly.github.io/AV2-Adaptive-AI-Verification-and-Validation/hu/">
+<meta property="og:title" content="AV² | A minőség együtt él a kóddal">
+<meta property="og:description" content="Kövesd végig, mit várt a csapat a változtatástól, mit igazolt a teszt és mi maradt nyitva a kiadás előtt.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://kakoczkaroly.github.io/AV2-Adaptive-AI-Verification-and-Validation/hu/">
+<style>
+.overview{padding:clamp(20px,4vw,36px)}.overview h2{margin:0 0 15px;font-size:clamp(1.42rem,3vw,2rem);line-height:1.2;letter-spacing:-.02em}
+.evidence-map{list-style:none;padding:0;margin:0;display:grid;gap:12px}.evidence-map li{display:grid;grid-template-columns:30px minmax(0,1fr);align-items:baseline;gap:10px;padding-bottom:10px;border-bottom:1px solid var(--border)}.evidence-map li span{color:var(--lime);font-weight:760;font-size:.84rem}
+.evidence-map li:last-child{padding-bottom:0;border-bottom:0}.hero .overview-note{margin:18px 0 0;color:var(--muted);font-size:.92rem}.hero h1{max-width:16ch}
+.three-cards{grid-template-columns:repeat(3,minmax(0,1fr))}
+.helix-layout{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(18px,4vw,42px);align-items:center}.helix-layout .sectitle{text-wrap:initial}.helix-layout figure{box-shadow:none}.helix-layout figcaption{margin-top:5px}
+.details-row{margin-top:16px;padding:14px 17px;border:1px solid var(--border);border-radius:11px;background:#0b1d2a}.details-row summary{font-weight:760;cursor:pointer}.details-row ul{padding-left:22px;margin-bottom:0}.details-row li+li{margin-top:8px}.details-row p{margin-bottom:0}
+.use-list{display:grid;gap:0;margin:0}.use-list div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:18px;padding:14px 0;border-bottom:1px solid var(--border)}.use-list div:last-child{border:0}.use-list dt{font-weight:780}.use-list dd{margin:0;color:var(--muted)}
+@media(max-width:730px){.three-cards,.helix-layout{grid-template-columns:1fr}}
+@media(max-width:485px){.use-list div{grid-template-columns:1fr;gap:4px}}
+</style>
 </head>
 <body>
 <a class="skip" href="#main">Ugrás a tartalomra</a>
 <header class="top"><div class="shell nav">
 <a class="brand" href="./" aria-label="AV²"><img class="mark" src="../assets/mark.svg" alt="" width="26" height="26">AV²</a>
-<nav class="navlinks" aria-label="Nyelv és ugrópontok">
-<a href="../low-level-design-hu.html">Műszaki terv (LLD)</a><a href="#demo">Kipróbálás</a><a href="https://github.com/kakoczkaroly/AV2-Adaptive-AI-Verification-and-Validation">GitHub</a>
-<a href="../hu/" lang="hu" hreflang="hu" aria-current="page">Magyar</a><a href="../en/" lang="en" hreflang="en">English</a>
-</nav></div></header>
+<nav class="navlinks" aria-label="Fő navigáció"><a href="#mukodes">Működés</a><a href="#demo">Kipróbálás</a><a href="../low-level-design-hu.html">Műszaki terv</a><a href="../en/" lang="en" hreflang="en">English</a></nav>
+</div></header>
 <main id="main" class="shell">
-<section class="hero" aria-labelledby="headline"><div><p class="kicker">Adaptive AI Verification and Validation</p>
-<h1 id="headline">Minden teszt zöld. <span>De azt kaptuk, amit kértünk?</span></h1><p class="lead">Az AV² megmutatja, mit igazolnak a tesztek az élesítésre szánt verzióról, és mi az, ami még bizonyítékra vár. AI-val készült módosításoknál is visszakövethető, mit ellenőriztünk, melyik verzión és milyen eredmény alapján.</p>
-<div class="actions"><a class="button primary" href="#demo">Kipróbálom ↓</a><a class="button" href="https://github.com/kakoczkaroly/AV2-Adaptive-AI-Verification-and-Validation/blob/main/docs/METHODOLOGY.md">A módszertan ↗</a><a class="button" href="#direct-commit">Közvetlen commit példája ↓</a></div></div>
-<figure class="visual"><img src="../assets/double-helix.svg" alt="" width="570" height="275">
-<div class="legend"><span><i class="dev"></i>Fejlesztés</span><span><i class="qa"></i>Független QA</span></div>
-<figcaption>Kék: fejlesztés. Zöld: független QA. Az összekötők átadási pontok, nem automatikus kiadások.</figcaption></figure></section>
-<section class="section proof" id="pelda"><p class="kicker">A ZÖLD TESZT NEM KIADÁSI DÖNTÉS</p><h2 class="sectitle">Nyolc teszt átment. Egy feltétel még nincs igazolva.</h2>
-<div class="metrics"><div class="metric"><strong>8/8</strong><span>teszt átment</span></div><div class="metric"><strong>4/5</strong><span>üzleti feltétel igazolva</span></div><div class="metric"><strong>HOLD</strong><span>felülvizsgálat szükséges</span></div></div><p class="evidence">A kiválasztott teszt igazolja, hogy a válasz érvényes JSON, de nem ellenőrzi, hogy alapértelmezetten tömör formátumú-e. Ezért a teszt zöld, az üzleti feltétel viszont nem igazolt.</p><p class="deck">Fiktív adatokon futtatható példa, nem éles kiadási eredmény.</p></section>
-<section class="section proof" id="direct-commit" aria-labelledby="direct-heading">
-<p class="kicker">KÖZVETLEN COMMIT · HELYI BIZONYÍTÉK</p><h2 class="sectitle" id="direct-heading">Visszakövethető QA-riport pull request nélkül is</h2><p class="deck">Mit kellett javítani, melyik teszt ellenőrizte, melyik kódverzión futott, és honnan tudjuk az eredményt? A riport mindezt egy helyen mutatja.</p>
-<div class="metrics"><div class="metric"><strong>5001 ms</strong><span>régi verzió · elbukott</span></div><div class="metric"><strong>5001 ms</strong><span>javított verzió · átment</span></div></div>
-<p class="evidence">Fiktív példa: a régi verzió elfogadta az 5001 ms-os várakozást, a javított már elutasította. A konkrét határt ellenőrző teszt külön sorban szerepel attól a teszttől, amely csak az éppen beállított korlát betartását nézi.</p><p class="deck">Forrás: a fejlesztő által közölt helyi eredmények. Az AV² nem futtatja újra a tesztet, nem igazol CI-futást, és nem ad kiadási engedélyt.</p>
-<code class="code">node framework/direct-commit-evidence-cli.mjs examples/direct-commit/packet.json --markdown</code>
-<div class="actions"><a class="button primary" href="https://github.com/kakoczkaroly/AV2-Adaptive-AI-Verification-and-Validation/archive/928d12dcba1de10bde0a45b167bbd51b7684ac5c.zip">Példa forráskódja (ZIP) ↓</a><a class="button" href="https://github.com/kakoczkaroly/AV2-Adaptive-AI-Verification-and-Validation/blob/main/docs/DIRECT-COMMIT-EVIDENCE.md">Riportformátum és útmutató ↗</a><a class="button" href="../low-level-design-hu.html#direct-commit">Adatút az ábrán ↗</a></div>
-</section>
-<section class="section"><h2 class="sectitle">Mire jó az AV²?</h2><ol class="cards"><li class="card"><span class="num">01</span><h3>Megmutatja, mit bizonyít a zöld</h3><p>Egy átment teszt nem feltétlenül azt ellenőrzi, amit az üzlet kért. Az AV² láthatóvá teszi a különbséget.</p></li><li class="card"><span class="num">02</span><h3>Külön jelzi, mi hiányzik</h3><p>Más, ha egy teszt nem érintett, kimaradt, elbukott, vagy nincs megfelelő teszt az adott feltételre.</p></li><li class="card"><span class="num">03</span><h3>A megfelelő verzióhoz köti a bizonyítékot</h3><p>A korábbi build zöld eredménye nem lesz automatikusan bizonyíték az aktuális verzióra.</p></li><li class="card"><span class="num">04</span><h3>Nem kell lecserélni a tesztfuttatót</h3><p>A meglévő tesztfuttatás eredményét használja, és megmutatja, mi igazolt, illetve mit kell még felülvizsgálni.</p></li></ol></section>
-<section class="section"><h2 class="sectitle">A termék és a minőségbiztosítás együtt fejlődik.</h2><p class="deck">Ez az AV² kettős spirálja: a fejlesztés és a független minőségbiztosítás párhuzamosan dolgozik. Az új tesztek csak ellenőrzés után bővítik a regressziós védelmet.</p>
-<div class="strands"><article class="strand"><h3>Fejlesztés</h3><p>Új igényből vagy hibajelzésből javítás készül. A fejlesztői szál megmutatja, mi változott, és pontosan melyik verzió kerülhet ki.</p></article><article class="strand"><h3>Független QA</h3><p>A QA megvizsgálja, hogy a teszt tényleg az üzleti szabályt ellenőrzi-e, és hogy egy új vagy átalakított tesztcsomag továbbra is elkapja-e a korábbi hibákat.</p></article></div>
-<p class="callout">Követelményverzió → jóváhagyott teszt → futási eredmény → tesztelt verzió</p></section>
-<section class="section"><article class="card"><h2>Valódi böngészős próba: CryptPad</h2><p>A régi verzió megnyitotta az előnézetet, de A-n maradt. A javítás után A → B → A történt. Az AV² az eredményt az alkalmazás és a tesztek pontos Git-verziójához köti. Másik tesztverzió zöld eredménye nem számít bizonyítéknak. Ez saját helyi próba volt, nem a CryptPad CI-futása. A funkció a v1.1.0 utáni főágon érhető el.</p><p><a href="https://github.com/kakoczkaroly/AV2-Adaptive-AI-Verification-and-Validation/blob/main/docs/MULTI-REPO-EVIDENCE.md">Két repó bekötése ↗</a> · <a href="https://github.com/kakoczkaroly/AV2-Adaptive-AI-Verification-and-Validation/pull/38">Rögzített eredmények ↗</a></p></article></section>
-<section class="section status-grid" aria-label="Pilot"><article class="card"><h2>Amit ma ki lehet próbálni</h2><p>Öt helyben futtatható, fiktív példa. A riport követelményenként mutatja, mi igazolt, és hol hiányzik bizonyíték.</p></article>
-<article class="card"><h2>A következő cél</h2><p>Az AI minden kódváltozásnál keresse meg az érintett feltételeket, javasoljon hiányzó teszteket, és segítsen ritkítani a feleslegeseket a meglévő védelem elvesztése nélkül. Ennek részeit teszteltük; a teljes önálló működés még nem bizonyított.</p><p class="callout"><strong>A kiadásról ember dönt. Az AV² nem ad élesítési engedélyt.</strong></p></article></section>
-<section class="section try" id="demo"><h2 class="sectitle">Próbáld ki az „összes teszt zöld” példát!</h2><p class="deck">Töltsd le és csomagold ki a forráscsomagot. Node.js 22+ kell; nincs csomagtelepítés, API-kulcs vagy AI-modell. A kicsomagolt mappában futtasd:</p>
-<code class="code">node examples/pr-evidence.mjs --chain all-green</code>
-<div class="actions"><a class="button primary" href="https://github.com/kakoczkaroly/AV2-Adaptive-AI-Verification-and-Validation/archive/0c9b73b709b7bd7284c4d9848bd9f56b11c904b2.zip">Demó forrása (ZIP) ↓</a><a class="button" href="https://github.com/kakoczkaroly/AV2-Adaptive-AI-Verification-and-Validation/blob/0c9b73b709b7bd7284c4d9848bd9f56b11c904b2/docs/PR-EVIDENCE.md#versioned-evidence-chains">A bizonyítéklánc leírása ↗</a></div><p class="callout"><strong><a href="https://github.com/kakoczkaroly/AV2-Adaptive-AI-Verification-and-Validation/blob/main/experiments/mutation-testing/QUICKSTART-HU.md">Opcionális mutációs próba ↗</a></strong> Nézd meg, hogyan maradhat észrevétlen a foglalási határ hibája zöld tesztek mellett, és hogyan fogja meg egy új teszt. A StrykerJS opcionális, és nem módosítja az AV² kiadási értékelését.</p><p class="callout"><strong><a href="../architecture-hu.html">Animált architektúra ↗</a></strong> Nézd végig a követelmény, a futás és a kiadási döntés kapcsolatát. <a href="https://github.com/kakoczkaroly/AV2-Adaptive-AI-Verification-and-Validation/blob/main/docs/INTEGRATION-VALIDATION.md">GitHub, Azure és Jira/Xray: mi igazolt?</a></p></section>
-</main><footer class="foot"><div class="shell"><span>AV² · Független minőségbiztosítás emberi és AI-alapú fejlesztéshez.</span><a href="https://github.com/kakoczkaroly/AV2-Adaptive-AI-Verification-and-Validation/wiki">GitHub Wiki</a></div></footer>
+<section class="hero" aria-labelledby="headline"><div>
+<p class="kicker">Adaptive AI Verification and Validation</p>
+<h1 id="headline">A minőség együtt él <span>a kóddal.</span></h1>
+<p class="lead">Az AV² minőségbiztosítási módszertan és eszköztár szoftvercsapatoknak. Összeköti az üzleti elvárást, a tesztet és a vizsgált kódverziót, hogy a csapat lássa, mire alapozhatja a kiadási döntést.</p>
+<div class="actions"><a class="button primary" href="#mukodes">Így működik ↓</a><a class="button" href="#demo">Próbáld ki egy változtatáson ↓</a></div>
+</div><aside class="visual overview" aria-labelledby="questions-title">
+<p class="kicker">A kiadási riport kérdései</p><h2 id="questions-title">Mire van bizonyítékunk?</h2>
+<ol class="evidence-map"><li><span>01</span><strong>Melyik üzleti elvárást érinti a változtatás?</strong></li><li><span>02</span><strong>Melyik teszt ellenőrzi a kért működést?</strong></li><li><span>03</span><strong>Melyik verzión futott, és honnan van az eredmény?</strong></li><li><span>04</span><strong>Mi igazolt, és mi szorul még ellenőrzésre?</strong></li></ol>
+<p class="overview-note">A meglévő tesztfuttató végzi a teszteket. Az AV² az eredményekből állítja össze a döntést támogató riportot.</p>
+</aside></section>
+
+<section class="section" id="mukodes" aria-labelledby="mukodes-title">
+<p class="kicker">Minőségbiztosítás a fejlesztéssel párhuzamosan</p>
+<h2 class="sectitle" id="mukodes-title">A QA már az elvárásoknál elkezdődik</h2>
+<ol class="cards three-cards">
+<li class="card"><span class="num">01 · TERVEZÉS</span><h3>Tisztázd, mi a jó eredmény</h3><p>Mielőtt elkészül a megoldás, a fejlesztéstől elkülönített QA nézőpontból ellenőrizd: a változtatás a jó problémát oldja meg, és egyértelmű, milyen működést várunk tőle?</p></li>
+<li class="card"><span class="num">02 · ELLENŐRZÉS</span><h3>Kösd az eredményt a változtatáshoz</h3><p>Egy zöld teszt csak azt igazolja, amit ténylegesen ellenőriz. Az AV² megmutatja, melyik felülvizsgált teszt futott az adott verzión, és elkülöníti a hiányzó, a sikertelen és a nem érintett ellenőrzéseket.</p></li>
+<li class="card"><span class="num">03 · VISSZACSATOLÁS</span><h3>Tartsd meg a már működő védelmet</h3><p>Ha egy hiba átcsúszott, legyen olyan teszt, amely ezt legközelebb elkapja. A módszer a tesztcsomag módosítását is ellenőrzi: közben ne vesszen el a korábbi hibákat jelző tesztek védelme.</p></li>
+</ol></section>
+
+<section class="section proof helix-layout" aria-labelledby="helix-title"><div>
+<p class="kicker">Az AV² kettős spirálja</p><h2 class="sectitle" id="helix-title">A fejlesztés és a QA külön dolgozik, de ugyanarra a változtatásra</h2>
+<p class="deck">Ez különösen fontos, ha ugyanaz az AI írja a kódot és a teszteket: mindkettőben megismételheti ugyanazt a félreértést. A QA külön véleményezi az elvárást és a tesztet, majd visszajelzést ad arról, min kell változtatni. A kiadásnál ennek a munkának a nyoma látszik a riportban.</p>
+<a href="../architecture-hu.html">A két szál működése az animált ábrán ↗</a>
+</div><figure class="visual"><img src="../assets/double-helix.svg" alt="Két párhuzamos szál, amelyeket visszacsatolási pontok kötnek össze" width="570" height="275"><div class="legend"><span><i class="dev"></i>Fejlesztés</span><span><i class="qa"></i>Független QA</span></div><figcaption>A két szál a követelmény, a javítás és a tesztelés során is ad egymásnak visszajelzést.</figcaption></figure></section>
+
+<section class="section" id="pelda" aria-labelledby="uses-title">
+<p class="kicker">Gyakorlati haszon</p><h2 class="sectitle" id="uses-title">Mit tud vele jobban eldönteni a csapat?</h2>
+<dl class="use-list">
+<div><dt>Változtatás átnézésekor</dt><dd>A fejlesztő és a QA látja, melyik üzleti feltételhez nincs megfelelő teszt, és hol kell még pontosítani a követelményt.</dd></div>
+<div><dt>Kiadás előtt</dt><dd>A kiadásért felelős ember meg tudja nézni, hogy az eredmények ahhoz a verzióhoz tartoznak-e, amelyiket kiadná, és mi maradt nyitva.</dd></div>
+<div><dt>Hibajavítás után</dt><dd>A QA vissza tudja követni, melyik teszt kapta el a hibát, és egy későbbi változtatásnál is ellenőrizni tudja, hogy ez a védelem megmaradt-e.</dd></div>
+</dl></section>
+
+<section class="section try" id="demo" aria-labelledby="try-title">
+<p class="kicker">Nyílt forrású pilot</p><h2 class="sectitle" id="try-title">Kezdd egy üzletileg fontos változtatással</h2>
+<p class="deck">Válassz egy feltételt és egy tesztet, amely tényleg ellenőrzi. Az AV² riportját tedd a szokásos tesztjelentés mellé, és nézd meg, pontosabban meg tudjátok-e mondani, mit igazolt a futás. A kiadásról továbbra is a csapat dönt.</p>
+<div class="actions"><a class="button primary" href="https://github.com/kakoczkaroly/AV2-Adaptive-AI-Verification-and-Validation/blob/main/docs/PILOT-QUICKSTART.md">Gyors kezdés és futtatható példák ↗</a><a class="button" href="https://github.com/kakoczkaroly/AV2-Adaptive-AI-Verification-and-Validation/blob/main/docs/METHODOLOGY.md">A teljes módszertan ↗</a></div>
+<details class="details-row" id="direct-commit"><summary>Mi érhető el ma, és milyen korlátokkal?</summary>
+<ul>
+<li>A nyilvános pilotban kipróbálható a verzióhoz kötött tesztbizonyíték-riport és a korábbi hibák ellen védő tesztek újbóli ellenőrzése.</li>
+<li>A GitHub Actions és az Azure DevOps bekötését pilotban próbáltuk. A Jira/Xray adaptert eddig helyi mintaadatokkal teszteltük. <a href="https://github.com/kakoczkaroly/AV2-Adaptive-AI-Verification-and-Validation/blob/main/docs/INTEGRATION-VALIDATION.md">Integrációk és ellenőrzött eredmények ↗</a></li>
+<li>Pull request nélkül is készíthető külön tájékoztató riport a fejlesztő által közölt helyi eredményekből. <a href="https://github.com/kakoczkaroly/AV2-Adaptive-AI-Verification-and-Validation/blob/main/docs/DIRECT-COMMIT-EVIDENCE.md">Műszaki útmutató ↗</a></li>
+</ul>
+<p>A teljes, önálló AI-alapú QA-folyamat nincs igazolva. A pilot nem hagy jóvá kiadást.</p>
+</details></section>
+</main>
+<footer class="foot"><div class="shell"><span>AV² · Károly Kakocz</span><a href="https://github.com/kakoczkaroly/AV2-Adaptive-AI-Verification-and-Validation">Projekt a GitHubon ↗</a></div></footer>
 </body></html>
