@@ -49,14 +49,35 @@
 
 
 .av2-arch{margin-top:14px}
+
+.trace-local{margin:clamp(22px,4vw,48px) 0;scroll-margin-top:16px}
+.trace-local h2{margin:.35em 0;letter-spacing:-.03em}
+.trace-local p{margin:.45em 0;color:var(--muted,#b8cce4)}
+.trace-local .trace-label{color:var(--qa,#8ce4bd);font-size:.77rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase}
+.trace-local figure{margin:1rem 0;padding:clamp(12px,2.4vw,22px);border:1px solid var(--line,#385273);border-radius:16px;background:#0b1527}
+.trace-local ol{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:26px}
+.trace-local li{position:relative;min-width:0;padding:12px 14px;border:1px solid #456181;border-top:3px solid #8dcaff;border-radius:12px;background:#111f34;overflow-wrap:anywhere}
+.trace-local li:nth-child(2){border-top-color:#8ce4bd}.trace-local li:nth-child(3){border-top-color:#ffda8b}
+.trace-local li+li::before{content:"→";position:absolute;right:100%;width:26px;text-align:center;top:50%;transform:translateY(-50%);color:#ffda8b;font-size:1.15rem;font-weight:750}
+.trace-local h3{margin:.22em 0;font-size:1.05rem}
+.trace-local p,.trace-local figcaption{font-size:.92rem;line-height:1.55}
+.trace-local figcaption{color:var(--muted,#b8cce4);margin-top:12px}
+.trace-local details{margin:.65rem 0;background:#101d31;border:1px solid var(--line,#385273);border-radius:12px;padding:10px 12px}
+.trace-local summary{cursor:pointer;min-height:44px;display:list-item;padding:10px 0;font-weight:700}
+.trace-local summary:focus-visible{outline:2px solid #ffda8b;outline-offset:3px}
+.trace-local .trace-runs{list-style:none;display:flex;flex-wrap:wrap;gap:8px;padding:0;margin:.65rem 0}
+.trace-local .trace-runs span{display:inline-block;padding:4px 8px;border:1px solid #456181;border-radius:8px;font-size:.87rem}
+.trace-local .trace-fail{color:#ffb5a3}.trace-local .trace-pass{color:#8ce4bd}
+.trace-local code{color:#d4e4ff;overflow-wrap:anywhere}.trace-local pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:.84rem;margin:.75rem 0}
+@media(max-width:680px){.trace-local ol{grid-template-columns:minmax(0,1fr);gap:22px}.trace-local li+li::before{content:"↓";right:auto;left:50%;top:auto;bottom:100%;height:22px;transform:translateX(-50%);line-height:22px}}
 </style>
 <body><main>
 <section id="architektura" class="av2-arch" aria-labelledby="av2-arch-title">
   <header class="av2-arch-header">
     <div>
-      <p class="av2-arch-eyebrow">Rendszerkép</p>
+      <p class="av2-arch-eyebrow">A útvonal · PR és CI</p>
       <h1 id="av2-arch-title">Az AV² architektúrája</h1>
-      <p>A meglévő automatizált folyamat (CI) futtatja a teszteket. Az AV² azt ellenőrzi, hogy a futás eredménye az aktuális követelményhez és a ténylegesen tesztelt verzióhoz tartozik-e.</p>
+      <p>A meglévő automatizált folyamat (CI) futtatja a teszteket. Az AV² azt ellenőrzi, hogy a futás eredménye az aktuális követelményhez és a ténylegesen tesztelt verzióhoz tartozik-e. <a href="#direct-commit">Helyi ellenőrzés PR nélkül? Ugrás a külön útvonalra ↓</a></p>
     </div>
     <span class="av2-arch-badge">Statikus ábra</span>
   </header>
@@ -109,5 +130,24 @@
     </figcaption>
   </figure>
 </section>
+
+<section id="direct-commit" class="trace-local" aria-labelledby="direct-commit-title">
+  <p class="trace-label">B útvonal · közvetlen commit · csak riport</p>
+  <h2 id="direct-commit-title">Nyomon követhető ellenőrzés PR nélkül is</h2>
+  <p>AI-val vagy kézzel készült kódnál is számít, mit ellenőriztünk, melyik verziót futtattuk és honnan származik az eredmény. Ha nincs PR vagy CI-futás, ezt a fejlesztő által közölt helyi eredményekből is dokumentálhatjuk.</p>
+  <figure aria-labelledby="direct-commit-title">
+    <ol><li><span class="trace-label">01 · Bemenet</span><h3>Helyi tesztmegfigyelések</h3><p>A fejlesztő megadja az állítást, a teszt nevét, eredményét és a ténylegesen tesztelt commitot. A változtatást bevezető commit külön mező.</p></li><li><span class="trace-label">02 · Összerendezés</span><h3>Külön AV² CLI</h3><p>Ellenőrzi a csomag formátumát és a benne megadott verziók egyezését. Külön jelzi a korábbi és a javított kódon közölt eredményt.</p></li><li><span class="trace-label">03 · Átadás embernek</span><h3>Riport · JSON vagy Markdown</h3><p>Egy helyen látszik, mit vizsgáltak, melyik verzión és milyen forrásból. Ha valamelyikhez nincs helyi eredmény, az hiányként marad látható.</p></li></ol>
+    <figcaption>Az AV² nem futtatja újra a tesztet, nem hitelesíti a fejlesztő beszámolóját, és nem ad jóváhagyást a kiadáshoz. A PR/CI bizonyítékértékelés külön útvonal.</figcaption>
+  </figure>
+  <details>
+    <summary>Fiktív példa: mit mutat a riport az 5000 ms-os határról?</summary>
+    <p>Mintateszt: 5000 ms elfogadva, 5001 ms elutasítva. Ugyanezt az ellenőrzést a régi és a javított kódon is elvégezték a példában.</p>
+    <p class="trace-runs"><span class="trace-fail">Korábbi verzió (1111111): FAIL</span><span class="trace-pass">Javított verzió (3333333): PASS</span></p>
+    <p>Más állítás: a teszt a konfigurált határt követi. Az akkor is zöld maradhat, ha a beállított határ 6000 ms-ra változik. A riport ezért ezt külön sorban mutatja.</p>
+    
+  </details>
+  <p><a href="https://github.com/kakoczkaroly/AV2-Adaptive-AI-Verification-and-Validation/blob/928d12dcba1de10bde0a45b167bbd51b7684ac5c/docs/DIRECT-COMMIT-EVIDENCE.md">Futtatási útmutató és fiktív bemenet ↗</a></p>
+</section>
+
 <p><a class="return" href="./architecture-hu.html#szimulacio">← A kettős spirál animációja</a> · <a class="return" href="./low-level-design-hu.html">Műszaki terv (LLD) →</a></p>
 </main></body></html>

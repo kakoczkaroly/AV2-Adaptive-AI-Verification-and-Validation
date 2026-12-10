@@ -7,3 +7,9 @@
 @media(max-width:940px){.cards{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:730px){.hero{grid-template-columns:1fr}.visual{max-width:540px}.hero h1{max-width:19ch}}@media(max-width:485px){.cards,.strands,.status-grid{grid-template-columns:1fr}.metrics{gap:6px}.metric{padding:8px}.metric span{font-size:.76rem}.actions .button{width:100%}}
 
 .visual img{display:block;width:100%;height:auto}
+#direct-commit .metrics{grid-template-columns:repeat(2,minmax(0,1fr))}
+#direct-commit .metric:first-child{border-color:#80613e}
+#direct-commit .metric:first-child strong{color:var(--amber)}
+#direct-commit .metric:last-child{border-color:#497e71}
+#direct-commit .metric:last-child strong{color:var(--lime)}
+#direct-commit .evidence+.deck{margin-top:12px}
