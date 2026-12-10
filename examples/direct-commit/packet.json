@@ -1,0 +1,35 @@
+{
+  "version": 1,
+  "change": {
+    "kind": "direct-commit",
+    "introducedSha": "2222222222222222222222222222222222222222",
+    "baselineSha": "1111111111111111111111111111111111111111",
+    "candidateSha": "3333333333333333333333333333333333333333"
+  },
+  "execution": {
+    "source": "maintainer-reported-local",
+    "reportedBy": "Example maintainer (fictional)"
+  },
+  "claims": [
+    {
+      "claim": "The current checkout enforces the configured wait limit.",
+      "test": "checks_configured_limit",
+      "candidate": {
+        "testedSha": "3333333333333333333333333333333333333333",
+        "status": "PASS"
+      }
+    },
+    {
+      "claim": "The configured wait limit on this checkout is 5000 ms.",
+      "test": "checks_literal_boundary",
+      "baseline": {
+        "testedSha": "1111111111111111111111111111111111111111",
+        "status": "FAIL"
+      },
+      "candidate": {
+        "testedSha": "3333333333333333333333333333333333333333",
+        "status": "PASS"
+      }
+    }
+  ]
+}

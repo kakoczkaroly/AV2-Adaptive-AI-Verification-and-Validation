@@ -1,5 +1,7 @@
 # AV² local prototype
 
+The [direct-commit evidence CLI](../docs/DIRECT-COMMIT-EVIDENCE.md) separately reports maintainer-reported local tests; it does not change the PR evidence CLI.
+
 Run from the repository root using Node.js 22+; no dependencies or accounts. This is an evidence gate prototype, not a deployment service, AI agent or hosted integration.
 
 ```sh

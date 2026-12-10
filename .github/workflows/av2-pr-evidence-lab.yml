@@ -17,6 +17,8 @@ jobs:
           node-version: '22'
       - name: Verify the evidence classifier and CLI
         run: node --test tests/pr-evidence.test.mjs tests/regression-continuity.test.mjs
+      - name: Verify the direct-commit advisory reporter
+        run: node --test tests/direct-commit-evidence.test.mjs
       - name: Display synthetic examples, not evidence about this PR
         shell: bash
         run: |

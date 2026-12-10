@@ -12,6 +12,7 @@
 
 - [CDEvents experiment](CDEVENTS-EXPERIMENT.md): run an offline event-to-evidence example.
 
+- [Direct-commit evidence](DIRECT-COMMIT-EVIDENCE.md): record maintainer-reported local tests against exact commits.
 - [PR evidence summary](PR-EVIDENCE.md): explain relevant passes, justified omissions, and missing, inappropriate or stale evidence in existing CI.
 - [Regression continuity](REGRESSION-CONTINUITY.md): qualify a reviewed test on a before/fixed pair and replay it on a later PR.
 
