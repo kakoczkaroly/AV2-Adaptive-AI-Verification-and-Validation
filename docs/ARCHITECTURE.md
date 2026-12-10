@@ -37,6 +37,20 @@ Every event carries event ID, unit ID, artifact kind/ID/revision, parent evidenc
 
 The [PR summary](PR-EVIDENCE.md) is a concrete read-only view over the target evidence ledger. It reconciles change scope, independently reviewed criterion-to-assertion mappings and current CI execution. An out-of-scope criterion remains neutral; a green but irrelevant test is still inadequate evidence. Unknown scope or stale inputs require review. The view does not implement the admission service, infer the dependency graph or authorize a release.
 
+## Advisory direct-commit report
+
+When a maintainer shares local observations for a direct Git commit, the [separate reporter](DIRECT-COMMIT-EVIDENCE.md) associates each claim and named test with the actual baseline or candidate revision, the outcome and the reported source. The introducing commit is recorded separately. This makes AI-assisted and human-written changes equally reviewable even when there is no PR or CI run.
+
+```mermaid
+flowchart LR
+  Local["Maintainer-reported local observations<br/>Claim, test, exact revision, result"] --> Packet["Direct-commit packet<br/>Introducing SHA, baseline SHA, candidate SHA"]
+  Packet --> CLI["Direct-commit reporter<br/>Validate fields and stated checkout consistency"]
+  CLI --> Report["Advisory report: JSON or Markdown<br/>Per-claim outcomes, source and gaps"]
+  Report --> Review["Human review<br/>No automatic merge or release"]
+```
+
+This route does not feed the PR evidence verdict. It does not execute tests, verify a claimed test digest, authenticate the maintainer, assert independent approval, or authorize release.
+
 ## QA evolution and implementation status
 
 The QA strand consumes its own signals (missed faults, false holds, flaky checks and requirement changes). It proposes versioned suite changes and replays them on pinned product variants before review. Protect critical expectations, the current approved suite and the external holdout from the test writer. See [methodology](METHODOLOGY.md) and [integration design](INTEGRATIONS.md). This section describes the target QA-evolution architecture. The current [core](../framework/README.md) implements evidence evaluation and QA replay; the separate [read-only adapter previews](INTEGRATION-VALIDATION.md) do not implement a production orchestrator, autonomous release authority or deployment.

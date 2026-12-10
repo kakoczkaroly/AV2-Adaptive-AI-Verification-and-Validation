@@ -6,12 +6,13 @@
 
 **[Try the pilot](docs/PILOT-QUICKSTART.md)** · [Download v1.1.0](https://github.com/kakoczkaroly/AV2-Adaptive-AI-Verification-and-Validation/releases/tag/v1.1.0) · [Where AV² fits](docs/PILOT-RELATED-APPROACHES.md) · [Release notes](docs/PILOT-RELEASE.md)
 
-**Keep your CI. Make it show what it actually proved.** AV² is both a QA methodology and a public reference implementation. Its independent QA strand runs beside delivery and checks not only the change, but also whether changes to QA itself leave important protections intact.
+**Make every change traceable, including code written with AI.** Keep your existing CI and local test tools. Record the expected behavior, the assertion, the tested revision and where the result came from. AV² is both a QA methodology and a public reference implementation. Its independent QA strand runs beside delivery and checks not only the change, but also whether changes to QA itself leave important protections intact.
 
 | Use AV² to… | What you get |
 | --- | --- |
 | Explain a PR decision | See which business conditions were verified, remain unproven, or are out of scope. A skipped or unrelated test is not a pass. |
 | Trace a versioned evidence chain | Follow the [requirement → reviewed assertion → CI run → tested build](docs/PR-EVIDENCE.md#versioned-evidence-chains). See exactly which link is missing when CI is green but the criterion is still on HOLD. |
+| Review a change without a PR | The [direct-commit report](docs/DIRECT-COMMIT-EVIDENCE.md) keeps the change commit, exact old and new test revisions, and maintainer-reported local results together. Available on main; advisory only. |
 | Improve the QA suite safely | Evaluate a proposed test against known faults and look for lost regression protection before adopting it. |
 | Put AI to work without handing it the keys | Use AI proposals and test authoring alongside independent review. The pilot makes advisory decisions; it cannot approve deployment. |
 
@@ -22,8 +23,6 @@
 **Architecture:** [Animated double helix (HU)](https://kakoczkaroly.github.io/AV2-Adaptive-AI-Verification-and-Validation/architecture-hu.html) · [Static system diagram (HU)](https://kakoczkaroly.github.io/AV2-Adaptive-AI-Verification-and-Validation/rendszerabra-hu.html) · [Code-level design (EN)](https://kakoczkaroly.github.io/AV2-Adaptive-AI-Verification-and-Validation/low-level-design-en.html#code-architecture) · [Kódszintű műszaki terv (HU)](https://kakoczkaroly.github.io/AV2-Adaptive-AI-Verification-and-Validation/low-level-design-hu.html#code-architecture). The low-level view covers the Node.js evaluator, Git version bindings and provider boundaries; the existing CI runner still executes tests.
 
 **Integration previews:** [GitHub Actions](integrations/github-actions/README.md) · [Azure DevOps](integrations/azure-pipelines/README.md) · [Jira/Xray](integrations/provider-adapters/README.md) · [Hosted pilot evidence and limits](docs/INTEGRATION-VALIDATION.md). These are advisory examples: GitHub and Azure were exercised on hosted runners in private pilots; Jira/Xray is only fixture-tested.
-
-No pull request or CI receipt? The [direct-commit evidence report](docs/DIRECT-COMMIT-EVIDENCE.md) records maintainer-reported local runs without treating them as CI-verified evidence.
 
 ### New in v1.1.0: A green test is not a current requirement
 
