@@ -23,6 +23,8 @@
 
 **Integration previews:** [GitHub Actions](integrations/github-actions/README.md) · [Azure DevOps](integrations/azure-pipelines/README.md) · [Jira/Xray](integrations/provider-adapters/README.md) · [Hosted pilot evidence and limits](docs/INTEGRATION-VALIDATION.md). These are advisory examples: GitHub and Azure were exercised on hosted runners in private pilots; Jira/Xray is only fixture-tested.
 
+No pull request or CI receipt? The [direct-commit evidence report](docs/DIRECT-COMMIT-EVIDENCE.md) records maintainer-reported local runs without treating them as CI-verified evidence.
+
 ### New in v1.1.0: A green test is not a current requirement
 
 Use one stable requirement ID and one canonical contract. AV² binds the independently reviewed assertion to the exact contract bytes and tested checkout. The real local decoder replay shows green-but-weak and green-but-old evidence held separately. [Try the replay and integration guide](docs/REQUIREMENT-TRACE.md).

@@ -16,6 +16,8 @@ Inventory the manual and Selenium tests for that journey. Mark each **keep in br
 
 ## 2. Start both strands at the same event
 
+For a change that never enters a PR, record maintainer-reported local runs in the separate [direct-commit report](DIRECT-COMMIT-EVIDENCE.md) instead of assigning a synthetic PR ID.
+
 **Trigger:** a new change request or confirmed telemetry signal. In the existing tracker, create a versioned **Change Unit**: ID, live baseline, observed problem and source, intended outcome, explicit invariants, related work, risk, owner and rollback plan. Add a QA assignment at the same moment as the delivery assignment; do not wait for a pull request. A tracker form plus versioned JSON or YAML is enough to start. [Full Change Unit example](../examples/change-unit.json).
 
 - **Delivery strand:** assess options, dependencies and scope. Implement through the team's existing human or AI-assisted workflow. Do not take extra deployment powers as part of the pilot.

@@ -1,5 +1,7 @@
 # PR evidence summary: a skipped test is not a pass
 
+For a change committed without a PR, use [direct-commit evidence](DIRECT-COMMIT-EVIDENCE.md) to record maintainer-reported local outcomes. It does not issue the PR/CI verdicts described below.
+
 AV² consumes the output of the CI and QA tools you already use. Its advisory report answers, **for each business criterion affected by a pull request**, whether the selected assertion is independently reviewed for that criterion and passed on the exact candidate. It keeps test selection, actual execution, and the evidence decision separate.
 
 ![Three evidence paths: a reviewed assertion that passes, a justified out-of-scope test, and a reasoned hold](../demos/av2-pr-evidence.svg)
