@@ -39,3 +39,5 @@ To reproduce the verification tests after both invocations, set `AV2_VERIFY_WITH
 4. Rerun, and compare the old and new suite on the same product code. Include previously known regressions when testing this on a real project.
 
 The lab uses content hashes to bind the report to local inputs, not an authenticated CI producer or a real PR artifact. The Stryker command runner reports at suite level; the named assertion in this controlled example is verified against the actual failure output. The template is not yet a production CI integration or a generic importer for arbitrary reports.
+
+The separate [refund regression pilot](../refund-regression/README.md) retains validated AI-authored cases and includes a targeted mutation check of the AV² evaluator.

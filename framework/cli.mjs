@@ -1,7 +1,9 @@
 import { readFileSync } from 'node:fs';
 import { evaluate } from './assurance.mjs';
 
-try {
+if (process.argv[2] === 'mutation-refund') {
+  await import('../experiments/refund-regression/run.mjs');
+} else try {
   const [policyFile, packetFile, ...extra] = process.argv.slice(2);
   if (!policyFile || !packetFile || extra.length) throw new Error('Usage: node framework/cli.mjs POLICY.json PACKET.json');
   const json = file => JSON.parse(readFileSync(file, 'utf8'));

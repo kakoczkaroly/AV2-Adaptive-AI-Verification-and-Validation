@@ -48,3 +48,7 @@ Run `node examples/requirement-trace/replay.mjs` to see an actual test run disti
 ## Optional: real browser replay with a separate test checkout
 
 Use a **main** checkout and [the CryptPad instructions](../examples/cryptpad/README.md). Unlike the dependency-free fixtures above, this replay installs CryptPad and Playwright and starts a disposable local server. No CryptPad account on a live instance or special AV² API key is needed. See [the two-repository input contract](MULTI-REPO-EVIDENCE.md).
+
+## Persistent mutation pilot
+
+Run `node framework/cli.mjs mutation-refund` for the refund example and `node experiments/refund-regression/self-check.mjs` for evaluator mutation checks. See [setup, persistence and results](../experiments/refund-regression/README.md).
